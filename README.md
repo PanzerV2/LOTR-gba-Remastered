@@ -1,1 +1,224 @@
-# LOTR-gba-Remastered
+# The Lord of the Rings: The Return of the King - REMASTERED
+
+Game Boy Advance, single player
+
+This is the original game with extra features. The story, levels and heroes are the same. A short version of this guide is in the game: **Main menu > Mods**.
+
+| Main menu, with Continue | The guide in the game |
+|:---:|:---:|
+| ![Main menu with a Continue line that names the hero and level](screenshots/main-menu.png) | ![First page of the Mods guide](screenshots/mods-guide.png) |
+
+## Contents
+
+1. [Before you play](#1-before-you-play)
+2. [Buttons at a glance](#2-buttons-at-a-glance)
+3. [Map](#3-map)
+4. [Backpacks and items](#4-backpacks-and-items)
+5. [Ranger Hollow (shared stash)](#5-ranger-hollow-shared-stash)
+6. [Saving](#6-saving)
+7. [Options](#7-options)
+8. [Loot, heroes and Bonus Maps](#8-loot-heroes-and-bonus-maps)
+9. [The code](#9-the-code)
+
+## 1. Before you play
+
+- Make a copy of your save first.
+- Set the save type to SRAM (32 KB) if your emulator or flashcart asks.
+- The `.sav` file must have the same name as the `.gba` file.
+- Load with Load Game or Continue, not with old emulator save states.
+- Do not go back to an older build with this save. It would not see the new autosaves.
+
+### EZ-Flash Omega Definitive Edition
+
+- Choose SRAM by hand. "Auto" keeps only 8 KB, so you would lose Backpack 2, most of the stash, your settings and the autosaves.
+- The cart remembers SRAM by file name. If you rename the game, choose SRAM again and rename the `.sav` too.
+- The `.sav` must be exactly 32 KB (32,768 bytes). One made on "Auto" stays at 8 KB, even if you change the setting later.
+- After playing, let the cart finish its backup to the microSD card the next time its menu starts. If you press B at the backup question, the next launch loads the older save.
+
+## 2. Buttons at a glance
+
+| Where | Button | What it does |
+|---|---|---|
+| In a level | START | Open your backpack |
+| | SELECT | Pause menu, with Map |
+| Map | R / L | Zoom in / zoom out |
+| | D-pad | Move around when zoomed in |
+| | B | Back |
+| Backpack | R / L | Backpack 2 / Backpack 1 |
+| | A | Item actions, with Compare |
+| | SELECT | Lock or unlock the item |
+| Shops | L / R | Switch backpacks |
+| | A | Sell the item. Locked items cannot be sold. Unlock them first to sell |
+| Ranger Hollow | L / R | Change stash page |
+| | SELECT | Switch backpacks |
+| | A | Move the item |
+| Options | L | Auto Gems on or off - on auto pickups gems when near |
+| | R | HP Bars on or off - toggle enemies health bars |
+| Load Game | Left | From page 1: see the autosaves. This also works in Bonus Maps. You cannot manually save on top of them |
+
+## 3. Map
+
+Press SELECT in a level and choose Map to see the whole level.
+
+| Pause menu | Map |
+|:---:|:---:|
+| ![Pause menu with the Map line selected](screenshots/pause-menu.png) | ![Map of a whole level with markers and a legend](screenshots/map.png) |
+
+| Marker | Meaning |
+|---|---|
+| Gold arrow, blinking | You and the direction you face |
+| Green arrow | Where the level starts |
+| Red arrow | Exit |
+| Star | Your current objective |
+| Icons | Shrine, Forge, Rune Forge (blue spark) and Ranger Hollow |
+
+- The star and your position are up to date each time you open it.
+- R zooms in, centred on you. It enlarges the same picture.
+- It works for all heroes and in Bonus Maps, but not in link play.
+- Dark tunnels are shown lit, so you can see the map.
+- A few places and shrines/forges appear/spawn only later in a level. Some of them show on the map only once they are there.
+
+**Zooming in and moving around:**
+
+![Animation: zooming into the map, moving around and zooming out](screenshots/map-zoom.gif)
+
+## 4. Backpacks and items
+
+### Second backpack!
+
+You have two backpacks with 8 items each, 16 in total.
+
+| Backpack 1 | Backpack 2 |
+|:---:|:---:|
+| ![Backpack 1](screenshots/backpack-1.png) | ![Backpack 2](screenshots/backpack-2.png) |
+
+### Compare
+
+Press A on an item and choose Compare. You see it next to the one your hero is wearing.
+
+Green = better, red = worse, yellow = the same.
+
+If there is more to read, A turns the page. Weapons are compared with the one in your main hand. Items your hero can never use cannot be compared.
+
+![Two items side by side, with their differences in colour](screenshots/compare.png)
+
+### Lock items
+
+Press SELECT on an item to lock it. A small gold lock appears. Locked items cannot be sold or discarded, but you can still equip, use and store them. Press SELECT again to unlock.
+
+| A locked item | Trying to sell it |
+|:---:|:---:|
+| ![An item with a small gold padlock](screenshots/locked-item.png) | ![The shop says that locked items cannot be sold](screenshots/locked-item-in-shop.png) |
+
+- Identical items share the same lock - this is because there is no item ID, so the game compares the item itself: its type, affix/suffix and any changes made to it. If any of these are different, it will count as a different item. The number of arrows in a quiver does not matter.
+- If you change a locked item at a Forge or Shrine, check that it is still locked. It may count as a different item, so you would need to lock it again.
+
+## 5. Ranger Hollow (shared stash)
+
+The stash has 10 pages with room for 90 items, shared by all heroes.
+
+| Page 1 | Page 2 |
+|:---:|:---:|
+| ![Stash page 1 of 10 next to the backpack](screenshots/ranger-hollow.png) | ![Stash page 2 of 10](screenshots/ranger-hollow-page-2.png) |
+
+- After moving items, use Save Game to keep the changes.
+- The stash is shared, so loading an older save does not change it back by itself. If the hero has moved stash items since that save, the game asks what to do:
+
+![Load Game asking whether to restore or keep the stash](screenshots/stash-question.png)
+
+| Button | What it does |
+|---|---|
+| A | Put the stash back as it was at that save. This also undoes what other heroes moved since then. |
+| B | Keep the stash as it is now. |
+| START | Cancel. |
+
+- Only your latest manual save can put the stash back. With older saves and autosaves you can load anyway or cancel. If you load anyway, items may be lost or doubled.
+
+## 6. Saving
+
+### Save slots
+
+There are 72 slots on 18 pages. This was not done by me - All credit goes to "supersaiyajinstackz" on Discord. Additionally see: [the first major romhack for Return of the King](https://www.reddit.com/r/lotrrotkgba/comments/1ljl8c2/the_first_major_romhack_for_return_of_the_king/) on Reddit.
+
+![Load Game, page 1 of 18](screenshots/load-game.png)
+
+### Continue
+
+Loads your latest save, manual or automatic. The title screen shows its hero and level.
+
+### Auto Save
+
+Turn it on in Options. It is off by default.
+
+> **DISCLAIMER: EXPERIMENTAL.** Do not rely solely on auto save. Still do regular manual saves. I've done many tests so far and found no issues, but cannot 100% guarantee it always works.
+
+| Saved successfully | It did not save, and tries again by itself |
+|:---:|:---:|
+| ![Gold-framed quill at the top right](screenshots/autosave-saved.png) | ![Red quill at the top right](screenshots/autosave-failed.png) |
+
+- It saves about every minute, after a level up and after entering a new area. The timer pauses in menus and in the backpack.
+- Each hero has one autosave slot. Two games with the same hero share it, so the newer one replaces the older one.
+- Sam has two: one for the campaign and one for Bonus Maps.
+- To see the autosaves, open Load Game and press Left from page 1. You can do the same in Bonus Maps, to play there with an autosave.
+
+![The list of autosaves](screenshots/auto-save-list.png)
+
+- In Bonus Maps it keeps your level, items and gems, but not the Bonus Map itself. You return to your campaign level.
+- Smeagol and the Bonus Maps Sam are saved there too. They have no campaign, so you only see them in Bonus Maps, not in Load Game or Continue. The Sam from Frodo's campaign does appear on both.
+- After loading, the level resets, as is default by the game.
+
+### Safety copy
+
+Backpack 2 is saved twice. If one copy is damaged, the other one repairs it. This is only a precaution for the saves and prevent file corruption.
+
+The stash, artifacts and language have a safety copy too, checked at every start. Before, one damaged byte there could erase all save slots.
+
+### Unlocks
+
+Deleting a save does not clear your artifacts unless all 72 slots are empty. This is default game behaviour, when all saves are deleted you lose your artifacts.
+
+## 7. Options
+
+These settings apply to all heroes.
+
+![Options, with Auto Gems and HP Bars at the top and three new lines at the bottom](screenshots/options.png)
+
+| Setting | What it does |
+|---|---|
+| Auto Gems (L) | Automatically picks up nearby gems for you. Other loot stays on the ground. |
+| HP Bars (R) | Shows health bar above enemies. |
+| Skip Intro Screens | Goes straight to the title screen when you turn on the game. Basically a faster startup. |
+| Auto Save | Turn on/off. It's off by default due to being experimental. |
+| Animation Speed | How fast menus open and close. The speed of the game itself does not change. |
+
+Animation Speed has three choices:
+
+- **Default:** as in the original.
+- **Fast:** about half the time - it's my recommendation, makes the game feel snappier, while remaining faithful to the original.
+- **Remove Animations:** no menu animations. The fastest, but visually ugly. May be useful for speed runners?
+
+**HP Bars in a fight:**
+
+![Three enemies with health bars above them](screenshots/hp-bars.png)
+
+## 8. Loot, heroes and Bonus Maps
+
+- Rare items drop more often, and the same hero can find them again. The original games limits blue items to only drop once for a character, then it can never drop again.
+- Ten items that needed a link cable event can now drop in single player, including the Prestige Sword, Imperial Sword and Horn Bow.
+- Loot stays on the ground for about 5 minutes - original was 1 minute. The timer stops while your backpack is open. Leaving the area can still clear it.
+- Sam can be played without a link cable. In Bonus Maps, choose an empty slot and press Left or Right until you see him.
+- Highlight a locked Bonus Map to see how to unlock it.
+
+| Playing as Sam | How to unlock a Bonus Map |
+|:---:|:---:|
+| ![An empty slot with Sam selected](screenshots/play-as-sam.png) | ![Weathertop, locked: find all 8 artifacts](screenshots/bonus-map-hint.png) |
+
+- CPU optimization: in the original game, the processor never rests, even when it has nothing to do. Now it sleeps in the tiny pauses before each new frame. For example, it can sleep while you read a menu or stand in a quiet area, and little or not at all in a big fight. The game runs at the same speed and should use less battery. This is very difficult to test, but nothing should be affected or broken by this.
+
+## 9. The code
+
+Everything is in the [`source`](source) folder. [`qos.py`](source/qos.py) builds the game, and the text at the top explains how and what each file does.
+
+`maps.bin` holds the small level pictures of the map.
+
+The game itself is not included here. To build it you need your own game file, placed in that folder with the name `rom`.

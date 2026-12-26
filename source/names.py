@@ -1,0 +1,202 @@
+"""Names for the addresses used in this project.
+
+The game exists only in compiled form, so these names are ours. They were chosen
+by watching what each address is used for. Three kinds:
+
+    CAPITALS          data: the console's memory, the save file and the hardware
+    game.lower_case   routines of the original game, called with bl
+    REG_...           hardware registers, with their usual names
+
+Routines are called with their arguments in r0 to r3 and a fifth on the stack.
+They keep r4 to r7, and so do ours.
+"""
+
+
+class Address(int):
+    """A number that prints in hexadecimal, as the assembler text needs it."""
+
+    def __str__(self):
+        return hex(self)
+
+    def __format__(self, spec):
+        return hex(self) if not spec else int.__format__(self, spec)
+
+
+def addresses(**names):
+    for name, value in names.items():
+        globals()[name] = Address(value)
+
+
+# --- the game's memory
+addresses(
+    SHOP_CURSOR=0x3001C90,  # the cursor's object in a shop, its square at +98
+    SHOP_BAG_ICONS=0x3001C98,  # eight item pictures of the backpack in a shop
+    SHOP_KIND=0x3001CB8,  # 1 in Ranger Hollow
+    FRAME_FLAG=0x3001F10,  # bit 0 set at every screen refresh
+    BAG_CURSOR=0x3001FE0,  # the cursor's object in the backpack, its square at +98
+    BUTTON_A=0x3002030,  # button pictures on the save screens, shown when bit 0
+    BUTTON_R=0x3002034,  # of +232 is set
+    CAMERA=0x30020F8,  # x, y
+    OBJECT_LIST=0x3002420,  # everything alive in the level
+    VISIBLE_OBJECTS=0x3002428,  # how many are on the screen, their addresses at +8
+    LEVEL_OBJECTS=0x3003234,  # what the level contains, in groups
+    LEVEL_ENTRANCES=0x300324C,
+    MENU_LAYER=0x30032E0,  # address of the layout of background layer 1
+    HERO=0x3003C00,  # address of the hero's object, then his own data
+    HERO_HEALTH=0x3003C28,
+    HERO_ITEMS=0x3003C3C,  # 8 worn, then the 8 of the backpack
+    BACKPACK=0x3003C5C,
+    STASH_SHOWN=0x3003C7C,  # the stash page on the screen, 9 items
+    HERO_LEVEL=0x3003D9C,  # the hero's number at +3
+    PLAYERS=0x3003F58,
+    QUEST_TARGET=0x3004074,  # what the compass points to
+    PLAYER_KEYS=0x3004080,
+    KEYS_HELD=0x3004090,
+    KEYS_NEW=0x3004094,
+    GAME_FLAGS=0x3004144,  # 32 link play, 128 Bonus Maps
+    LEVEL=0x3004174,
+    FRAME_COUNT=0x30041A4,
+    SCREEN=0x30041B0,  # number of the screen, then five words of its own:
+    SCREEN_MODE=0x30041B4,
+    MENU_ROW=0x30041B8,
+    SCREEN_CURSOR=0x30041BC,
+    SCREEN_STATE=0x30041C0,
+    PREVIOUS_SCREEN=0x30041D0,
+    NEXT_SCREEN=0x30041F0,
+    SPRITE_COUNT=0x3004220,
+    SPRITE_LIST=0x3004B40,  # address of the sprites for the next refresh
+    CAMPAIGN_LEVEL=0x30055B0,  # kept here while in Bonus Maps
+    SLOT_RECORDS=0x3005630,  # the four heroes on the save screen, 112 bytes each
+    SAVE_HEAD=0x30057F0,  # the first 64 bytes of the save
+    STASH_FIRST_PAGE=0x30057F8,
+    LAST_SLOT=0x3005834,
+)
+
+# --- memory the original never uses
+addresses(
+    SAVE_PAGE=0x3007740,  # page of four save slots (72-slot edition)
+    BAG_NUMBER=0x3007744,  # 1 while the two backpacks are swapped
+    OTHER_BAG=0x3007748,  # the backpack that is not in use, 8 items
+    STASH_PAGE=0x3007768,  # 0 for the first
+    STASH_PAGES=0x3007770,  # pages 2 to 10, 9 items each
+    GUIDE_PAGE=0x30078C0,  # open page of Mods, 0 when closed
+    LEVEL_GAINED=0x30078C3,  # 1 until the autosave after a level up
+    AUTO_PAGE_OPEN=0x30078C4,  # 1 while the Auto Save pages show
+    CONTINUE_CHOSEN=0x30078C5,  # 1 on the way from Continue to the save screen
+    QUILL_TIME=0x30078C6,  # frames the quill still shows
+    STEADY_FRAMES=0x30078C7,  # frames without interruption, +128 while counting
+    AUTOSAVE_TIMER=0x30078C8,  # frames until the next autosave
+    AUTOSAVE_LEVEL=0x30078CC,  # level the timer belongs to, plus 1
+    SAVE_STATE=0x30078D0,  # see saves.py
+    QUILL_RED=0x30078D5,
+    LOCKS_SEEN=0x3007908,  # hash of the items on the screen, their locks at +4
+    AUTO_PAGE=0x3007910,  # page of the Auto Save list
+    COMPARE=0x3007914,  # page, number of pages and worn slot
+)
+
+# --- the save file. saves.py has the full layout
+addresses(
+    SAVE=0xE000000,
+    SAVE_SLOTS=0xE000040,
+    SAVE_OPTIONS=0xE004000,  # bit 0 Auto Gems off, bit 1 HP Bars off
+    SAVE_SKIP_INTRO=0xE004001,  # 117 on
+    SAVE_AUTOSAVE_ON=0xE004002,  # 117 on
+    SAVE_ANIMATION=0xE004003,  # 121 Fast, 122 none
+    SAVE_STASH_PAGES=0xE004100,
+    SAVE_LOCKS=0xE004400,  # 256 locked items
+    SAVE_LOCKS_LAST=0xE0047FC,
+    OLD_AUTOSAVE=0xE004800,  # of build 1.6.1, 0 once moved
+    BAG_COPY_1=0xE002000,  # backpack 2 of each slot, 64 bytes
+    BAG_COPY_2=0xE003200,  # the same again, 48 bytes
+    SAVE_NUMBER=0xE004010,
+    STASH_CHANGES=0xE004020,
+    AUTOSAVES=0xE005200,
+    STASH_BACKUP=0xE006000,
+    SAFETY_COPY=0xE006200,
+)
+
+# --- in the game file
+addresses(
+    ITEM_KINDS=0x8068F50,  # 40 bytes for each of the 15 kinds of items
+    RUNES=0x80691A8,
+    ENEMY=0x80150B9,  # what objects run that are ordinary enemies
+    LOAD_SAVE_PAGE=0x8FFDE49,  # part of the 72-slot edition
+)
+
+# --- hardware
+addresses(
+    REG_DISPCNT=0x4000000,
+    REG_VCOUNT=0x4000006,
+    REG_BG0CNT=0x4000008,
+    REG_BG2X=0x4000028,
+    REG_IME=0x4000208,
+    BG_COLOURS=0x5000000,
+    SPRITE_COLOURS=0x5000200,
+    VRAM=0x6000000,
+    VRAM_TEXT=0x6008000,
+    VRAM_HUD=0x600C000,
+    VRAM_SPRITES=0x6010000,
+)
+
+
+class game:
+    """Routines of the original game."""
+
+    free_objects = Address(0xBBC)
+    set_picture = Address(0x1AC4)
+    max_health = Address(0x10818)  # r0 level, r1 health now
+    setup_layer = Address(0x123E0)  # r0 layer, r1 settings
+    set_display = Address(0x12478)
+    add_to_display = Address(0x1250C)
+    clear_tiles = Address(0x12660)  # r0 layer, r1 x, r2 y, r3 width, [sp] height
+    load_picture = Address(0x12794)
+    free_layers = Address(0x12B04)
+    stop_effects = Address(0x16D70)
+    draw_text = Address(0x1D104)  # r0 tile, r1 x, r2 y, r3 text, [sp] 1 = centred
+    draw_page_number = Address(0x1D210)
+    setup_text = Address(0x1D578)
+    text_colour = Address(0x1D5C0)  # r0 font, r1 colour, r2 background
+    append_number = Address(0x1D844)
+    describe_shop_item = Address(0x1E568)
+    draw_shop_bag = Address(0x1EBC8)
+    offer_sale = Address(0x1EC8C)
+    item_picture = Address(0x1FFB0)
+    starting_items = Address(0x26424)
+    wait_for_screen = Address(0x2A398)
+    discard_item = Address(0x2C658)
+    describe_item = Address(0x2CFFC)
+    place_for_item = Address(0x2D634)  # where Equip would put it
+    apply_bonuses = Address(0x2DB90)  # r0 item, r1 its place, r3 1 = take away
+    clear_items = Address(0x2E8F0)
+    pick_up = Address(0x2F580)
+    draw_save_buttons = Address(0x30C80)
+    draw_save_card = Address(0x30DA0)
+    draw_save_hero = Address(0x311E4)
+    distance = Address(0x329E0)
+    open_screen = Address(0x33154)
+    open_screen_with = Address(0x33170)
+    finish_sprites = Address(0x366A4)
+    draw_option = Address(0x36AE8)
+    draw_pause_line = Address(0x398D0)
+    unpack_hero = Address(0x3C294)  # r0 record, r1 player
+    pack_hero = Address(0x3C6CC)  # r0 record, r1 level
+    blank_record = Address(0x3CC8C)
+    record_level = Address(0x3CD28)  # above 129 when there is no hero
+    write_head = Address(0x3CD6C)
+    write_slot = Address(0x3CE24)
+    check_head = Address(0x3CE60)
+    read_blocks = Address(0x3CF10)  # r0 first, r1 count, r2 target
+    write_blocks = Address(0x3CF40)
+    fade_out = Address(0x3D3CC)
+    fade_in = Address(0x3E148)
+    ask_trade = Address(0x3FDF0)
+    set_link_flag = Address(0x46D8C)
+    link_state = Address(0x46DC4)
+    play_sound = Address(0x46EEC)  # 2 move, 3 choose, 4 back, 5 refuse
+    leave_menu = Address(0x47230)  # every full-page screen ends with it
+    number_text = Address(0x477F0)
+    text = Address(0x47A68)  # r0 number of a text -> its address
+    choose_title_row = Address(0x48368)
+    draw_title_row = Address(0x4850C)
+    copy_words = Address(0x4DC4C)  # r0 from, r1 to, r2 count and mode
+    call_r4 = Address(0x4E0A0)

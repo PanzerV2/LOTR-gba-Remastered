@@ -1,0 +1,6 @@
+# the game and saves stay out of the repository
+*.gba
+*.sav
+source/rom
+source/shoprom
+__pycache__/
