@@ -145,6 +145,7 @@ There are 72 slots on 18 pages. This was not done by me - All credit goes to "su
 ### Continue
 
 Loads your latest save, manual or automatic. The title screen shows its hero and level.
+![Main menu with a Continue line that names the hero and level](screenshots/main-menu.png)
 
 ### Auto Save
 
