@@ -46,7 +46,7 @@ This is the original game with extra features. The story, levels and heroes are 
 | | B | Back |
 | Backpack | R / L | Backpack 2 / Backpack 1 |
 | | A | Item actions, with Compare |
-| | SELECT | Lock or unlock the item |
+| | SELECT | Lock or unlock the item - Locked items can't be sold or discarded |
 | Shops | L / R | Switch backpacks |
 | | A | Sell the item. Locked items cannot be sold. Unlock them first to sell |
 | Ranger Hollow | L / R | Change stash page |
