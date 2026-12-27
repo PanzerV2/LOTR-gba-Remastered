@@ -221,5 +221,3 @@ Animation Speed has three choices:
 Everything is in the [`source`](source) folder. [`qos.py`](source/qos.py) builds the game, and the text at the top explains how and what each file does.
 
 `maps.bin` holds the small level pictures of the map.
-
-The game itself is not included here. To build it you need your own game file, placed in that folder with the name `rom`.
