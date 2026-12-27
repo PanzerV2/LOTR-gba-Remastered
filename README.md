@@ -60,6 +60,10 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 
 ## 3. Map
 
+> [!WARNING]
+> The map functionality was done using Claude. I took the full picture of each level from the game's own graphics using an emulator. A script made each one small enough to fit on one GBA screen, with its own set of colours. All 122 pictures together take 2.8 MB and are stored in maps.bin.
+> Claude generated the map icons and graphics as per my instructions and stitched everything together.
+
 Press SELECT in a level and choose Map to see the whole level.
 
 | Pause menu | Map |
@@ -137,10 +141,6 @@ The stash has 10 pages with room for 90 items, shared by all heroes.
 - Only your latest manual save can put the stash back. With older saves and autosaves you can load anyway or cancel. If you load anyway, items may be lost or doubled.
 
 ## 6. Saving
-
-> [!WARNING]
-> The map functionality was done using Claude. I took the full picture of each level from the game's own graphics using an emulator. A script made each one small enough to fit on one GBA screen, with its own set of colours. All 122 pictures together take 2.8 MB and are stored in maps.bin.
-> Claude generated the map icons and graphics as per my instructions and stitched everything together.
 
 ### Save slots
 
