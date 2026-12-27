@@ -1,6 +1,4 @@
-# The Lord of the Rings: The Return of the King - REMASTERED
-
-Game Boy Advance, single player
+# The Lord of the Rings: The Return of the King (gba) - REMASTERED
 
 This is my vision of the game "remastered". The story, levels and heroes are the same. A short version of this guide is in the game: **Main menu > Mods**.
 
