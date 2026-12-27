@@ -2,14 +2,15 @@
 
 This is my vision of the game "remastered". The story, levels and heroes are the same. A short version of this guide is in the game: **Main menu > Mods**.
 
-| Main menu, with "Continue" and "Mods" | The guide in the game |
+| Main menu with "Continue" and "Mods" | The guide in the game |
 |:---:|:---:|
 | ![Main menu with a Continue line that names the hero and level](screenshots/main-menu.png) | ![First page of the Mods guide](screenshots/mods-guide.png) |
 
 > [!WARNING]
-> I did this entirely for fun during my vacation time and because I love this game.
-> AI was used for coding, review and for this GitHub page documentation.
+> I'm a Software Engineer but want to be clear - AI was used for coding, review and for this GitHub page documentation.
 > I've done tests on mGBA and played most campaigns on a Gameboy Advance SP using an EZ-Flash Omega Definitive Edition.
+> 
+> This was done entirely for fun during my vacation time and because I love this game.
 
 ## Contents
 
