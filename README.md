@@ -189,7 +189,7 @@ Deleting a save does not clear your artifacts unless all 72 slots are empty. Thi
 
 These settings apply to all heroes.
 
-![Options, with the five new lines at the bottom](screenshots/options.png)
+![Options, with the five new lines at the bottom](screenshots/options-menu.png)
 
 | Setting | What it does |
 |---|---|
