@@ -207,18 +207,18 @@ original:
     bx lr
 """,
 )
-# --- The Options screen: the title, then 13 lines, 10 pixels apart. The game has
+# --- The Options screen: the title, then 14 lines, 10 pixels apart. The game has
 # 8 of them, and ours follow: 8 Skip Intro Screens, 9 Auto Save, 10 Animation
-# Speed, 11 Auto Pickup Gems and 12 Enemy HP Bars.
+# Speed, 11 Auto Pickup Gems, 12 Enemy HP Bars and 13 Rare Drops.
 #
 # Most lines do not start on a row of tiles, so neighbours share tiles. Text is
 # therefore mixed into what is there, and only the pixels of the old value are
 # wiped. Every line has tiles of its own, so it can be drawn again at any time.
-OPTIONS = 13
+OPTIONS = 14
 OPTION_X, VALUE_X = 24, 152
 # How many tiles the longest name and value of a line are wide, in any language.
-option_widths = [11, 12, 14, 12, 12, 16, 11, 8, 14, 18, 22, 16, 17]
-option_ys = [24 + 10 * i for i in range(OPTIONS)]
+option_widths = [11, 12, 14, 12, 12, 16, 11, 8, 14, 18, 22, 16, 17, 21]
+option_ys = [20 + 10 * i for i in range(OPTIONS)]
 option_tiles = [256]
 for width, y in zip(option_widths, option_ys):
     option_tiles.append(option_tiles[-1] + (width + 1) * (2 if y % 8 else 1))
@@ -307,14 +307,18 @@ optnames = strings(
         "Animation Speed",
         "Auto Pickup Gems",
         "Enemy HP Bars",
+        "Rare Drops (blue items)",
     ],
     32,
 )
-optvalues = strings(["On", "Off", "Default", "Fast", "Remove Animations"], 20)
-# r0 = line 8 to 12 -> number of its value in optvalues. In the save, 117 is on for
-# lines 8 and 9, and 120 to 122 are the three speeds. The last two are bits, where
-# set means off, so that both are off in an empty save.
+optvalues = strings(["On", "Off", "Default", "Fast", "Remove Animations", "High", "Normal"], 20)
+# r0 = line 8 to 13 -> number of its value in optvalues. In the save, 117 is on for
+# lines 8 and 9, and 120 to 122 are the three speeds. Lines 11 and 12 are bits, where
+# set means off, so that both are off in an empty save. Line 13 has two bits: only the
+# value 2 is Normal, so that an empty save, all set or all clear, means High.
 value_of = add(f"""
+    cmp r0, #13
+    beq drops
     cmp r0, #11
     bhs bits
     ldr r1, ={SAVE_SKIP_INTRO-8}
@@ -341,6 +345,17 @@ bits:
     lsrs r1, r0
     movs r0, #1
     ands r0, r1
+    bx lr
+drops:
+    ldr r1, ={SAVE_OPTIONS}
+    ldrb r1, [r1]
+    movs r0, #12
+    ands r1, r0
+    movs r0, #6
+    cmp r1, #8
+    beq normal
+    movs r0, #5
+normal:
     bx lr
 """)
 # r0 = line, r1 = selected line: draw it.
@@ -413,11 +428,29 @@ toggle:
     adds r3, r0, #0
     cmp r3, #11
     blo bytes
-    // the last two are bits
+    cmp r3, #13
+    beq drops
+    // the two before the last are bits
     subs r0, #10
     ldr r1, ={SAVE_OPTIONS}
     ldrb r2, [r1]
     eors r0, r2
+    b store
+drops:
+    // 2 in bits 2 and 3 becomes 3, all else 2
+    ldr r1, ={SAVE_OPTIONS}
+    ldrb r2, [r1]
+    movs r0, #12
+    ands r0, r2
+    cmp r0, #8
+    beq high
+    bics r2, r0
+    movs r0, #8
+    b joined
+high:
+    movs r0, #4
+joined:
+    orrs r0, r2
     b store
 bytes:
     ldr r1, ={SAVE_SKIP_INTRO-8}

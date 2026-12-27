@@ -5,10 +5,15 @@ patch_one(0x3A9FE, "mov r8, r8")
 patch_one(0x2F624, "mov r8, r8")
 # Latch a level gain in the native XP loop. The normal gameplay
 # hook consumes it after XP rollover and point awards have finished.
+# Level 52, stored as 51, is the last one: drop the points that are left.
 hook(
     0x10734,
     f"""
     strb r1, [r2]
+    cmp r1, #51
+    bne more
+    movs r6, #0
+more:
     cmp r7, #0
     bne resume
     ldr r0, ={LEVEL_GAINED}

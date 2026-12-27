@@ -27,6 +27,7 @@ the size of anything, moves everything that follows it.
     autosave   when to autosave, and Continue on the main menu
     speed      Animation Speed
     warning    the question before a save of another version is used
+    bugfixes   bugs of the original game: fights, items, skills, prices, texts
     idle       letting the processor sleep
 
 How the texts of the routines are written: labels at the start of the line, all
@@ -77,11 +78,30 @@ hook(
     pop {{pc}}
 """,
 )
-# Rare items: leave out the extra chances of 1 in 20 and 1 in 10.
-for a in [0x3A9D8, 0x3AA24, 0x3AA70]:
-    patch_one(a, "mov r8, r8")
-# Without the first check, the jump that always refused has to go too.
-patch_one(0x3A9DA, "mov r8, r8")
+# Items with a name of their own have to pass one more chance, 1 in 20 or 1 in 10, or
+# another item takes their place. With Rare Drops on High, the dice always show the
+# highest number, which is the one that wins.
+luck = add(f"""
+    ldr r2, ={SAVE_OPTIONS}
+    ldrb r2, [r2]
+    movs r3, #12
+    ands r2, r3
+    cmp r2, #8
+    beq dice
+    adds r0, r1, #0
+    bx lr
+dice:
+    push {{lr}}
+    bl {game.random}
+    pop {{pc}}
+""")
+for a in [0x3A9D0, 0x3AA1C, 0x3AA68]:
+    call(a, luck)
+# Build 1.6.1 had left out what follows the dice. Put it back.
+patch_one(0x3A9D8, "beq 0x3a9dc")
+patch_one(0x3A9DA, "b 0x3aae2")
+patch_one(0x3AA24, "bne 0x3aae2")
+patch_one(0x3AA70, "bne 0x3aae2")
 # Ten items could only drop after a link cable event. Leave out that check.
 patch_one(0x3A96C, "b 0x3a97c")
 # Sam can always be chosen.
@@ -404,6 +424,7 @@ for part in (
     "autosave",
     "speed",
     "warning",
+    "bugfixes",
     "idle",
 ):
     exec(open(part + ".py", encoding="utf-8").read())
