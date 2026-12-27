@@ -209,7 +209,9 @@ Animation Speed has three choices:
 
 **HP Bars in a fight:**
 
-![Three enemies with health bars above them](screenshots/hp-bars.png)
+| Health bars above enemies | Attacking the troll |
+|:---:|:---:|
+| ![Three enemies with health bars above them](screenshots/hp-bars.png) | ![Animation: Aragorn attacks a troll and its health bar goes down](screenshots/hp-bars.gif) |
 
 ## 8. Loot, heroes and Bonus Maps
 
