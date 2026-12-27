@@ -9,7 +9,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Compare** item stats with what you are wearing
 - **Lock items** you want to keep, to avoid accidental selling or discard
 - **Continue** button, 72 save slots\* and auto save (experimental)
-- **Better loot:** rare items drop more often, and loot stays on the ground longer
+- **Better loot:** rare items drop more often, and loot stays on the ground 5 minutes (original is 1 minute)
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
 - **New options:** enemy HP bars, auto pickup gems, faster menus and skip intro
 - **Safer saves:** safety copies, and a warning when you use an older save
