@@ -13,7 +13,7 @@ the size of anything, moves everything that follows it.
     texts      everything we wrote on the screen, in five languages
     toolkit    how new code gets into the game
     base       backpack 2, and saving to battery memory
-    qos        this file: drops, Sam, Bonus Map hints, Auto Gems, stash pages
+    qos        this file: drops, Sam, Bonus Map hints, picking up gems, stash pages
     fav        locking items
     padlock    the small padlock on locked items
     compare    Compare in the item menu
@@ -172,87 +172,7 @@ for address in [0x134FE, 0x35112]:
     call(address, gethint)
 for address in [0x1351A, 0x3512E]:
     call(address, drawhint)
-# --- Auto Gems and HP Bars on the Options screen. In the save, a set bit means
-# off, so that both are off in an empty save.
-headings = strings(
-    [fill("L Auto Gems {}   R HP Bars {}", x, y) for y in ["On", "Off"] for x in ["On", "Off"]],
-    64,
-)
-# -> the heading that belongs to the two settings
-options_heading = add(f"""
-    ldr r0, ={SAVE_OPTIONS}
-    ldrb r0, [r0]
-    lsls r0, r0, #30
-    lsrs r0, r0, #24
-    ldr r1, ={headings}
-    adds r0, r0, r1
-    bx lr
-""")
-# Show it instead of "Options", in the middle of the screen.
-call(0x36968, options_heading)
-patch_one(0x36974, "movs r1, #120")
-hook(
-    0x36978,
-    f"""
-    push {{lr}}
-    sub sp, #4
-    str r7, [sp]
-    ldr r0, =430
-    bl {game.draw_text}
-    add sp, #4
-    pop {{pc}}
-""",
-)
-# L or R: change the setting, save it and draw the heading again.
-hook(
-    0x36AD8,
-    f"""
-    push {{lr}}
-    ldr r0, ={KEYS_NEW}
-    ldrh r0, [r0]
-    lsrs r0, r0, #8
-    cmp r0, #0
-    beq no
-    cmp r0, #2
-    bhi no
-    movs r1, #3
-    eors r0, r1
-    ldr r1, ={SAVE_OPTIONS}
-    ldrb r2, [r1]
-    eors r2, r0
-    strb r2, [r1]
-    movs r0, #2
-    bl {game.play_sound}
-    sub sp, #8
-    movs r0, #3
-    str r0, [sp]
-    movs r0, #0
-    str r0, [sp, #4]
-    movs r0, #3
-    movs r1, #0
-    movs r2, #0
-    movs r3, #30
-    bl {game.clear_tiles}
-    movs r0, #2
-    movs r1, #3
-    movs r2, #0
-    mvns r2, r2
-    bl {game.text_colour}
-    bl {options_heading}
-    adds r3, r0, #0
-    movs r0, #1
-    str r0, [sp]
-    ldr r0, =430
-    movs r1, #120
-    movs r2, #4
-    bl {game.draw_text}
-    add sp, #8
-no:
-    bl {game.finish_sprites}
-    pop {{pc}}
-""",
-)
-# --- Auto Gems. Objects of kind 13 and 14 lie on the ground, and those with 15 in
+# --- Auto Pickup Gems. Objects of kind 13 and 14 lie on the ground, and those with 15 in
 # the low four bits are gems. First: no button prompt for them.
 hook(
     0x2F178,

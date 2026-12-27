@@ -56,8 +56,6 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 | Ranger Hollow | L / R | Change stash page |
 | | SELECT | Switch backpacks |
 | | A | Move the item |
-| Options | L | Auto Gems on or off - on auto pickups gems when near |
-| | R | HP Bars on or off - toggle enemies health bars |
 | Load Game | Left | From page 1: see the autosaves. This also works in Bonus Maps. You cannot manually save on top of them |
 
 ## 3. Map
@@ -191,15 +189,15 @@ Deleting a save does not clear your artifacts unless all 72 slots are empty. Thi
 
 These settings apply to all heroes.
 
-![Options, with Auto Gems and HP Bars at the top and three new lines at the bottom](screenshots/options.png)
+![Options, with the five new lines at the bottom](screenshots/options.png)
 
 | Setting | What it does |
 |---|---|
-| Auto Gems (L) | Automatically picks up nearby gems for you. Other loot stays on the ground. |
-| HP Bars (R) | Shows health bar above enemies. |
 | Skip Intro Screens | Goes straight to the title screen when you turn on the game. Basically a faster startup. |
-| Auto Save | Turn on/off. It's off by default due to being experimental. |
+| Auto Save (EXPERIMENTAL) | Turn on/off. It's off by default due to being experimental. |
 | Animation Speed | How fast menus open and close. The speed of the game itself does not change. |
+| Auto Pickup Gems | Automatically picks up nearby gems for you. Other loot stays on the ground. |
+| Enemy HP Bars | Shows health bar above enemies. |
 
 Animation Speed has three choices:
 
@@ -207,7 +205,7 @@ Animation Speed has three choices:
 - **Fast:** about half the time - it's my recommendation, makes the game feel snappier, while remaining faithful to the original.
 - **Remove Animations:** no menu animations. The fastest, but visually ugly. May be useful for speed runners?
 
-**HP Bars in a fight:**
+**Enemy HP Bars in a fight:**
 
 | Health bars above enemies | Attacking the troll |
 |:---:|:---:|

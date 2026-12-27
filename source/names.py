@@ -99,7 +99,7 @@ addresses(
 addresses(
     SAVE=0xE000000,
     SAVE_SLOTS=0xE000040,
-    SAVE_OPTIONS=0xE004000,  # bit 0 Auto Gems off, bit 1 HP Bars off
+    SAVE_OPTIONS=0xE004000,  # bit 0 Auto Pickup Gems off, bit 1 Enemy HP Bars off
     SAVE_SKIP_INTRO=0xE004001,  # 117 on
     SAVE_AUTOSAVE_ON=0xE004002,  # 117 on
     SAVE_ANIMATION=0xE004003,  # 121 Fast, 122 none

@@ -1,4 +1,4 @@
-"""The Mods guide on the main menu, and our three lines on the Options screen."""
+"""The Mods guide on the main menu, and the Options screen."""
 
 
 # Code that empties a rectangle on a layer. The caller needs 8 bytes of stack.
@@ -207,121 +207,193 @@ original:
     bx lr
 """,
 )
-# The Options heading, 4 dots from the top.
+# --- The Options screen: the title, then 13 lines, 10 pixels apart. The game has
+# 8 of them, and ours follow: 8 Skip Intro Screens, 9 Auto Save, 10 Animation
+# Speed, 11 Auto Pickup Gems and 12 Enemy HP Bars.
+#
+# Most lines do not start on a row of tiles, so neighbours share tiles. Text is
+# therefore mixed into what is there, and only the pixels of the old value are
+# wiped. Every line has tiles of its own, so it can be drawn again at any time.
+OPTIONS = 13
+OPTION_X, VALUE_X = 24, 152
+# How many tiles the longest name and value of a line are wide, in any language.
+option_widths = [11, 12, 14, 12, 12, 16, 11, 8, 14, 18, 22, 16, 17]
+option_ys = [24 + 10 * i for i in range(OPTIONS)]
+option_tiles = [256]
+for width, y in zip(option_widths, option_ys):
+    option_tiles.append(option_tiles[-1] + (width + 1) * (2 if y % 8 else 1))
+assert len(option_tiles) == OPTIONS + 1 and option_tiles[-1] <= 768
+ys = data(bytes(option_ys))
+optiles = data(struct.pack(f"<{OPTIONS}H", *option_tiles[:-1]))
+# The title is the game's own, in the middle and 4 dots from the top.
+call(0x36968, game.text)
+patch_one(0x36974, "movs r1, #120")
 patch_one(0x36976, "movs r2, #4")
-# Options: 11 lines, 12 pixels apart. Every second line sits half a tile down,
-# so its text needs two rows of tiles: twice the tiles, and two rows to clear.
-ys = data(bytes([24 + 12 * i for i in range(8)]))
-optiles = data(b"".join(x.to_bytes(2, "little") for x in [246, 271, 321, 346, 396, 490, 540, 565]))
-# Height and first tile of a line.
+call(0x36978, game.draw_text)
+# r0 = height of a line: wipe its value. The map of the layer is at 0x600e000.
+wipevalue = add(f"""
+    push {{r4, r5, r6, r7, lr}}
+    adds r4, r0, #0
+    movs r5, #8
+line:
+    lsrs r1, r4, #3
+    lsls r1, r1, #6
+    ldr r2, ={VRAM + 0xE000 + VALUE_X // 8 * 2}
+    adds r2, r2, r1
+    movs r1, #7
+    ands r1, r4
+    lsls r1, r1, #2
+    ldr r3, ={VRAM_TEXT}
+    adds r3, r3, r1
+    movs r6, #{30 - VALUE_X // 8}
+    movs r7, #0
+cell:
+    ldrh r0, [r2]
+    lsls r0, r0, #22
+    lsrs r0, r0, #22
+    cmp r0, #226
+    blo empty
+    lsls r0, r0, #5
+    str r7, [r3, r0]
+empty:
+    adds r2, #2
+    subs r6, #1
+    bne cell
+    adds r4, #1
+    subs r5, #1
+    bne line
+    pop {{r4, r5, r6, r7, pc}}
+""")
+# The game's lines: height and first tile, with the old value wiped.
 hook(
     0x36B32,
     f"""
+    push {{lr}}
     ldr r0, ={optiles}
     lsls r1, r5, #1
     ldrh r0, [r0, r1]
     mov r8, r0
     ldr r6, ={ys}
     ldrb r6, [r6, r5]
-    adds r0, r5, #0
-    bx lr
-""",
-)
-# Clear one row of tiles, or two for the lines in between.
-hook(
-    0x36BF0,
-    """
-    movs r0, #1
-    lsls r1, r6, #29
-    beq one
-    movs r0, #2
-one:
-    str r0, [sp]
     adds r0, r6, #0
-    cmp r6, #0
-    bx lr
+    bl {wipevalue}
+    adds r0, r5, #0
+    pop {{pc}}
 """,
 )
-patch_one(0x36BFE, "mov r8, r8")
-patch_one(0x36C00, "mov r8, r8")
-# Number of the last line.
-for a in [0x36A36, 0x36E7E, 0x36EA8]:
-    patch_one(a, "cmp r4, #10" if a == 0x36A36 else "movs r2, #10")
-optnames = strings(["Skip Intro Screens", "Auto Save", "Animation Speed"], 20)
-optvalues = strings(["On", "Off", "Default", "Fast", "Remove Animations"], 20)
-optstart = data(b"".join(x.to_bytes(2, "little") for x in [615, 645, 695]))
-# r0 = line, r1 = selected line: draw it. The game draws 0 to 7, we draw 8 to 10:
-# Skip Intro Screens, Auto Save and Animation Speed. Their settings follow each
-# other in the save: 117 is on for the first two, 120 to 122 are the three speeds.
-row = add(f"""
-    push {{r4, lr}}
-    cmp r0, #8
-    bhs special
-    bl {game.draw_option}
-    pop {{r4, pc}}
-special:
-    sub sp, #8
-    str r0, [sp, #4]
-    adds r4, r1, #0
-    cmp r0, #10
-    bne regular
-    {clearbox(3,0,18,30,1)}
-    movs r0, #10
-    str r0, [sp, #4]
-regular:
-    movs r0, #1
-    movs r1, #3
-    ldr r2, [sp, #4]
-    cmp r4, r2
-    bne norm
-    movs r1, #0
-norm:
+# r0 = font, r1 = colour: text without a background
+mixed_colour = add(f"""
     movs r2, #0
+    mvns r2, r2
+    push {{lr}}
     bl {game.text_colour}
-    ldr r0, ={SAVE_SKIP_INTRO-8}
-    ldr r2, [sp, #4]
-    ldrb r0, [r0, r2]
-    movs r4, #0
-    cmp r2, #10
-    bne binary
-    movs r4, #2
-    subs r0, #120
-    cmp r0, #2
-    bhi named
-    adds r4, r4, r0
-    b named
-binary:
-    cmp r0, #117
-    beq named
-    movs r4, #1
-named:
-    movs r0, #20
-    muls r4, r0
-    ldr r0, ={optvalues}
-    adds r4, r4, r0
-    subs r2, #8
-    movs r0, #20
-    muls r0, r2
-    ldr r3, ={optnames}
-    adds r3, r3, r0
+    pop {{pc}}
+""")
+call(0x36B46, mixed_colour)
+patch_one(0x36B50, f"movs r1, #{OPTION_X}")
+patch_one(0x36B5C, f"movs r7, #{VALUE_X}")
+# Leave out clearing the rest of the row, which would cut into the neighbours.
+patch_one(0x36BDE, "b 0x36c0e")
+for a in range(0x36BE0, 0x36C0E, 2):
+    patch_one(a, "mov r8, r8")
+# Number of the last line.
+patch_one(0x36A36, f"cmp r4, #{OPTIONS - 1}")
+for a in [0x36E7E, 0x36EA8]:
+    patch_one(a, f"movs r2, #{OPTIONS - 1}")
+optnames = strings(
+    [
+        "Skip Intro Screens",
+        "Auto Save (EXPERIMENTAL)",
+        "Animation Speed",
+        "Auto Pickup Gems",
+        "Enemy HP Bars",
+    ],
+    32,
+)
+optvalues = strings(["On", "Off", "Default", "Fast", "Remove Animations"], 20)
+# r0 = line 8 to 12 -> number of its value in optvalues. In the save, 117 is on for
+# lines 8 and 9, and 120 to 122 are the three speeds. The last two are bits, where
+# set means off, so that both are off in an empty save.
+value_of = add(f"""
+    cmp r0, #11
+    bhs bits
+    ldr r1, ={SAVE_SKIP_INTRO-8}
+    ldrb r1, [r1, r0]
+    cmp r0, #10
+    beq speed
+    movs r0, #0
+    cmp r1, #117
+    beq done
+    movs r0, #1
+done:
+    bx lr
+speed:
+    movs r0, #2
+    subs r1, #120
+    cmp r1, #2
+    bhi done
+    adds r0, r0, r1
+    bx lr
+bits:
+    ldr r1, ={SAVE_OPTIONS}
+    ldrb r1, [r1]
+    subs r0, #11
+    lsrs r1, r0
+    movs r0, #1
+    ands r0, r1
+    bx lr
+""")
+# r0 = line, r1 = selected line: draw it.
+row = add(f"""
+    push {{r4, r5, r6, lr}}
+    cmp r0, #8
+    bhs ours
+    bl {game.draw_option}
+    pop {{r4, r5, r6, pc}}
+ours:
+    sub sp, #4
+    adds r4, r0, #0
+    movs r0, #1
+    cmp r4, r1
+    beq selected
+    movs r1, #3
+    b colour
+selected:
+    movs r1, #0
+colour:
+    bl {mixed_colour}
+    ldr r5, ={ys}
+    ldrb r5, [r5, r4]
+    adds r0, r5, #0
+    bl {wipevalue}
+    adds r0, r4, #0
+    bl {value_of}
+    movs r1, #20
+    muls r0, r1
+    ldr r6, ={optvalues}
+    adds r6, r6, r0
     movs r0, #0
     str r0, [sp]
-    ldr r0, ={optstart}
-    lsls r1, r2, #1
+    ldr r3, ={optnames}
+    adds r0, r4, #0
+    subs r0, #8
+    lsls r0, r0, #5
+    adds r3, r3, r0
+    ldr r0, ={optiles}
+    lsls r1, r4, #1
     ldrh r0, [r0, r1]
-    movs r1, #12
-    muls r2, r1
-    adds r2, #120
-    str r2, [sp, #4]
-    movs r1, #64
+    movs r1, #{OPTION_X}
+    adds r2, r5, #0
     bl {game.draw_text}
-    adds r3, r4, #0
-    ldr r2, [sp, #4]
-    movs r1, #152
+    adds r3, r6, #0
+    adds r2, r5, #0
+    movs r1, #{VALUE_X}
     bl {game.draw_text}
-    add sp, #8
-    pop {{r4, pc}}
+    add sp, #4
+    pop {{r4, r5, r6, pc}}
 """)
+# L and R do nothing here.
+call(0x36AD8, game.finish_sprites)
 # Everywhere the game draws a line.
 for a in [0x36A2C, 0x36E3A, 0x36EB8, 0x36EC0]:
     call(a, row)
@@ -339,6 +411,15 @@ for a, old in [(0x36A8E, 0x36F20), (0x36AB6, 0x36C1C)]:
     pop {{pc}}
 toggle:
     adds r3, r0, #0
+    cmp r3, #11
+    blo bytes
+    // the last two are bits
+    subs r0, #10
+    ldr r1, ={SAVE_OPTIONS}
+    ldrb r2, [r1]
+    eors r0, r2
+    b store
+bytes:
     ldr r1, ={SAVE_SKIP_INTRO-8}
     adds r1, r1, r0
     ldrb r0, [r1]

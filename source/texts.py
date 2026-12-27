@@ -104,11 +104,23 @@ WORDS = {
         "Senza animazioni",
         "Sin animaciones",
     ),
-    "L Auto Gems {}   R HP Bars {}": (
-        "L Gemmes auto {}   R Barre vie {}",
-        "L Auto-Juwelen {}   R TP-Balken {}",
-        "L Gemme auto {}   R Barre vita {}",
-        "L Gemas auto {}   R Barras vida {}",
+    "Auto Save (EXPERIMENTAL)": (
+        "Sauvegarde auto (EXPÉRIM.)",
+        "Auto-Speichern (EXPERIM.)",
+        "Salvataggio auto (SPERIM.)",
+        "Autoguardado (EXPERIM.)",
+    ),
+    "Auto Pickup Gems": (
+        "Ramassage auto gemmes",
+        "Juwelen autom. sammeln",
+        "Raccolta auto gemme",
+        "Recoger gemas auto",
+    ),
+    "Enemy HP Bars": (
+        "Barres de vie ennemies",
+        "TP-Balken der Gegner",
+        "Barre vita nemici",
+        "Barras de vida enemigas",
     ),
     # shops and Ranger Hollow
     "L/R Stash  {}/10": (
@@ -331,8 +343,8 @@ GUIDE["en"] = [
         "Artifacts are lost only if you delete all saves.",
     ],
     [
-        "Auto Save",
-        "Experimental: keep saving by hand too.",
+        "Auto Save (EXPERIMENTAL)",
+        "Keep saving by hand too.",
         "Off by default. Turn it on in Options.",
         "Saves about every minute, after a level up",
         "and after entering a new area.",
@@ -350,11 +362,11 @@ GUIDE["en"] = [
     ],
     [
         "Options",
-        "L: Auto Gems picks up nearby gems for you.",
-        "R: HP Bars shows health bars above enemies.",
         "Skip Intro Screens: the game starts faster.",
-        "Auto Save: on or off.",
+        "Auto Save (EXPERIMENTAL): on or off.",
         "Animation Speed: see the next page.",
+        "Auto Pickup Gems: picks up nearby gems.",
+        "Enemy HP Bars: health bars above enemies.",
         "These settings apply to all heroes.",
     ],
     [
@@ -465,8 +477,8 @@ GUIDE["fr"] = [
         "Tout effacer fait perdre les artefacts.",
     ],
     [
-        "Sauvegarde auto",
-        "Expérimental : sauvegardez aussi à la main.",
+        "Sauvegarde auto (EXPÉRIMENTAL)",
+        "Sauvegardez aussi à la main.",
         "Inactive au départ. Activez-la dans Options.",
         "Toutes les minutes environ, après un niveau",
         "gagné et en entrant dans une nouvelle zone.",
@@ -484,11 +496,11 @@ GUIDE["fr"] = [
     ],
     [
         "Options",
-        "L : Gemmes auto ramasse les gemmes proches.",
-        "R : Barre vie montre la vie des ennemis.",
         "Saut de l'intro : le jeu démarre plus vite.",
-        "Sauvegarde auto : avec ou sans.",
+        "Sauvegarde auto (EXPÉRIM.) : avec ou sans.",
         "Vitesse anim. : voir page suivante.",
+        "Ramassage auto gemmes : prend les plus proches.",
+        "Barres de vie ennemies : au-dessus d'eux.",
         "Ces réglages valent pour tous les héros.",
     ],
     [
@@ -599,8 +611,8 @@ GUIDE["de"] = [
         "Artefakte verlierst du nur, wenn alles weg ist.",
     ],
     [
-        "Auto-Speichern",
-        "Experimentell: Speichere auch von Hand.",
+        "Auto-Speichern (EXPERIMENTELL)",
+        "Speichere auch von Hand.",
         "Anfangs aus. Schalte es in Optionen ein.",
         "Etwa jede Minute, nach einem Levelaufstieg",
         "und beim Betreten eines neuen Gebiets.",
@@ -618,11 +630,11 @@ GUIDE["de"] = [
     ],
     [
         "Optionen",
-        "L: Auto-Juwelen sammelt nahe Juwelen ein.",
-        "R: TP-Balken zeigt die TP der Gegner.",
         "Intro auslassen: Das Spiel startet schneller.",
-        "Auto-Speichern: ein oder aus.",
+        "Auto-Speichern (EXPERIM.): ein oder aus.",
         "Animationstempo: siehe nächste Seite.",
+        "Juwelen autom. sammeln: hebt nahe Juwelen auf.",
+        "TP-Balken der Gegner: zeigt ihre TP über ihnen.",
         "Das alles gilt für alle Helden.",
     ],
     [
@@ -733,8 +745,8 @@ GUIDE["it"] = [
         "Se elimini tutto, perdi anche i manufatti.",
     ],
     [
-        "Salvataggio auto",
-        "Sperimentale: salva anche a mano.",
+        "Salvataggio auto (SPERIMENTALE)",
+        "Salva anche a mano.",
         "All'inizio è spento. Attivalo in Opzioni.",
         "Circa ogni minuto, dopo un aumento di livello",
         "e quando entri in una nuova area.",
@@ -752,11 +764,11 @@ GUIDE["it"] = [
     ],
     [
         "Opzioni",
-        "L: Gemme auto raccoglie le gemme vicine.",
-        "R: Barre vita mostra la vita dei nemici.",
         "Salta introduzione: il gioco parte prima.",
-        "Salvataggio auto: sì o no.",
+        "Salvataggio auto (SPERIM.): sì o no.",
         "Velocità animaz.: vedi pagina seguente.",
+        "Raccolta auto gemme: prende quelle vicine.",
+        "Barre vita nemici: la vita sopra i nemici.",
         "Valgono per tutti gli eroi.",
     ],
     [
@@ -867,8 +879,8 @@ GUIDE["es"] = [
         "Solo si borras todo pierdes los Objetos.",
     ],
     [
-        "Autoguardado",
-        "Experimental: guarda también a mano.",
+        "Autoguardado (EXPERIMENTAL)",
+        "Guarda también a mano.",
         "Al principio está apagado. Actívalo en Opciones.",
         "Cada minuto más o menos, al subir de nivel",
         "y al entrar en una zona nueva.",
@@ -886,11 +898,11 @@ GUIDE["es"] = [
     ],
     [
         "Opciones",
-        "L: Gemas auto recoge las gemas cercanas.",
-        "R: Barras vida muestra la vida enemiga.",
         "Omitir intro: el juego arranca antes.",
-        "Autoguardado: sí o no.",
+        "Autoguardado (EXPERIM.): sí o no.",
         "Vel. animación: ver página siguiente.",
+        "Recoger gemas auto: recoge las cercanas.",
+        "Barras de vida enemigas: su vida sobre ellos.",
         "Valen para todos los héroes.",
     ],
     [
