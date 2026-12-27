@@ -2,6 +2,21 @@
 
 This is my vision of the game "remastered". The story, levels and heroes are the same. A short version of this guide is in the game: **Main menu > Mods**.
 
+**What's new:**
+
+- **In-game map** of every level, with zoom, your current objective and Shrines/Forges/Ranger Hollows
+- **Second backpack** (16 items in total) and **Ranger Hollow (shared stash)** with room for 90 items
+- **Compare** item stats with what you are wearing
+- **Lock items** you want to keep, to avoid accidental selling or discard
+- **Continue** button, 72 save slots\* and auto save (experimental)
+- **Better loot:** rare items drop more often, and loot stays on the ground longer
+- **Link cable content in single player:** ten special items, and Sam in Bonus Maps
+- **New options:** enemy HP bars, auto pickup gems, faster menus and skip intro
+- **Safer saves:** safety copies, and a warning when you use an older save
+- **All new texts in five languages:** English, French, German, Italian and Spanish
+
+\* The 72 save slots were made by "supersaiyajinstackz". See [Save slots](#save-slots).
+
 | Main menu with "Continue" and "Mods" | The guide in the game |
 |:---:|:---:|
 | ![Main menu with a Continue line that names the hero and level](screenshots/main-menu.png) | ![First page of the Mods guide](screenshots/mods-page-1.png) |
