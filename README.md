@@ -283,7 +283,8 @@ Animation Speed has three choices:
 
 ## 9. Bug fixes
 
-These are bugs of the original game. Most of them were found and first fixed by **TheKidPunisher**, some together with **Ïgni** (Bug Fixes V1.4.1), and are used here with permission. Thank you both! The ones marked with \* were found while checking that list.
+These are bugs of the original game. Most of them were found and first fixed by **TheKidPunisher**, some together with **Ïgni** (Bug Fixes V1.4.1), and are used here with permission. Thank you both! See https://drive.google.com/drive/folders/1AIO0perNEfQXuQvjX59MvxOz34I4ssJp for full details. 
+The ones marked with \* were other bugs found while checking that list and comparing to game files.
 
 ![The bug fixes page of the Mods guide](screenshots/mods-guide-bug-fixes.png)
 
