@@ -15,6 +15,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 ## Contents
 
 1. [Before you play](#1-before-you-play)
+   - [How to get the game](#how-to-get-the-game)
 2. [Buttons at a glance](#2-buttons-at-a-glance)
 3. [Map](#3-map)
 4. [Backpacks and items](#4-backpacks-and-items)
@@ -25,6 +26,28 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 9. [The code](#9-the-code)
 
 ## 1. Before you play
+
+### How to get the game
+
+The game itself is not on this page. You need your own original `.gba` file, and the patch turns it into this version. Your original file is not changed.
+
+1. Download the patch: [**REMASTERED.bps**](https://github.com/PanzerV2/LOTR-gba-Remastered/raw/main/Lord%20of%20the%20Rings,%20The%20-%20The%20Return%20of%20the%20King%20-%20REMASTERED.bps)
+2. Open [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) in your browser.
+3. In "ROM file", choose your original `.gba` file.
+4. In "Patch file", choose the `.bps` file you downloaded.
+5. If "ROM file" is green, click "Apply patch". The new game is downloaded, with "(patched)" in its name.
+6. Rename it to `Lord of the Rings, The - The Return of the King - REMASTERED.gba`.
+
+> [!IMPORTANT]
+> If you see "Source ROM checksum mismatch", do not continue. The site still lets you click "Apply patch", but the game would be broken. It means your file is a different version, or was already modded. You need the untouched original "(USA, Europe) (En,Fr,De,Es,It)", with CRC32 `7590ebfa`.
+
+| Right file | Wrong file |
+|:---:|:---:|
+| ![ROM file is green and there is no error](screenshots/patch-right-file.png) | ![ROM file is red, with the message Source ROM checksum mismatch](screenshots/patch-wrong-file.png) |
+
+When there is a new patch, use it on your original file again, not on the patched game. Keep your `.sav` file.
+
+### Before the first start
 
 - Make a copy of your save first.
 - Set the save type to SRAM (32 KB) if your emulator or flashcart asks.
