@@ -159,7 +159,8 @@ Loads your latest save, manual or automatic. The title screen shows its hero and
 
 Turn it on in Options. It is off by default.
 
-> **DISCLAIMER: EXPERIMENTAL.** Do not rely solely on auto save. Still do regular manual saves. I've done many tests so far and found no issues, but cannot 100% guarantee it always works.
+> [!WARNING]
+> **EXPERIMENTAL.** Do not rely solely on auto save. Still do regular manual saves. I've done many tests so far and found no issues, but cannot 100% guarantee it always works.
 
 | Saved successfully | It did not save, and tries again by itself |
 |:---:|:---:|
