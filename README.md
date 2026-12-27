@@ -2,11 +2,16 @@
 
 Game Boy Advance, single player
 
-This is the original game with extra features. The story, levels and heroes are the same. A short version of this guide is in the game: **Main menu > Mods**.
+This is my vision of the game "remastered". The story, levels and heroes are the same. A short version of this guide is in the game: **Main menu > Mods**.
 
 | Main menu, with Continue | The guide in the game |
 |:---:|:---:|
 | ![Main menu with a Continue line that names the hero and level](screenshots/main-menu.png) | ![First page of the Mods guide](screenshots/mods-guide.png) |
+
+> [!WARNING]
+> I did this entirely for fun during my vacation time and because I love this game.
+> AI was used for coding, review and for this GitHub page documentation.
+> The map functionality was done using Claude. I took the full picture of each level from the game's own graphics using an emulator on my side. Claude generated the map icons and graphics as per my instructions and stitched everything together.
 
 ## Contents
 
