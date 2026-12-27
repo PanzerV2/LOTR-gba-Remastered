@@ -6,7 +6,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 |:---:|:---:|
 | ![Main menu with a Continue line that names the hero and level](screenshots/main-menu.png) | ![First page of the Mods guide](screenshots/mods-page-1.png) |
 
-> [!WARNING]
+> [!NOTE]
 > I'm a Software Engineer but want to be clear - AI was used for coding, review and for this GitHub page documentation.
 > I've done tests on mGBA and played most campaigns on a Gameboy Advance SP using an EZ-Flash Omega Definitive Edition. I've only tested in single player.
 > 
@@ -34,7 +34,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 
 ### Using an older save
 
-Saves from the original game, or from the version with only extra save slots, work here too. The first time you use one, the game shows a warning. Nothing in the save changes until you choose "Yes".
+Saves from the original game, or from the version with only extra save slots, work here too. The first time you use one, the game shows a . Nothing in the save changes until you choose "Yes".
 
 On a flashcart (like EZ-Flash Omega), convert the save to SRAM first. An old save file is too small there, so new progress can be lost. On an emulator like mGBA you do not need to convert it, but it is still an easy way to get a backup.
 
@@ -43,9 +43,9 @@ On a flashcart (like EZ-Flash Omega), convert the save to SRAM first. An old sav
 3. Download both files: the untouched copy, named "(original backup)", and the converted 32 KB save.
 4. Give the converted save the same name as the `.gba` file. The page does this for you if you type the name there.
 
-| The warning in the game | The save converter |
+| The  in the game | The save converter |
 |:---:|:---:|
-| ![Warning: this save is from the original game or from another version of it. Yes or No, with No selected](screenshots/old-save-warning.png) | ![The converter page with three heroes found and two downloads](screenshots/save-converter.png) |
+| ![: this save is from the original game or from another version of it. Yes or No, with No selected](screenshots/old-save-.png) | ![The converter page with three heroes found and two downloads](screenshots/save-converter.png) |
 
 ### EZ-Flash Omega Definitive Edition
 
@@ -75,7 +75,7 @@ On a flashcart (like EZ-Flash Omega), convert the save to SRAM first. An old sav
 
 ## 3. Map
 
-> [!WARNING]
+> [!NOTE]
 > The map functionality was done using Claude. I took the full picture of each level from the game's own graphics using an emulator. A script made each one small enough to fit on one GBA screen, with its own set of colours. All 122 pictures together take 2.8 MB and are stored in maps.bin.
 > Claude generated the map icons and graphics as per my instructions and stitched everything together.
 
