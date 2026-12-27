@@ -315,7 +315,6 @@ The ones marked with \* were other bugs found while checking that list and compa
 - Bonuses to spirit regeneration did almost nothing.
 - The stats screen shows the real limit of 75% for Dodge and Shield Block.
 
-Your save works as before. Items get their new numbers when you load.
 
 ## 10. The code
 
