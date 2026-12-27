@@ -13,7 +13,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
 - **New options:** enemy HP bars, auto pickup gems, faster menus and skip intro
 - **Safer saves:** safety copies, and a warning when you use an older save
-- **All new texts in five languages:** English, French, German, Italian and Spanish
+- **All new texts in five languages:** English, French, German, Italian and Spanish (they are all machine translated)
 
 \* The 72 save slots were made by "supersaiyajinstackz". See [Save slots](#save-slots).
 
