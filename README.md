@@ -36,7 +36,7 @@ The game itself is not on this page. You need your own original `.gba` file, and
 3. In "ROM file", choose your original `.gba` file.
 4. In "Patch file", choose the `.bps` file you downloaded.
 5. If "ROM file" is green, click "Apply patch". The new game is downloaded, with "(patched)" in its name.
-6. Rename it to `Lord of the Rings, The - The Return of the King - REMASTERED.gba`.
+6. (Optional) Rename it to `Lord of the Rings, The - The Return of the King - REMASTERED.gba` (or any name you like).
 
 > [!IMPORTANT]
 > If you see "Source ROM checksum mismatch", do not continue. The site still lets you click "Apply patch", but the game would be broken. It means your file is a different version, or was already modded. You need the untouched original "(USA, Europe) (En,Fr,De,Es,It)", with CRC32 `7590ebfa`.
