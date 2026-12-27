@@ -49,6 +49,7 @@ addresses(
     STASH_SHOWN=0x3003C7C,  # the stash page on the screen, 9 items
     HERO_LEVEL=0x3003D9C,  # the hero's number at +3
     PLAYERS=0x3003F58,
+    LANGUAGE=0x300215C,  # 0 English, 1 French, 2 German, 3 Italian, 4 Spanish
     QUEST_TARGET=0x3004074,  # what the compass points to
     PLAYER_KEYS=0x3004080,
     KEYS_HELD=0x3004090,

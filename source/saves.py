@@ -1085,8 +1085,10 @@ label = add(f"""
     ldr r0, ={string("Continue")}
     pop {{r4, r5, pc}}
 known:
+    ldr r0, ={string("Continue: ")}
+    bl {local_text}
+    adds r1, r0, #0
     ldr r0, ={SAVE_STATE+TEXT}
-    ldr r1, ={string("Continue: ")}
     bl {join}
     adds r5, r0, #0
     ldrb r0, [r4, #{NEWEST_HERO}]

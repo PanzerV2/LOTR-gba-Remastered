@@ -10,6 +10,7 @@ The parts share their names and are placed in this order. Changing the order, or
 the size of anything, moves everything that follows it.
 
     names      what the addresses in the game are
+    texts      everything we wrote on the screen, in five languages
     toolkit    how new code gets into the game
     base       backpack 2, and saving to battery memory
     qos        this file: drops, Sam, Bonus Map hints, Auto Gems, stash pages
@@ -32,8 +33,49 @@ else indented; // starts a comment; {NAMES} are filled in when building, which i
 why the brackets of the assembler appear twice.
 """
 
-for part in ("names", "toolkit", "base"):
-    exec(open(part + ".py").read())
+for part in ("names", "texts", "toolkit", "base"):
+    exec(open(part + ".py", encoding="utf-8").read())
+# --- Our texts in the language of the game. The code uses the English ones, and
+# the other languages follow at a fixed distance.
+# r0 = text -> the same in the chosen language. Leaves all other texts alone.
+local_text = add(f"""
+    push {{r1, r2, lr}}
+    ldr r1, ={ROM_START+TEXTS}
+    subs r2, r0, r1
+    lsrs r2, r2, #14
+    bne out
+    ldr r2, ={LANGUAGE}
+    ldrb r2, [r2]
+    cmp r2, #{len(LANGUAGES)-1}
+    bhi out
+    lsls r2, r2, #14
+    adds r0, r0, r2
+out:
+    pop {{r1, r2, pc}}
+""")
+# The two routines that draw text, at the point where they pick it up.
+hook(
+    0x1D10E,
+    f"""
+    push {{lr}}
+    mov sl, r0
+    adds r0, r3, #0
+    bl {local_text}
+    adds r6, r0, #0
+    pop {{pc}}
+""",
+)
+hook(
+    0x1D220,
+    f"""
+    str r0, [sp, #0x120]
+    push {{lr}}
+    adds r0, r3, #0
+    bl {local_text}
+    adds r5, r0, #0
+    pop {{pc}}
+""",
+)
 # Rare items: leave out the extra chances of 1 in 20 and 1 in 10.
 for a in [0x3A9D8, 0x3AA24, 0x3AA70]:
     patch_one(a, "mov r8, r8")
@@ -58,6 +100,7 @@ hook(
     cmp r5, #1
     bne old
     ldr r0, ={string("XP to level")}
+    bl {local_text}
     pop {{pc}}
 old:
     bl {game.text}
@@ -66,24 +109,7 @@ old:
 )
 # Locked Bonus Maps: a name and three lines on how to unlock each.
 bonus_hints = strings(
-    [
-        "Moria",
-        "Defeat 2000",
-        "enemies with",
-        "one hero.",
-        "Weathertop",
-        "Find all 8",
-        "artifacts.",
-        "",
-        "Helm's Deep",
-        "Finish the",
-        "game with",
-        "one hero.",
-        "Fangorn",
-        "Finish with",
-        "all six",
-        "heroes.",
-    ],
+    [text for hint in zip(*BONUS_HINTS.values()) for text in zip(*hint)],
     16,
 )
 # The game asks for the text "Locked" (106): give the hint of the selected map.
@@ -149,14 +175,15 @@ for address in [0x1351A, 0x3512E]:
 # --- Auto Gems and HP Bars on the Options screen. In the save, a set bit means
 # off, so that both are off in an empty save.
 headings = strings(
-    [f"L Auto Gems {x}   R HP Bars {y}" for y in ["On", "Off"] for x in ["On", "Off"]], 32
+    [fill("L Auto Gems {}   R HP Bars {}", x, y) for y in ["On", "Off"] for x in ["On", "Off"]],
+    64,
 )
 # -> the heading that belongs to the two settings
 options_heading = add(f"""
     ldr r0, ={SAVE_OPTIONS}
     ldrb r0, [r0]
     lsls r0, r0, #30
-    lsrs r0, r0, #25
+    lsrs r0, r0, #24
     ldr r1, ={headings}
     adds r0, r0, r1
     bx lr
@@ -422,7 +449,7 @@ loop:
 end:
     bx lr
 """)
-titles = strings(["L/R Stash  " + str(i) + "/10" for i in range(1, 11)], 32)
+titles = strings([fill("L/R Stash  {}/10", (str(i),) * 5) for i in range(1, 11)], 32)
 # Heading of Ranger Hollow (text 298): add the page.
 hook(
     0x1DE12,
@@ -457,6 +484,6 @@ for part in (
     "speed",
     "idle",
 ):
-    exec(open(part + ".py").read())
+    exec(open(part + ".py", encoding="utf-8").read())
 print("low area", hex(pos), "of 0x286200, new area", hex(high_pos), "of", hex(LIMIT))
 open("shoprom", "wb").write(rom)

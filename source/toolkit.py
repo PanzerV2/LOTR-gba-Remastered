@@ -3,7 +3,9 @@
 New code and data go into two areas:
 
     low    0x283400 to 0x286200, unused space inside the original 16 MB
-    high   0x1000000 to 0x10FE000, one extra megabyte, for everything large
+    high   0x1000000 to 0x10E0000, one extra megabyte, for everything large
+
+After those come our texts, 16 KB for each of the five languages.
 
 swap_area() switches between them. What add(), data() and string() return is the
 address of the new piece, ready to be used in the text of the next routine.
@@ -16,7 +18,8 @@ import zlib
 from keystone import KS_ARCH_ARM, KS_MODE_THUMB, Ks
 
 LOW, LOW_END = 0x283400, 0x286200
-HIGH, LIMIT = 0x1000000, 0x10FE000
+HIGH, LIMIT = 0x1000000, 0x10E0000
+TEXTS, TEXTS_SIZE = 0x10E0000, 0x4000
 ROM_START = 0x8000000  # where the console sees the game file
 
 rom = bytearray(open("rom", "rb").read())
@@ -30,6 +33,7 @@ rom += bytes(0x100000)
 assembler = Ks(KS_ARCH_ARM, KS_MODE_THUMB)
 pos = LOW  # next free byte in the area in use
 high_pos = HIGH  # the same for the other area
+text_pos = TEXTS
 veneers = {}
 
 
@@ -156,11 +160,37 @@ def data(values):
     return ROM_START + start
 
 
-def string(text):
-    return data(text.encode() + b"\0")
+def translate(text):
+    """A text in every language. A tuple is translated already."""
+    if isinstance(text, tuple):
+        return text
+    return (text,) * len(LANGUAGES) if text in SAME else (text, *WORDS[text])
+
+
+def fill(text, *values):
+    """Translate a text and put values where it has {}."""
+    values = [translate(value) for value in values]
+    return tuple(t.format(*v) for t, v in zip(translate(text), zip(*values)))
 
 
 def strings(texts, size):
-    """Store texts one after the other, each in a field of size bytes."""
-    assert all(len(text) < size for text in texts)
-    return data(b"".join(text.encode().ljust(size, b"\0") for text in texts))
+    """Store texts one after the other, each in a field of size bytes.
+
+    Returns the address of the English ones. Every other language has the same
+    layout, a whole number of TEXTS_SIZE further on. local_text finds the right one.
+    """
+    global text_pos
+    versions = [[encode(t) for t in language] for language in zip(*map(translate, texts))]
+    start = text_pos
+    text_pos = (start + size * len(texts) + 3) & ~3
+    assert text_pos <= TEXTS + TEXTS_SIZE
+    for number, version in enumerate(versions):
+        assert all(len(text) < size for text in version), version
+        stored = b"".join(text.ljust(size, b"\0") for text in version)
+        place = start + number * TEXTS_SIZE
+        rom[place : place + len(stored)] = stored
+    return ROM_START + start
+
+
+def string(text):
+    return strings([text], max(len(t) for t in translate(text)) + 1)

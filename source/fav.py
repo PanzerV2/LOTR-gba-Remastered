@@ -132,6 +132,7 @@ hook(
     lsls r1, r1, #26
     bmi normal
     ldr r0, ={string("Compare")}
+    bl {local_text}
     pop {{pc}}
 notfifth:
     ldr r1, =317
@@ -143,6 +144,7 @@ notfifth:
     ldr r0, =317
     beq normal
     ldr r0, ={string("Locked")}
+    bl {local_text}
     pop {{pc}}
 normal:
     bl {game.text}
@@ -174,7 +176,9 @@ normal:
 hook(
     0x2A894,
     f"""
+    push {{lr}}
     ldr r0, ={string("Press SELECT on an item to lock or unlock it.")}
-    bx lr
+    bl {local_text}
+    pop {{pc}}
 """,
 )

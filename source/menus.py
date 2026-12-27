@@ -42,9 +42,7 @@ warning = add(
     + clearbox(1, 15, 10, 15, 10)
     + "".join(
         line(40 + i * 20, 180, 88 + i * 12, t, 0 if i == 0 else 3)
-        for i, t in enumerate(
-            ["Locked items cannot", "be sold.", "Press SELECT in", "your backpack", "to unlock."]
-        )
+        for i, t in enumerate(zip(*LOCKED_ITEM.values()))
     )
     + """
     add sp, #8
@@ -69,151 +67,22 @@ old:
 for a in [0x48526, 0x4845E, 0x48490]:
     call(a, name)
 # Main menu > Mods: a title and up to six lines per page, 51 characters at most
-pages = [
-    [
-        "Backpacks",
-        "Press START to open your backpack.",
-        "There are two, with 8 items each.",
-        "R: Backpack 2. L: back to Backpack 1.",
-        "At a Shrine or Forge, L/R also switches them",
-        "and A sells an item. The game asks first.",
-        "Backpack 2 and the stash have safety copies.",
-    ],
-    [
-        "Compare gear",
-        "Press A on an item and choose Compare.",
-        "You see it next to the one you are wearing.",
-        "Green: better. Red: worse. Yellow: the same.",
-        "If there is more to read, A turns the page.",
-        "Weapons are compared with your main hand.",
-        "Items you can never use cannot be compared.",
-    ],
-    [
-        "Lock items",
-        "Press SELECT on an item to lock or unlock it.",
-        "A small gold lock appears on the item.",
-        "Locked items cannot be sold or discarded.",
-        "You can still equip, use and store them.",
-        "Identical items share the same lock.",
-        "After a Forge or Shrine, check the lock again.",
-    ],
-    [
-        "Map",
-        "Press SELECT in a level and choose Map.",
-        "Gold arrow: you. Star: your objective.",
-        "Green arrow: entrance. Red arrow: exit.",
-        "Icons: Shrine, Forge, Rune Forge, Hollow.",
-        "R zooms in, L zooms out, D-pad moves around.",
-        "Some places appear only later in a level.",
-    ],
-    [
-        "Ranger Hollow",
-        "One stash, shared by all heroes.",
-        "90 items on 10 pages. L/R changes the page.",
-        "SELECT switches backpacks.",
-        "A moves an item to or from the stash.",
-        "Use Save Game afterwards to keep the changes.",
-        "Loading an older save? See the next page.",
-    ],
-    [
-        "Stash and older saves",
-        "Loading a save does not change the stash by itself.",
-        "If that hero moved items since, the game asks:",
-        "A: put the stash back as it was at that save.",
-        "B: keep the stash as it is now.",
-        "START: cancel.",
-        "A also undoes what other heroes moved since.",
-    ],
-    [
-        "Saving",
-        "72 save slots on 18 pages.",
-        "Credit for the slots: supersaiyajinstackz",
-        "Continue loads your latest save, manual or auto.",
-        "The title screen shows its hero and level.",
-        "Loading restarts the level, as in the original.",
-        "Artifacts are lost only if you delete all saves.",
-    ],
-    [
-        "Auto Save",
-        "Experimental: keep saving by hand too.",
-        "Off by default. Turn it on in Options.",
-        "Saves about every minute, after a level up",
-        "and after entering a new area.",
-        "Gold quill: saved.",
-        "Red quill: not saved. It tries again by itself.",
-    ],
-    [
-        "More about Auto Save",
-        "Each hero has one autosave slot. Sam has two.",
-        "The newer autosave replaces the older one.",
-        "To see them: Load Game, then Left from page 1.",
-        "The timer pauses in menus and in the backpack.",
-        "Bonus Maps can load them too, in the same way.",
-        "There it saves your hero, not the Bonus Map.",
-    ],
-    [
-        "Options",
-        "L: Auto Gems picks up nearby gems for you.",
-        "R: HP Bars shows health bars above enemies.",
-        "Skip Intro Screens: the game starts faster.",
-        "Auto Save: on or off.",
-        "Animation Speed: see the next page.",
-        "These settings apply to all heroes.",
-    ],
-    [
-        "Animation Speed",
-        "How fast menus open and close:",
-        "Default: as in the original.",
-        "Fast: about half the time. Recommended.",
-        "Remove Animations: the fastest, but less pretty.",
-        "The speed of the game itself does not change.",
-    ],
-    [
-        "Loot",
-        "Rare items drop more often.",
-        "The same hero can find them more than once.",
-        "10 link cable items now drop in single player.",
-        "Loot stays for 5 minutes instead of 1.",
-        "The timer stops while your backpack is open.",
-        "Leaving the area can still clear it.",
-    ],
-    [
-        "Sam and Bonus Maps",
-        "Sam can be played without a link cable.",
-        "In Bonus Maps, choose an empty slot and",
-        "press Left or Right until you see him.",
-        "Highlight a locked Bonus Map to see",
-        "how to unlock it.",
-    ],
-    [
-        "Flashcart saves",
-        "Set the save type to SRAM (32 KB) by hand.",
-        '"Auto" keeps only 8 KB. You would lose',
-        "Backpack 2, most of the stash, your settings",
-        "and the autosaves.",
-        "The .sav needs the same name as the .gba.",
-        "After playing, let the cart finish its backup.",
-    ],
-    [
-        "Battery",
-        "In the original, the processor never rests.",
-        "Now it sleeps when there is nothing to do,",
-        "for example while you read a menu.",
-        "The game runs at the same speed",
-        "and should use less battery.",
-    ],
-]
-lines = sum(
-    (
-        [f"Mods   {n}/{len(pages)}   {p[0]}"] + (p[1:] + [""])[:6] + ["L/R   Pages      B   Back"]
-        for n, p in enumerate(pages, 1)
-    ),
-    [],
-)
-assert len(lines) == 8 * len(pages) and max(map(len, lines)) < 52
-swap_area()
+pages = len(GUIDE["en"])
+
+
+def guide_lines(pages, last):
+    """All pages of one language, 8 lines each, with the title and the keys."""
+    return [
+        line
+        for n, (title, *text) in enumerate(pages, 1)
+        for line in [f"Mods   {n}/{len(pages)}   {title}"] + (text + [""])[:6] + [last]
+    ]
+
+
+keys_line = translate("L/R   Pages      B   Back")
+lines = list(zip(*map(guide_lines, GUIDE.values(), keys_line)))
+assert len(lines) == 8 * pages
 table = strings(lines, 52)
-swap_area()
 erase = clearbox(0, 0, 11, 30, 9)
 # r0 = page: draw it, the first and last line in grey
 guide = add(f"""
@@ -304,11 +173,11 @@ hook(
     bne done
     subs r0, #1
     bne draw
-    movs r0, #{len(pages)}
+    movs r0, #{pages}
     b draw
 forward:
     adds r0, #1
-    cmp r0, #{len(pages)+1}
+    cmp r0, #{pages+1}
     blo draw
     movs r0, #1
 draw:
