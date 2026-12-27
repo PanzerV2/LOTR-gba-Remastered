@@ -8,7 +8,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 
 > [!WARNING]
 > I'm a Software Engineer but want to be clear - AI was used for coding, review and for this GitHub page documentation.
-> I've done tests on mGBA and played most campaigns on a Gameboy Advance SP using an EZ-Flash Omega Definitive Edition.
+> I've done tests on mGBA and played most campaigns on a Gameboy Advance SP using an EZ-Flash Omega Definitive Edition. I've only tested in single player.
 > 
 > This was done entirely for fun during my vacation time and because I love this game.
 
