@@ -34,7 +34,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 
 ### Using an older save
 
-Saves from the original game, or from the version with only extra save slots, work here too. The first time you use one, the game shows a . Nothing in the save changes until you choose "Yes".
+You can keep playing with a save from the original game, or from the mod that only adds more save slots. The first time you start the game with one, it shows a warning and asks if you want to continue. Your save is not changed unless you choose "Yes".
 
 On a flashcart (like EZ-Flash Omega), convert the save to SRAM first. An old save file is too small there, so new progress can be lost. On an emulator like mGBA you do not need to convert it, but it is still an easy way to get a backup.
 
@@ -43,9 +43,9 @@ On a flashcart (like EZ-Flash Omega), convert the save to SRAM first. An old sav
 3. Download both files: the untouched copy, named "(original backup)", and the converted 32 KB save.
 4. Give the converted save the same name as the `.gba` file. The page does this for you if you type the name there.
 
-| The  in the game | The save converter |
+| The warning in the game | The save converter |
 |:---:|:---:|
-| ![: this save is from the original game or from another version of it. Yes or No, with No selected](screenshots/old-save-.png) | ![The converter page with three heroes found and two downloads](screenshots/save-converter.png) |
+| ![Warning: this save is from the original game or from another version of it. Yes or No, with No selected](screenshots/old-save-warning.png) | ![The converter page with three heroes found and two downloads](screenshots/save-converter.png) |
 
 ### EZ-Flash Omega Definitive Edition
 
