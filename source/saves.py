@@ -501,10 +501,67 @@ mendpages = add(f"""
     bl {copy}
     pop {{pc}}
 """)
+# -> 1 when there are heroes, but this version never saved here: a save of the
+# original game or of another version of it. Only reads.
+foreign = add(f"""
+    push {{r4, r5, lr}}
+    sub sp, #112
+    ldr r0, ={SAVE_NUMBER+4}
+    bl {readw}
+    mvns r4, r0
+    ldr r0, ={SAVE_NUMBER}
+    bl {readw}
+    cmp r0, r4
+    beq no
+    ldr r4, ={SAVE_SLOTS}
+    movs r5, #72
+slot:
+    movs r1, #0
+    movs r2, #111
+unpack:
+    movs r0, #7
+    eors r0, r2
+    ldrb r0, [r4, r0]
+    orrs r1, r0
+    mov r3, sp
+    strb r0, [r3, r2]
+    subs r2, #1
+    bpl unpack
+    // memory full of zeros would pass for a hero
+    cmp r1, #0
+    beq next
+    mov r0, sp
+    bl {game.record_level}
+    lsls r0, r0, #24
+    lsrs r0, r0, #24
+    cmp r0, #129
+    bls yes
+next:
+    adds r4, #112
+    subs r5, #1
+    bne slot
+no:
+    movs r0, #0
+    b out
+yes:
+    movs r0, #1
+out:
+    add sp, #112
+    pop {{r4, r5, pc}}
+""")
 # Start of the game, in place of its own check. Repair first, then check.
-# Returns 1 when the first 64 bytes are fine.
+# Returns 1 when the first 64 bytes are fine. With a save of another version it
+# only looks: nothing is written before the player said yes, see warning.py.
 mend = add(f"""
     push {{r4, r5, lr}}
+    bl {foreign}
+    ldr r1, ={OLD_SAVE}
+    strb r0, [r1]
+    cmp r0, #0
+    beq known
+    bl {game.check_head}
+    pop {{r4, r5, pc}}
+known:
     bl {sealed}
     adds r5, r0, #0
     beq check
@@ -572,6 +629,13 @@ patch_one(0x3CEF4, "movs r1, #8")
 # Only blank memory full of zeros needs work, as it would pass for a hero.
 keepslots = add(f"""
     push {{r4, r5, lr}}
+    ldr r0, ={SAVE_PAGE}
+    movs r1, #0
+    str r1, [r0]
+    ldr r0, ={OLD_SAVE}
+    ldrb r0, [r0]
+    cmp r0, #0
+    bne out
     ldr r4, ={SAVE_SLOTS}
     movs r5, #72
 slot:
@@ -595,14 +659,27 @@ next:
     adds r4, #112
     subs r5, #1
     bne slot
-    ldr r0, ={SAVE_PAGE}
-    movs r1, #0
-    str r1, [r0]
     bl {seal}
+out:
     pop {{r4, r5, pc}}
 """)
 # Where it emptied the slots.
 call(0x3CC42, keepslots)
+# The fresh 64 bytes: keep them in memory only while the warning shows.
+hook(
+    0x3CEF8,
+    f"""
+    ldr r3, ={OLD_SAVE}
+    ldrb r3, [r3]
+    cmp r3, #0
+    beq write
+    bx lr
+write:
+    push {{lr}}
+    bl {game.write_blocks}
+    pop {{pc}}
+""",
+)
 # Whenever the game writes its 64 bytes, renew the copy. It used to skip the
 # writing when the checksum stayed the same, as after swapping two stash items.
 patch_one(0x3CD96, "b 0x3cda0")

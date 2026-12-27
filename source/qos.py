@@ -26,6 +26,7 @@ the size of anything, moves everything that follows it.
     loadgame   the Load Game screen
     autosave   when to autosave, and Continue on the main menu
     speed      Animation Speed
+    warning    the question before a save of another version is used
     idle       letting the processor sleep
 
 How the texts of the routines are written: labels at the start of the line, all
@@ -402,6 +403,7 @@ for part in (
     "loadgame",
     "autosave",
     "speed",
+    "warning",
     "idle",
 ):
     exec(open(part + ".py", encoding="utf-8").read())

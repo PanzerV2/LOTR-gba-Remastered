@@ -468,22 +468,3 @@ keepclock:
     pop {{pc}}
 """,
     )
-# Start of the game: go to the title screen (5) instead of the first logo (2).
-hook(
-    0x3312C,
-    f"""
-    push {{lr}}
-    ldr r0, ={SAVE_SKIP_INTRO}
-    ldrb r0, [r0]
-    cmp r0, #117
-    bne normal
-    movs r0, #5
-    b start
-normal:
-    movs r0, #2
-start:
-    bl {game.open_screen}
-    pop {{pc}}
-""",
-)
-patch_one(0x33130, "mov r8, r8")

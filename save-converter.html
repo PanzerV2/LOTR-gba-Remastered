@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save converter - The Return of the King (GBA) REMASTERED</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ground: #1e1922;
+    --panel: #2b2431;
+    --edge: #4c3f52;
+    --text: #efe7ea;
+    --quiet: #b9aab8;
+    --gold: #f4c95a;
+    --good: #8fd694;
+    --bad: #ff9a8a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { margin: 0 0 .5rem; font-size: 1.9rem; line-height: 1.2; color: var(--gold); }
+  h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+  p { margin: 0 0 1rem; }
+  .quiet { color: var(--quiet); }
+  code { font: .92em ui-monospace, Consolas, Menlo, monospace; overflow-wrap: anywhere; }
+
+  .pick {
+    display: block;
+    margin: 1.75rem 0;
+    padding: 2rem 1.25rem;
+    border: 3px dashed var(--edge);
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .pick:hover, .pick.over { border-color: var(--gold); background: var(--panel); }
+  .pick:focus-within { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .pick strong { display: block; font-size: 1.15rem; }
+  .pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+  .panel {
+    margin: 0 0 1.25rem;
+    padding: 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+  }
+  .panel > :last-child { margin-bottom: 0; }
+  .good h2 { color: var(--good); }
+  .bad h2 { color: var(--bad); }
+  ul, ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+  li { margin: .2rem 0; }
+  label.name { display: block; margin: 0 0 1rem; }
+  label.name span { display: block; margin-bottom: .3rem; }
+  input[type=text] {
+    width: 100%;
+    padding: .6rem .7rem;
+    color: var(--text);
+    background: var(--ground);
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    font: inherit;
+  }
+  .downloads { display: grid; gap: .75rem; }
+  .downloads a {
+    display: block;
+    padding: .8rem 1rem;
+    border-radius: 4px;
+    color: #241c10;
+    background: var(--gold);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .downloads a.second { color: var(--gold); background: none; box-shadow: inset 0 0 0 2px var(--gold); }
+  .downloads a:hover { filter: brightness(1.1); }
+  a:focus-visible, input:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .downloads small { display: block; font-weight: 400; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Save converter</h1>
+  <p>Turns a save of the original <i>Return of the King</i> for GBA, or of the version with extra save slots, into the 32&nbsp;KB SRAM save that the REMASTERED version uses. You also get an untouched copy of your old save.</p>
+  <p class="quiet">Your file stays on your device. This page works without internet.</p>
+
+  <label class="pick" id="pick">
+    <strong>Choose your old .sav file</strong>
+    <span class="quiet">or drop it here</span>
+    <input type="file" id="file">
+  </label>
+
+  <div id="result" aria-live="polite"></div>
+</main>
+
+<script>
+"use strict";
+
+// --- the save format -------------------------------------------------------
+// 64 bytes for unlocks, language and the first stash page, then one record of 112
+// bytes per hero: 4 in the original (512 bytes), 72 with extra slots (8 KB). All of
+// it is stored in blocks of 8 bytes, back to front. The REMASTERED version keeps
+// this part as it is and adds its own data behind it, up to 32 KB.
+const HEAD = 64, RECORD = 112, SLOTS = 72, OLD_PART = 8192, NEW_SIZE = 32768;
+const SAVE_NUMBER = 0x4010, STASH_MARK = 0x4244, BAGS = 0x2000;
+const HEROES = ["Frodo", "Legolas", "Aragorn", "Gandalf", "Eowyn", "Gimli", "Sam", "Smeagol"];
+
+function turnBlocks(bytes) {
+  const out = bytes.slice();
+  for (let i = 0; i + 8 <= out.length; i += 8) out.subarray(i, i + 8).reverse();
+  return out;
+}
+
+function sum16(bytes) {
+  let sum = 0;
+  for (let i = 0; i < bytes.length; i += 2) sum += bytes[i] | bytes[i + 1] << 8;
+  return sum & 0xffff;
+}
+
+const allEqual = (bytes, value) => bytes.every(b => b === value);
+const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+function headIsFine(save) {
+  const head = turnBlocks(save.subarray(0, HEAD));
+  return String.fromCharCode(...head.subarray(0, 8)) === "ROTKGBA6" && sum16(head) === 0;
+}
+
+function heroesOf(save) {
+  const found = [];
+  for (let slot = 0; slot < SLOTS; slot++) {
+    const start = HEAD + slot * RECORD;
+    if (start + RECORD > save.length) break;
+    const record = turnBlocks(save.subarray(start, start + RECORD));
+    const place = record[104] | record[105] << 8;
+    if (sum16(record) !== 0 || place > 129 || allEqual(record, 0)) continue;
+    found.push({ slot, hero: HEROES[record[101] >> 4] || "Hero", level: record[92] + 1 });
+  }
+  return found;
+}
+
+function number(save, at) {
+  return (save[at] | save[at + 1] << 8 | save[at + 2] << 16 | save[at + 3] << 24) >>> 0;
+}
+
+// Used with the REMASTERED version, or with an earlier 32 KB build of it.
+function isNewFormat(save) {
+  if (save.length < NEW_SIZE) return false;
+  if (number(save, SAVE_NUMBER) === ~number(save, SAVE_NUMBER + 4) >>> 0) return true;
+  return save[STASH_MARK] === 117 || heroesOf(save).some(h => save[BAGS + 64 * h.slot + 32] === 173);
+}
+
+// -> { error } or { save, heroes, headFine }
+function convert(input) {
+  if (input.length < HEAD + RECORD)
+    return { error: "This file is too small to be a save of this game." };
+  let old = input.slice(0, Math.min(input.length, OLD_PART));
+  old = old.slice(0, old.length - old.length % 8);
+  // Some programs store the blocks the other way round.
+  if (!headIsFine(old) && !heroesOf(old).length) {
+    const turned = turnBlocks(old);
+    if (headIsFine(turned) || heroesOf(turned).length) old = turned;
+  } else if (isNewFormat(input)) {
+    return { error: "This save already has the new format. You can use it as it is.", fine: true };
+  }
+  const heroes = heroesOf(old), headFine = headIsFine(old);
+  if (!heroes.length)
+    return { error: headFine
+      ? "There are no heroes in this save, so there is nothing to convert."
+      : "This is not a save of The Return of the King for GBA, or it is empty or damaged." };
+
+  const save = new Uint8Array(NEW_SIZE).fill(0xff);
+  save.set(old);
+  // Slots full of zeros would show up as a hero. Empty ones are full of 255.
+  for (let slot = 0; slot < SLOTS; slot++) {
+    const bytes = save.subarray(HEAD + slot * RECORD, HEAD + (slot + 1) * RECORD);
+    if (allEqual(bytes, 0)) bytes.fill(0xff);
+  }
+  // Save number 1 and its complement: tells the game that this save is converted.
+  save.set([1, 0, 0, 0, 0xfe, 0xff, 0xff, 0xff], SAVE_NUMBER);
+
+  // Check the result against the original before handing it out.
+  const kept = JSON.stringify(heroesOf(save)) === JSON.stringify(heroes)
+    && same(save.subarray(0, HEAD), old.subarray(0, HEAD))
+    && heroes.every(h => {
+      const at = HEAD + h.slot * RECORD;
+      return same(save.subarray(at, at + RECORD), old.subarray(at, at + RECORD));
+    });
+  if (!kept) return { error: "Something went wrong and nothing was converted. Your file was not changed." };
+  return { save, heroes, headFine };
+}
+
+// --- the page --------------------------------------------------------------
+if (typeof document !== "undefined") {
+  const GAME = "Lord of the Rings, The - The Return of the King - REMASTERED";
+  const pick = document.getElementById("pick"), file = document.getElementById("file");
+  const result = document.getElementById("result");
+  let links = [];
+
+  function make(tag, props = {}, ...children) {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  }
+
+  function download(bytes, label, second) {
+    const url = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+    links.push(url);
+    const name = make("small");
+    const link = make("a", { href: url, className: second ? "second" : "" }, label, name);
+    link.rename = text => { link.download = name.textContent = text; };
+    return link;
+  }
+
+  function show(input, fileName) {
+    links.forEach(URL.revokeObjectURL);
+    links = [];
+    const r = convert(input);
+    if (r.error) {
+      result.replaceChildren(make("div", { className: "panel " + (r.fine ? "good" : "bad") },
+        make("h2", {}, r.fine ? "Nothing to do" : "This file cannot be converted"), make("p", {}, r.error)));
+      return;
+    }
+    const list = make("ul");
+    for (const h of r.heroes)
+      list.append(make("li", {}, `${h.hero}, level ${h.level} (page ${(h.slot >> 2) + 1}, slot ${h.slot % 4 + 1})`));
+    const count = r.heroes.length === 1 ? "1 hero" : `${r.heroes.length} heroes`;
+    const found = make("div", { className: "panel good" }, make("h2", {}, `Converted: ${count} found and checked`), list);
+    if (!r.headFine)
+      found.append(make("p", {}, "The first part of this save is damaged. Your heroes are fine, but the unlocks and the first stash page will start empty."));
+
+    const backup = download(input, "1. Download the backup of your old save", true);
+    backup.rename(fileName.replace(/\.[^.]*$/, "") + " (original backup).sav");
+    const converted = download(r.save, "2. Download the converted save");
+    const name = make("input", { type: "text", value: GAME, spellcheck: false });
+    const rename = () => converted.rename((name.value.trim().replace(/\.(gba|sav)$/i, "") || GAME) + ".sav");
+    name.addEventListener("input", rename);
+    rename();
+    result.replaceChildren(found,
+      make("div", { className: "panel" },
+        make("h2", {}, "Download both files"),
+        make("label", { className: "name" }, make("span", {}, "Name of your .gba file. The save needs the same name."), name),
+        make("div", { className: "downloads" }, backup, converted)),
+      make("div", { className: "panel" },
+        make("h2", {}, "Then"),
+        make("ol", {},
+          make("li", {}, "Keep the backup somewhere safe."),
+          make("li", {}, "Emulator: put the converted save next to the .gba file."),
+          make("li", {}, "EZ-Flash Omega: put it in the SAVER folder of the microSD card, and set the save type to SRAM by hand."),
+          make("li", {}, "Open Load Game and check that your heroes are there."))));
+  }
+
+  async function open(chosen) {
+    if (!chosen) return;
+    if (chosen.size > 4 * 1024 * 1024) {
+      result.replaceChildren(make("div", { className: "panel bad" }, make("h2", {}, "This file cannot be converted"),
+        make("p", {}, "It is too big to be a save. Choose the .sav file, not the game.")));
+      return;
+    }
+    show(new Uint8Array(await chosen.arrayBuffer()), chosen.name);
+  }
+
+  file.addEventListener("change", () => { open(file.files[0]); file.value = ""; });
+  for (const type of ["dragenter", "dragover"])
+    pick.addEventListener(type, e => { e.preventDefault(); pick.classList.add("over"); });
+  for (const type of ["dragleave", "drop"])
+    pick.addEventListener(type, e => { e.preventDefault(); pick.classList.remove("over"); });
+  pick.addEventListener("drop", e => open(e.dataTransfer.files[0]));
+}
+</script>
+</body>
+</html>

@@ -93,6 +93,7 @@ addresses(
     LOCKS_SEEN=0x3007908,  # hash of the items on the screen, their locks at +4
     AUTO_PAGE=0x3007910,  # page of the Auto Save list
     COMPARE=0x3007914,  # page, number of pages and worn slot
+    OLD_SAVE=0x3007917,  # 1 the warning about an old save shows, 2 the answer was no
 )
 
 # --- the save file. saves.py has the full layout
@@ -169,6 +170,7 @@ class game:
     place_for_item = Address(0x2D634)  # where Equip would put it
     apply_bonuses = Address(0x2DB90)  # r0 item, r1 its place, r3 1 = take away
     clear_items = Address(0x2E8F0)
+    options_keys = Address(0x36A74)  # one frame of the Options screen
     pick_up = Address(0x2F580)
     draw_save_buttons = Address(0x30C80)
     draw_save_card = Address(0x30DA0)
@@ -182,6 +184,8 @@ class game:
     unpack_hero = Address(0x3C294)  # r0 record, r1 player
     pack_hero = Address(0x3C6CC)  # r0 record, r1 level
     blank_record = Address(0x3CC8C)
+    load_save = Address(0x3CC30)  # at the start: the first 64 bytes and four heroes
+    read_records = Address(0x3CCBC)  # the four heroes of this page
     record_level = Address(0x3CD28)  # above 129 when there is no hero
     write_head = Address(0x3CD6C)
     write_slot = Address(0x3CE24)

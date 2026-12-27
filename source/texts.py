@@ -276,6 +276,93 @@ BONUS_HINTS = {
     ],
 }
 
+# The first screen when the save comes from another version. A title, three pairs of
+# lines and the question. Then what shows after a no.
+OLD_SAVE_QUESTION = {
+    "en": [
+        "WARNING",
+        "This save is from the original game",
+        "or from another version of it.",
+        "Please make a backup of your save file",
+        "before you continue with this version.",
+        "On a flashcart (like EZ-Flash Omega),",
+        "convert your save to SRAM first.",
+        "Are you sure you want to continue?",
+    ],
+    "fr": [
+        "ATTENTION",
+        "Cette sauvegarde vient du jeu original",
+        "ou d'une autre version du jeu.",
+        "Faites une copie de votre sauvegarde",
+        "avant de continuer avec cette version.",
+        "Sur flashcart (comme EZ-Flash Omega),",
+        "convertissez-la d'abord en SRAM.",
+        "Voulez-vous vraiment continuer ?",
+    ],
+    "de": [
+        "WARNUNG",
+        "Dieser Spielstand stammt vom Original",
+        "oder von einer anderen Version.",
+        "Bitte sichere deine Speicherdatei,",
+        "bevor du mit dieser Version weiterspielst.",
+        "Auf Flashcarts (wie EZ-Flash Omega)",
+        "wandle sie zuerst in SRAM um.",
+        "Möchtest du wirklich fortfahren?",
+    ],
+    "it": [
+        "ATTENZIONE",
+        "Questo salvataggio è del gioco originale",
+        "o di un'altra versione.",
+        "Fai una copia del tuo salvataggio",
+        "prima di continuare con questa versione.",
+        "Su flashcart (come EZ-Flash Omega),",
+        "convertilo prima in SRAM.",
+        "Vuoi davvero continuare?",
+    ],
+    "es": [
+        "ADVERTENCIA",
+        "Esta partida es del juego original",
+        "o de otra versión.",
+        "Haz una copia de tu partida guardada",
+        "antes de continuar con esta versión.",
+        "En flashcart (como EZ-Flash Omega),",
+        "conviértela primero a SRAM.",
+        "¿Seguro que quieres continuar?",
+    ],
+}
+OLD_SAVE_ANSWER = {
+    "en": [
+        "Nothing was changed",
+        "You can turn off the game now",
+        "and make a backup of your save file.",
+        "B   Back to the question",
+    ],
+    "fr": [
+        "Rien n'a été modifié",
+        "Vous pouvez éteindre le jeu maintenant",
+        "et faire une copie de votre sauvegarde.",
+        "B   Retour à la question",
+    ],
+    "de": [
+        "Nichts wurde geändert",
+        "Du kannst das Spiel jetzt ausschalten",
+        "und deine Speicherdatei sichern.",
+        "B   Zurück zur Frage",
+    ],
+    "it": [
+        "Nulla è stato modificato",
+        "Ora puoi spegnere il gioco",
+        "e fare una copia del salvataggio.",
+        "B   Torna alla domanda",
+    ],
+    "es": [
+        "No se ha cambiado nada",
+        "Ya puedes apagar el juego",
+        "y hacer una copia de tu partida.",
+        "B   Volver a la pregunta",
+    ],
+}
+
 # Main menu > Mods: a title and up to six lines per page, 51 characters at most
 GUIDE = {}
 GUIDE["en"] = [
@@ -402,6 +489,15 @@ GUIDE["en"] = [
         "and the autosaves.",
         "The .sav needs the same name as the .gba.",
         "After playing, let the cart finish its backup.",
+    ],
+    [
+        "Older saves",
+        "Saves from the original game work here.",
+        "The game warns you before it changes anything.",
+        "Make a backup of your .sav file first.",
+        "On a flashcart, convert it to 32 KB first,",
+        "or your new progress can be lost.",
+        "The converter is on the mod's GitHub page.",
     ],
     [
         "Battery",
@@ -538,6 +634,15 @@ GUIDE["fr"] = [
         "Après le jeu, laissez finir la copie du .sav.",
     ],
     [
+        "Anciennes sauvegardes",
+        "Celles du jeu original marchent ici.",
+        "Le jeu prévient avant de changer quoi que ce soit.",
+        "Faites d'abord une copie de votre .sav.",
+        "Sur flashcart, convertissez-le avant en 32 Ko,",
+        "sinon vos progrès peuvent être perdus.",
+        "Le convertisseur est sur la page GitHub du mod.",
+    ],
+    [
         "Pile",
         "Dans l'original, le processeur ne dort jamais.",
         "Ici, il dort quand il n'a rien à faire,",
@@ -670,6 +775,15 @@ GUIDE["de"] = [
         "und die Auto-Spielstände.",
         "Die .sav muss heißen wie die .gba.",
         "Lass das Modul danach die Sicherung beenden.",
+    ],
+    [
+        "Ältere Spielstände",
+        "Spielstände des Originals laufen auch hier.",
+        "Das Spiel warnt dich, bevor es etwas ändert.",
+        "Mach zuerst eine Kopie deiner .sav.",
+        "Auf Flashcarts wandle sie zuerst in 32 KB um,",
+        "sonst kann neuer Fortschritt verloren gehen.",
+        "Den Konverter gibt es bei GitHub, beim Mod.",
     ],
     [
         "Batterie",
@@ -806,6 +920,15 @@ GUIDE["it"] = [
         "Dopo aver giocato, lascia finire la copia.",
     ],
     [
+        "Vecchi salvataggi",
+        "Quelli del gioco originale funzionano qui.",
+        "Il gioco avvisa prima di cambiare qualcosa.",
+        "Fai prima una copia del tuo .sav.",
+        "Su flashcart, convertilo prima in 32 KB,",
+        "o i nuovi progressi possono andare persi.",
+        "Il convertitore è sulla pagina GitHub del mod.",
+    ],
+    [
         "Batteria",
         "Nell'originale il processore non riposa mai.",
         "Ora dorme quando non ha niente da fare,",
@@ -938,6 +1061,15 @@ GUIDE["es"] = [
         "y los autoguardados.",
         "El .sav debe llamarse igual que el .gba.",
         "Tras jugar, deja que termine la copia.",
+    ],
+    [
+        "Partidas antiguas",
+        "Las del juego original funcionan aquí.",
+        "El juego avisa antes de cambiar nada.",
+        "Haz primero una copia de tu .sav.",
+        "En flashcart, conviértelo antes a 32 KB,",
+        "o puedes perder tu nuevo progreso.",
+        "El conversor está en la página GitHub del mod.",
     ],
     [
         "Pila",
