@@ -299,8 +299,49 @@ assert 0x1FB2E + used <= 0x1FC1E
 patch(0x1FC1E, "lsls r0, r0, #16\nasrs r0, r0, #16")
 
 # --- Finding items. Things that work in the backpack could only be found by a hero who
-# carried one already. It should be the other way round.
-patch_one(0x3AA56, "bne 0x3aae2")
+# carried one already. It should be the other way round. The game has a mark for each,
+# but never takes it away again (ours), so look into both backpacks instead.
+# r5 = 61 + number of the item, r8 = player -> r0 = 1 when he carries one
+carried = add(f"""
+    push {{r4, lr}}
+    adds r4, r5, #0
+    subs r4, #61
+    lsls r4, r4, #8
+    adds r4, #14
+    movs r0, #214
+    lsls r0, r0, #1
+    mov r1, r8
+    muls r0, r1
+    ldr r1, ={BACKPACK}
+    adds r1, r1, r0
+    movs r3, #16
+item:
+    ldrh r2, [r1]
+    movs r0, #0xf0
+    bics r2, r0
+    cmp r2, r4
+    beq yes
+    adds r1, #4
+    subs r3, #1
+    beq no
+    cmp r3, #8
+    bne item
+    // the other backpack, which only exists for a single player
+    ldr r0, ={PLAYERS}
+    ldrb r0, [r0]
+    cmp r0, #1
+    bne no
+    ldr r1, ={OTHER_BAG}
+    b item
+no:
+    movs r0, #0
+    pop {{r4, pc}}
+yes:
+    movs r0, #1
+    pop {{r4, pc}}
+""")
+call(0x3AA34, carried)
+patch(0x3AA38, "cmp r0, #0\nbne 0x3aae2\nb 0x3ab3e")
 
 # --- Spirit. More regeneration was a part of 1, not of what the hero has.
 patch_one(0x254C0, "mov r0, r4")

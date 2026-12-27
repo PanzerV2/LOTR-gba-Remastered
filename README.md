@@ -302,6 +302,7 @@ The ones marked with \* were other bugs found while checking that list and compa
 **Items**
 
 - 14 of the 16 special backpack items, like Celeborn's Phial, could never be found.
+- A hero could find each of those only once, even after selling or dropping it. Now it can be found again when he no longer carries one. \*
 - Items now do what their description says: Glamdring, Celeborn's Phial, Galadriel's Phial, Sam's Cookpot, Fletching Kit, Scrolls of Minas Tirith, both Palantirs, Woven Goblin Doll, Oliphaunt Ivory Statuette, Swollen Spider Glands and Featherwood Flute. Some get better, some get worse.
 - "Cheap" and "Valuable" now always count in the price.
 - Man Rune II (Nature) gives +10 health from herbs, as it says, not +20.
