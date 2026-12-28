@@ -271,6 +271,53 @@ other:
     bx r0
 """),
     )
+# An item from the stash comes with the number of an empty square. When the other player
+# traded something at the same moment, that is where it went, and the original game put the
+# item from the stash over it. Look for another square, or leave it in the stash. (ours)
+after_stash = handler(0x30)
+on_message(
+    0x30,
+    add(f"""
+    mov r0, r9
+    movs r4, #214
+    lsls r4, r4, #1
+    muls r4, r0
+    ldr r0, ={BACKPACK}
+    adds r4, r4, r0
+    ldrb r5, [r6, #4]
+    subs r5, #8
+    movs r2, #0
+square:
+    lsls r0, r5, #2
+    ldrb r0, [r4, r0]
+    lsls r0, r0, #28
+    lsrs r0, r0, #28
+    cmp r0, #15
+    beq empty
+    adds r5, #1
+    movs r0, #7
+    ands r5, r0
+    adds r2, #1
+    cmp r2, #8
+    bne square
+    // no room: the buttons of this player work again, and that is all
+    ldr r0, ={LOCAL_PLAYER}
+    ldrb r0, [r0]
+    cmp r0, r9
+    bne other
+    movs r0, #0
+    ldr r1, ={BAG_ASKED}
+    strb r0, [r1]
+other:
+    ldr r0, ={NEXT_MESSAGE}
+    bx r0
+empty:
+    adds r5, #8
+    strb r5, [r6, #4]
+    ldr r0, ={after_stash}
+    bx r0
+"""),
+)
 # His buttons do nothing until then. Not when the link is lost, or he could not leave.
 hook(
     0x29CAC,
