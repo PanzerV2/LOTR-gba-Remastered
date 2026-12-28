@@ -22,6 +22,12 @@ character:
     cmp r0, #15
     bhi none
     lsls r0, r0, #2
+    ldr r1, ={LOCAL_PLAYER}
+    ldrb r1, [r1]
+    movs r2, #214
+    lsls r2, r2, #1
+    muls r1, r2
+    adds r0, r0, r1
     ldr r1, ={HERO_ITEMS}
     ldr r5, [r1, r0]
 packed:

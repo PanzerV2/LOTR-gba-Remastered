@@ -479,6 +479,18 @@ done:
     add sp, #4
     pop {r4, r5, r6, r7, pc}
 """)
+# -> r1 = the hero this console belongs to
+myhero = add(f"""
+    push {{r0, r2, lr}}
+    ldr r0, ={LOCAL_PLAYER}
+    ldrb r0, [r0]
+    movs r2, #214
+    lsls r2, r2, #1
+    muls r0, r2
+    ldr r1, ={HERO}
+    ldr r1, [r1, r0]
+    pop {{r0, r2, pc}}
+""")
 # Collect everything the map shows. r0 = record
 markers = add(f"""
     push {{r4, r5, r6, r7, lr}}
@@ -489,8 +501,8 @@ markers = add(f"""
     str r0, [r1]
     str r0, [r1, #4]
     // the hero, facing as in the level
-    ldr r4, ={HERO}
-    ldr r4, [r4]
+    bl {myhero}
+    adds r4, r1, #0
     adds r4, #0xf8
     ldrh r2, [r4]
     movs r0, #7
@@ -609,8 +621,7 @@ exit:
     ldrh r1, [r4, #14]
     bl {closed}
     adds r7, r0, #0
-    ldr r1, ={HERO}
-    ldr r1, [r1]
+    bl {myhero}
     adds r1, #0xae
     ldrh r0, [r1]
     ldrh r1, [r1, #4]
@@ -1249,8 +1260,11 @@ zoomout = add(f"""
 mapkeys = add(f"""
     push {{r4, r5, r6, lr}}
     ldr r4, ={MAP_VIEW}
+    ldr r1, ={LOCAL_PLAYER}
+    ldrb r1, [r1]
+    lsls r1, r1, #1
     ldr r0, ={KEYS_NEW}
-    ldrh r5, [r0]
+    ldrh r5, [r0, r1]
     ldr r6, [r4]
     // the sprites were off while the page changed
     ldr r0, ={REG_DISPCNT}
@@ -1285,7 +1299,10 @@ sound:
     b stay
 pad:
     ldr r2, ={KEYS_HELD}
-    ldrh r2, [r2]
+    ldr r3, ={LOCAL_PLAYER}
+    ldrb r3, [r3]
+    lsls r3, r3, #1
+    ldrh r2, [r2, r3]
     ldr r0, [r4, #4]
     ldr r1, [r4, #8]
     lsrs r3, r2, #5
@@ -1502,7 +1519,7 @@ out:
     pop {{r4, r5, r6, r7, pc}}
 """)
 # --- the pause screen: Save Game, Map, Options, Artifacts, Quit Game.
-# Link play keeps the original four lines.
+# In link play Artifacts is grey and cannot be chosen, as in the original.
 pausey = data(bytes([32, 44, 56, 68, 80]))
 pausetile = data(struct.pack("<5H", 0xE7, 0x1F0, 0xFB, 0x10F, 0x123))
 # -> not zero during link play
@@ -1528,18 +1545,19 @@ pauseline = add(f"""
     ldr r0, ={SCREEN_STATE}
     ldr r0, [r0]
     cmp r0, #1
-    beq original
-    bl {linkplay}
-    cmp r0, #0
-    beq ours
-    cmp r4, #3
-    bhi out
-original:
+    bne ours
     adds r0, r4, #0
     adds r1, r5, #0
     bl {game.draw_pause_line}
     b out
 ours:
+    cmp r4, #3
+    bne notartifacts
+    bl {linkplay}
+    movs r1, #12
+    cmp r0, #0
+    bne lit
+notartifacts:
     movs r1, #3
     cmp r4, #1
     bne lit
@@ -1597,19 +1615,18 @@ for a in [
 ]:
     call(a, pauseline)
 # Five lines instead of four, both when drawing and for the cursor.
-for a in [0x39780, 0x399E2, 0x39BFC]:
+for a in [0x39780, 0x397AA, 0x399E2, 0x399FE, 0x39BFC]:
     patch_one(a, "cmp r4, #4")
-patch_one(0x39B4A, "movs r2, #4")
+for a in [0x39B4A, 0x39B74, 0x39B8E]:
+    patch_one(a, "movs r2, #4")
+# Link play skips Artifacts
+patch_one(0x39B82, "cmp r0, #3")
 # A: line 1 opens the map, the lines below are one further down than before
 hook(
     0x39A30,
     f"""
     push {{lr}}
-    bl {linkplay}
-    adds r1, r0, #0
     ldr r0, [r5, #8]
-    cmp r1, #0
-    bne old
     cmp r0, #1
     blo old
     beq map

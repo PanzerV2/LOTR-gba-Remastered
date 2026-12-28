@@ -12,6 +12,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Better loot:** rare items drop more often (you can turn this off), and loot stays on the ground 5 minutes (original is 1 minute)
 - **Bug fixes:** many bugs of the original game are fixed, most of them thanks to TheKidPunisher and Ïgni. See [Bug fixes](#9-bug-fixes)
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
+- **Multiplayer:** the map, item locks and auto pickup gems work there too. See [Multiplayer](#multiplayer)
 - **New options:** enemy HP bars, auto pickup gems, rare drops, faster menus and skip intro
 - **Safer saves:** safety copies, and a warning when you use an older save
 - **All new texts in five languages:** English, French, German, Italian and Spanish (they are all machine translated)
@@ -135,7 +136,7 @@ Press SELECT in a level and choose Map to see the whole level.
 
 - The star and your position are up to date each time you open it.
 - R zooms in, centred on you. It enlarges the same picture.
-- It works for all heroes and in Bonus Maps, but not in link play.
+- It works for all heroes, in Bonus Maps and in multiplayer.
 - Dark tunnels are shown lit, so you can see the map.
 - A few places and shrines/forges appear/spawn only later in a level. Some of them show on the map only once they are there.
 
@@ -281,6 +282,20 @@ Animation Speed has three choices:
 
 - CPU optimization: in the original game, the processor never rests, even when it has nothing to do. Now it sleeps in the tiny pauses before each new frame. For example, it can sleep while you read a menu or stand in a quiet area, and little or not at all in a big fight. The game runs at the same speed and should use less battery. This is very difficult to test, but nothing should be affected or broken by this.
 
+### Multiplayer
+
+Both players need this same version of the game. With different versions, the two games can stop matching.
+
+![The same map on two consoles: each player sees his own position](screenshots/map-multiplayer.png)
+
+- **Map:** pausing stops the game for both players, as in the original. Each player can then open the map and sees his own position.
+- **Item locks:** each player locks his own items. You can still give a locked item to the other player with Trade.
+- **Auto Pickup Gems:** each player uses his own setting.
+- Rare Drops is always High.
+- Compare, Backpack 2, the other stash pages and auto save are not available in multiplayer. Save Game works as usual.
+
+This was tested with two linked games in an emulator, not with a real link cable.
+
 ## 9. Bug fixes
 
 These are bugs of the original game. Most of them were found and first fixed by **TheKidPunisher**, some together with **Ïgni** (Bug Fixes V1.4.1), and are used here with permission. Thank you both! See https://drive.google.com/drive/folders/1AIO0perNEfQXuQvjX59MvxOz34I4ssJp for full details. You can also join the awesome Discord server for LOTR GBA https://discord.gg/yjHm8uf49e
@@ -315,6 +330,7 @@ The ones marked with \* were other bugs found while checking that list and compa
 - About 30 skills now have the numbers in their description. For example, "8 damage +1 / level" means 8 at level 1. Some get better, some get worse.
 - Bonuses to spirit regeneration did almost nothing.
 - The stats screen shows the real limit of 75% for Dodge and Shield Block.
+- In multiplayer, the two games could disagree about which skill a player had selected. A herb or skill then worked on only one of them. \*
 
 
 ## 10. The code

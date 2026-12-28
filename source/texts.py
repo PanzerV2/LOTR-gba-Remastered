@@ -137,6 +137,7 @@ WORDS = {
         "L/R Deposito {}/10",
         "L/R Almacén {}/10",
     ),
+    "Backpack": ("Sac", "Rucksack", "Zaino", "Mochila"),
     "L  Backpack 1  R": ("L  Sac 1  R", "L  Rucksack 1  R", "L  Zaino 1  R", "L  Mochila 1  R"),
     "L  Backpack 2  R": ("L  Sac 2  R", "L  Rucksack 2  R", "L  Zaino 2  R", "L  Mochila 2  R"),
     "L  Bag 1 Locked  R": (
@@ -498,6 +499,15 @@ GUIDE["en"] = [
         "how to unlock it.",
     ],
     [
+        "Multiplayer",
+        "Both players need this same version.",
+        "Map, item locks and Auto Pickup Gems work here.",
+        "Each player uses his own locks and options.",
+        "Rare Drops is always High.",
+        "Not here: Compare, Backpack 2, more stash pages",
+        "and Auto Save. Save Game works as usual.",
+    ],
+    [
         "Bug fixes: items",
         "Many items and skills now match their text.",
         "Weapon skills also work with unique weapons.",
@@ -665,6 +675,15 @@ GUIDE["fr"] = [
         "appuyez sur Gauche ou Droite jusqu'à Sam.",
         "Choisissez une Carte bonus verrouillée pour",
         "voir comment l'ouvrir.",
+    ],
+    [
+        "Multijoueur",
+        "Les deux joueurs ont besoin de cette version.",
+        "Carte, verrous et Ramassage auto gemmes marchent.",
+        "Chacun garde ses verrous et ses options.",
+        "Butin rare est toujours sur Élevé.",
+        "Pas ici : Comparer, Sac 2, Sauvegarde auto et",
+        "autres pages de réserve. Sauvegarder marche.",
     ],
     [
         "Bugs corrigés : objets",
@@ -836,6 +855,15 @@ GUIDE["de"] = [
         "siehst, wie du sie freischaltest.",
     ],
     [
+        "Multiplayer",
+        "Beide Spieler brauchen genau diese Version.",
+        "Karte, Sperren und Juwelen autom. sammeln gehen.",
+        "Jeder nutzt seine eigenen Sperren und Optionen.",
+        "Seltene Beute steht immer auf Hoch.",
+        "Nicht hier: Vergleichen, Rucksack 2, Auto-Speichern",
+        "und weitere Truhenseiten. Speichern geht.",
+    ],
+    [
         "Behobene Fehler: Dinge",
         "Vieles tut nun das, was im Text steht.",
         "Waffenfähigkeiten gelten auch für Unikate.",
@@ -1005,6 +1033,15 @@ GUIDE["it"] = [
         "vedere come sbloccarla.",
     ],
     [
+        "Multigiocatore",
+        "Entrambi i giocatori devono avere questa versione.",
+        "Mappa, blocchi e Raccolta auto gemme funzionano.",
+        "Ognuno usa i propri blocchi e le proprie opzioni.",
+        "Bottino raro è sempre su Alto.",
+        "Non qui: Confronta, Zaino 2, Salvataggio auto e",
+        "altre pagine del deposito. Salvare funziona.",
+    ],
+    [
         "Errori corretti: oggetti",
         "Molti oggetti e abilità ora seguono il testo.",
         "Le abilità d'arma valgono con le armi uniche.",
@@ -1172,6 +1209,15 @@ GUIDE["es"] = [
         "pulsa Izquierda o Derecha hasta verlo.",
         "Elige un Mapa bonus cerrado para",
         "ver cómo desbloquearlo.",
+    ],
+    [
+        "Multijugador",
+        "Los dos jugadores necesitan esta misma versión.",
+        "Mapa, bloqueos y Recoger gemas auto funcionan.",
+        "Cada uno usa sus propios bloqueos y opciones.",
+        "Botín raro siempre está en Alto.",
+        "Aquí no: Comparar, Mochila 2, Autoguardado",
+        "ni más páginas de almacén. Guardar funciona.",
     ],
     [
         "Errores corregidos: objetos",

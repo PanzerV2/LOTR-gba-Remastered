@@ -22,18 +22,20 @@ for register, sites in [("r0", [0x14BA6, 0x2EF4E]), ("r4", [0x30016, 0x3A764, 0x
 # r0 = zero-based grid slot. Read the current page, never the character cursor.
 blocked = add(f"""
     push {{r1, r2, r3, lr}}
-    ldr r1, ={PLAYERS}
-    ldrb r1, [r1]
-    cmp r1, #1
-    bne no
     cmp r0, #7
     bhi no
     ldr r1, ={SHOP_KIND}
     ldrb r1, [r1]
     cmp r1, #1
     beq no
-    ldr r1, ={BACKPACK}
+    ldr r1, ={LOCAL_PLAYER}
+    ldrb r1, [r1]
+    movs r2, #214
+    lsls r2, r2, #1
+    muls r1, r2
     lsls r0, r0, #2
+    adds r0, r0, r1
+    ldr r1, ={BACKPACK}
     ldr r1, [r1, r0]
     movs r0, #2
     bl {favorite}
@@ -64,7 +66,9 @@ proceed:
     pop {{pc}}
 """,
 )
-# At the sale itself: treat a locked item as an empty square.
+# At the sale itself: treat a locked item as an empty square. Not in link play, where both
+# games carry out the sale: only the seller's own console knows what he locked, and it
+# already refused above.
 hook(
     0x1E374,
     f"""
@@ -97,6 +101,9 @@ bag_labels = strings(
         "L  Bag 2 Locked  R",
         "SELECT Bag 1",
         "SELECT Bag 2",
+        # link play: the page keys are off
+        "Backpack",
+        "Locked",
     ],
     32,
 )
@@ -106,6 +113,13 @@ caption = add(f"""
     sub sp, #8
     bl {blocked}
     adds r4, r0, #0
+    ldr r0, ={PLAYERS}
+    ldrb r0, [r0]
+    cmp r0, #1
+    beq alone
+    adds r4, #6
+    b label
+alone:
     ldr r0, ={SHOP_KIND}
     ldrb r0, [r0]
     cmp r0, #1
@@ -116,6 +130,7 @@ ordinary:
     ldr r0, ={BAG_NUMBER}
     ldrb r0, [r0]
     adds r4, r4, r0
+label:
     lsls r4, r4, #5
     movs r0, #2
     str r0, [sp]

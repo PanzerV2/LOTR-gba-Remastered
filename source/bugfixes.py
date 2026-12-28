@@ -573,3 +573,33 @@ reword(549, de=("+5%", "+3%"), it=("+5%", "+3%"), es=("+5%", "+3%"))
 reword(522, it=("+0,5", "+5"))  # Ring's Persuasion (ours)
 
 swap_area()
+# L changes the skill, but not while its icon opens (1) or closes (3). In link play each
+# console animates the icons by itself, and closing a menu starts them anew there. So one
+# could take the button and the other not, and from then on they disagreed about the skill.
+# There L always works now, and a closing icon opens again.
+hook(
+    0x4325A,
+    f"""
+    ldrb r0, [r1]
+    str r2, [sp]
+    ldr r3, ={PLAYERS}
+    ldrb r3, [r3]
+    cmp r3, #1
+    beq done
+    cmp r0, #3
+    bne always
+    movs r0, #1
+    strb r0, [r1]
+    subs r1, #2
+    strh r0, [r1]
+always:
+    movs r0, #0
+done:
+    bx lr
+""",
+)
+# The skill buttons of a player were skipped while his own menu is open, but only on his own
+# console. A button pressed just as the menu opened therefore counted on the other one alone,
+# and so did the automatic change to the next skill. A console sends no buttons while its
+# menu is open, so both can always run this. Without link play the check never applied.
+patch_one(0x23798, "b 0x237a6")

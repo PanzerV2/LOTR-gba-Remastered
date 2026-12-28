@@ -200,38 +200,74 @@ for address in [0x134FE, 0x35112]:
 for address in [0x1351A, 0x3512E]:
     call(address, drawhint)
 # --- Auto Pickup Gems. Objects of kind 13 and 14 lie on the ground, and those with 15 in
-# the low four bits are gems. First: no button prompt for them.
+# the low four bits are gems. In link play both games work out who picks up what, so each
+# has to know the setting of the other player. It travels with his buttons: a console sends
+# 16 bits, of which the upper six are always set. The highest is cleared when it is Off.
+hook(
+    0x3FF00,
+    f"""
+    mvns r0, r0
+    strb r0, [r5, #4]
+    push {{r1}}
+    ldr r1, ={SAVE_OPTIONS}
+    ldrb r1, [r1]
+    lsls r1, r1, #31
+    lsrs r1, r1, #16
+    bics r0, r1
+    pop {{r1}}
+    bx lr
+""",
+)
+# r0 = player, r1 = object -> r0 = 1 when he picks this one up by himself
+autopick = add(f"""
+    push {{r1, r2, lr}}
+    adds r2, r1, #0
+    adds r2, #0x60
+    ldrb r2, [r2]
+    subs r2, #13
+    cmp r2, #1
+    bhi no
+    adds r1, #0x88
+    ldrb r1, [r1]
+    lsls r1, r1, #28
+    lsrs r1, r1, #28
+    cmp r1, #15
+    bne no
+    ldr r1, ={PLAYERS}
+    ldrb r1, [r1]
+    cmp r1, #1
+    beq alone
+    lsls r0, r0, #1
+    ldr r1, ={PLAYER_HELD}
+    ldrh r0, [r1, r0]
+    lsrs r0, r0, #15
+    pop {{r1, r2, pc}}
+alone:
+    ldr r0, ={SAVE_OPTIONS}
+    ldrb r0, [r0]
+    mvns r0, r0
+    lsls r0, r0, #31
+    lsrs r0, r0, #31
+    pop {{r1, r2, pc}}
+no:
+    movs r0, #0
+    pop {{r1, r2, pc}}
+""")
+# First: no button prompt for them.
 hook(
     0x2F178,
     f"""
     ands r4, r0
     str r1, [sp, #0x24]
-    push {{r0, r1}}
-    mov r0, r8
-    adds r0, #0x60
-    ldrb r0, [r0]
-    subs r0, #13
-    cmp r0, #1
-    bhi finish
-    mov r0, r8
-    adds r0, #0x88
-    ldrb r0, [r0]
-    lsls r0, r0, #28
-    lsrs r0, r0, #28
-    cmp r0, #15
-    bne finish
-    ldr r0, ={PLAYERS}
-    ldrb r0, [r0]
-    cmp r0, #1
-    bne finish
-    ldr r0, ={SAVE_OPTIONS}
-    ldrb r0, [r0]
-    lsls r0, r0, #31
-    bne finish
+    push {{r0, r1, lr}}
+    adds r0, r7, #0
+    mov r1, r8
+    bl {autopick}
+    cmp r0, #0
+    beq finish
     movs r4, #0
 finish:
-    pop {{r0, r1}}
-    bx lr
+    pop {{r0, r1, pc}}
 """,
 )
 # Then: when the hero is close enough, pick the gem up in the usual way.
@@ -242,28 +278,15 @@ hook(
     bl {game.distance}
     cmp r0, #15
     bgt done
+    push {{r0}}
+    adds r0, r7, #0
     mov r1, r8
-    adds r1, #0x60
-    ldrb r1, [r1]
-    subs r1, #13
-    cmp r1, #1
-    bhi done
-    ldr r1, ={PLAYERS}
-    ldrb r1, [r1]
-    cmp r1, #1
-    bne done
-    ldr r1, ={SAVE_OPTIONS}
-    ldrb r1, [r1]
-    lsls r1, r1, #31
-    bne done
+    bl {autopick}
+    cmp r0, #0
+    pop {{r0}}
+    beq done
     mov r1, r8
-    adds r1, #0x88
-    ldrb r2, [r1]
-    lsls r2, r2, #28
-    lsrs r2, r2, #28
-    cmp r2, #15
-    bne done
-    adds r1, #4
+    adds r1, #0x8c
     movs r2, #1
     strb r2, [r1, r7]
     mov r0, r8
@@ -278,32 +301,16 @@ done:
 hook(
     0x2F5A4,
     f"""
-    ldrh r1, [r0]
+    push {{r2, lr}}
+    ldrh r2, [r0]
+    adds r0, r5, #0
+    mov r1, r8
+    bl {autopick}
+    lsls r1, r0, #8
+    orrs r1, r2
     movs r0, #128
     lsls r0, r0, #1
-    push {{r2}}
-    mov r2, r8
-    adds r2, #0x60
-    ldrb r2, [r2]
-    subs r2, #13
-    cmp r2, #1
-    bhi done
-    lsls r2, r3, #28
-    lsrs r2, r2, #28
-    cmp r2, #15
-    bne done
-    ldr r2, ={PLAYERS}
-    ldrb r2, [r2]
-    cmp r2, #1
-    bne done
-    ldr r2, ={SAVE_OPTIONS}
-    ldrb r2, [r2]
-    lsls r2, r2, #31
-    bne done
-    orrs r1, r0
-done:
-    pop {{r2}}
-    bx lr
+    pop {{r2, pc}}
 """,
 )
 patch_one(0x2F5A8, "mov r8, r8")

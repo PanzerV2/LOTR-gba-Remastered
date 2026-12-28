@@ -138,6 +138,12 @@ padlocks = add(f"""
     movs r7, #17
 counted:
     ldr r4, ={BACKPACK}
+    ldr r0, ={LOCAL_PLAYER}
+    ldrb r0, [r0]
+    movs r1, #214
+    lsls r1, r1, #1
+    muls r0, r1
+    adds r4, r4, r0
     adds r0, r4, #0
     lsls r1, r7, #2
     adds r2, r7, #0

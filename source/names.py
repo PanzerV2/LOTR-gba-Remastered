@@ -49,8 +49,10 @@ addresses(
     STASH_SHOWN=0x3003C7C,  # the stash page on the screen, 9 items
     HERO_LEVEL=0x3003D9C,  # the hero's number at +3
     PLAYERS=0x3003F58,
+    LOCAL_PLAYER=0x3003F59,  # in link play: 0 or 1, whose console this is
     LANGUAGE=0x300215C,  # 0 English, 1 French, 2 German, 3 Italian, 4 Spanish
     QUEST_TARGET=0x3004074,  # what the compass points to
+    PLAYER_HELD=0x300407C,  # buttons held by each player, 2 bytes each, sent over the link
     PLAYER_KEYS=0x3004080,
     KEYS_HELD=0x3004090,
     KEYS_NEW=0x3004094,
