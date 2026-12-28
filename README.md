@@ -26,7 +26,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 
 > [!NOTE]
 > I'm a Software Engineer but want to be clear - Claude AI was used for coding, review and for this GitHub page documentation.
-> I've done tests on mGBA and played most campaigns on a Gameboy Advance SP using an EZ-Flash Omega Definitive Edition. I've only tested in single player.
+> I've done tests on mGBA and played most campaigns on a Gameboy Advance SP using an EZ-Flash Omega Definitive Edition. I've tested multiplayer only in mGBA, not with a real link cable.
 > 
 > This was done entirely for fun during my vacation time and because I love this game.
 
@@ -358,6 +358,7 @@ The ones marked with \* were other bugs found while checking that list and compa
 - About 30 skills now have the numbers in their description. For example, "8 damage +1 / level" means 8 at level 1. Some get better, some get worse.
 - Bonuses to spirit regeneration did almost nothing.
 - The stats screen shows the real limit of 75% for Dodge and Shield Block.
+- Unspent attribute points went back to 0 after 255. Now they stop at 255. \*
 - In multiplayer, the two games could disagree about which skill a player had selected. A herb or skill then worked on only one of them. \*
 - In multiplayer, an item you gave to the other player could disappear when he took something from the stash at the same moment. \*
 
