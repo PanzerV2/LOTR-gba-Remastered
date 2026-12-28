@@ -126,7 +126,8 @@ done:
     pop {{pc}}
 """,
 )
-# Item menu: a fifth line, Compare, and "Locked" where Discard (317) would be.
+# Item menu: a fifth line, Compare, or a sixth in link play, where Trade (34) is the fifth
+# (see compare.py), and "Locked" where Discard (317) would be.
 hook(
     0x2C630,
     f"""
@@ -137,11 +138,15 @@ hook(
     ldr r1, [r1]
     lsls r1, r1, #26
     bmi normal
+compare:
     ldr r0, ={string("Compare")}
     bl {local_text}
     pop {{pc}}
 notfifth:
-    ldr r1, =317
+    ldr r1, =321
+    cmp r0, r1
+    beq compare
+    subs r1, #4
     cmp r0, r1
     bne normal
     movs r0, #0

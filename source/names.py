@@ -34,6 +34,7 @@ addresses(
     SHOP_KIND=0x3001CB8,  # 1 in Ranger Hollow
     FRAME_FLAG=0x3001F10,  # bit 0 set at every screen refresh
     BAG_CURSOR=0x3001FE0,  # the cursor's object in the backpack, its square at +98
+    MENU_PLACES=0x3001FE8,  # item menu: for each line, how far down it is
     BUTTON_A=0x3002030,  # button pictures on the save screens, shown when bit 0
     BUTTON_R=0x3002034,  # of +232 is set
     CAMERA=0x30020F8,  # x, y
@@ -187,6 +188,7 @@ class game:
     item_picture = Address(0x1FFB0)
     starting_items = Address(0x26424)
     wait_for_screen = Address(0x2A398)
+    menu_line = Address(0x2C5BC)  # item menu: r0 line, r1 the selected one
     discard_item = Address(0x2C658)
     describe_item = Address(0x2CFFC)
     place_for_item = Address(0x2D634)  # where Equip would put it
