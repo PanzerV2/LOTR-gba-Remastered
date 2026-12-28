@@ -166,6 +166,34 @@ out:
     bx r0
 """),
 )
+# The same when he sells an item or moves one to or from the stash: he could turn the page
+# before the message about it is carried out, and it only has the number of the square.
+for address in (0x1F0AA, 0x1ED60, 0x1EE06, 0x1FCE8, 0x1FD5E):
+    wrap(
+        address,
+        game.send_message,
+        after=f"""
+    movs r0, #1
+    ldr r1, ={BAG_ASKED}
+    strb r0, [r1]
+""",
+    )
+for number in (0x24, 0x2F, 0x30):
+    on_message(
+        number,
+        add(f"""
+    ldr r0, ={LOCAL_PLAYER}
+    ldrb r0, [r0]
+    cmp r0, r9
+    bne other
+    movs r0, #0
+    ldr r1, ={BAG_ASKED}
+    strb r0, [r1]
+other:
+    ldr r0, ={handler(number)}
+    bx r0
+"""),
+    )
 # His buttons do nothing until then. Not when the link is lost, or he could not leave.
 hook(
     0x29CAC,

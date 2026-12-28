@@ -370,7 +370,9 @@ savepages = storage(True)
 for a in (0x47F2C, 0x31024, 0x314A8, 0x30F7C, 0x3105E):
     old = called_from(a)
     wrap(a, old, after="bl " + str(savepages if a in (0x30F7C, 0x3105E) else loadpages))
-# r0 = page: exchange it with the one on the screen, after putting that one back.
+# r0 = page: exchange it with the one on the screen, after putting that one back. In link
+# play this needs no message: the stash is only on the console of its player, and an item
+# that is taken out travels with the message about it.
 page = add(f"""
     push {{r0, r1, r2, r3, r4, r5, lr}}
     ldr r1, ={STASH_PAGE}
@@ -392,7 +394,13 @@ exchange:
     muls r0, r2
     ldr r2, ={STASH_PAGES}
     adds r0, r0, r2
+    ldr r2, ={LOCAL_PLAYER}
+    ldrb r2, [r2]
+    movs r3, #214
+    lsls r3, r3, #1
+    muls r3, r2
     ldr r2, ={STASH_SHOWN}
+    adds r2, r2, r3
     movs r3, #9
 loop:
     ldr r4, [r0]
@@ -405,17 +413,13 @@ end:
     bx lr
 """)
 titles = strings([fill("L/R Stash  {}/10", (str(i),) * 5) for i in range(1, 11)], 32)
-# Heading of Ranger Hollow (text 298): add the page. Link play only has the first one.
+# Heading of Ranger Hollow (text 298): add the page.
 hook(
     0x1DE12,
     f"""
     push {{lr}}
     ldr r1, =298
     cmp r0, r1
-    bne old
-    ldr r1, ={PLAYERS}
-    ldrb r1, [r1]
-    cmp r1, #1
     bne old
     ldr r0, ={STASH_PAGE}
     ldr r0, [r0]

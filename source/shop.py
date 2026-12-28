@@ -584,7 +584,7 @@ hook(
 """,
 )
 # Only act on a single page key while browsing. No swapping inside
-# purchase/sale confirmations. In link play the stash has one page and no Sell all.
+# purchase/sale confirmations. In link play there is no Sell all.
 hook(
     0x1DF48,
     f"""
@@ -632,8 +632,6 @@ pages:
     bhi done
     cmp r0, #1
     bne bag
-    cmp r4, #1
-    bne done
     ldr r0, ={STASH_PAGE}
     ldr r0, [r0]
     cmp r1, #1
@@ -685,6 +683,17 @@ wrap(
     bl {swap}
 clean:
     pop {{r0, r1, r2}}
+""",
+)
+# The link is lost while the stash is open: page 1 back too, before the player saves.
+wrap(
+    0x4666E,
+    called_from(0x4666E),
+    before=f"""
+    push {{r0}}
+    movs r0, #0
+    bl {page}
+    pop {{r0}}
 """,
 )
 # SELECT switches bags inside the Hollow. Keep B as the exit there.
