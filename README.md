@@ -114,7 +114,7 @@ On a flashcart (like EZ-Flash Omega), convert the save to SRAM first. An old sav
 | Ranger Hollow | L / R | Change stash page |
 | | SELECT | Switch backpacks |
 | | A | Move the item |
-| Load Game | Left | From page 1: see the autosaves. This also works in Bonus Maps. You cannot manually save on top of them |
+| Load Game | Left | From page 1: see the autosaves. This also works in Bonus Maps and multiplayer. You cannot manually save on top of them |
 
 ## 3. Map
 
@@ -238,7 +238,7 @@ Turn it on in Options. It is off by default.
 - It saves about every minute, after a level up and after entering a new area. The timer pauses in menus and in the backpack.
 - Each hero has one autosave slot. Two games with the same hero share it, so the newer one replaces the older one.
 - Sam has two: one for the campaign and one for Bonus Maps.
-- To see the autosaves, open Load Game and press Left from page 1. You can do the same in Bonus Maps, to play there with an autosave.
+- To see the autosaves, open Load Game and press Left from page 1. You can do the same in Bonus Maps and multiplayer, to play there with an autosave.
 
 ![The list of autosaves](screenshots/auto-save-list.png)
 
@@ -312,8 +312,15 @@ Both players need this same version of the game, the same .gba file. With differ
 
 - **Item locks:** each player locks his own items. You can still give a locked item to the other player with Trade.
 - **Auto Pickup Gems:** each player uses his own setting.
+- **Compare:** it is the last line of the item menu, below Trade. The game does not pause, so enemies can still hit you.
+
+![The item menu with Compare below Trade, and the comparison](screenshots/multiplayer-compare.png)
+
+- **Sell all:** it works as in single player. If the other player gives you something while the question is open, that item stays.
+- **Ranger Hollow:** all 10 stash pages work. Each player uses the stash of his own save.
+- **Auto Save:** each game saves its own hero, in the same autosave slot as in single player.
+- **Your campaign:** what your hero gets in multiplayer stays with him, like experience, items and gems. In single player he continues his campaign where he was.
 - Rare Drops is always High.
-- Compare, Sell all, stash pages 2 to 10 and auto save are not available in multiplayer. Save Game works as usual.
 
 This was tested with two linked games in an emulator, not with a real link cable.
 
@@ -352,6 +359,7 @@ The ones marked with \* were other bugs found while checking that list and compa
 - Bonuses to spirit regeneration did almost nothing.
 - The stats screen shows the real limit of 75% for Dodge and Shield Block.
 - In multiplayer, the two games could disagree about which skill a player had selected. A herb or skill then worked on only one of them. \*
+- In multiplayer, an item you gave to the other player could disappear when he took something from the stash at the same moment. \*
 
 
 ## 10. The code
