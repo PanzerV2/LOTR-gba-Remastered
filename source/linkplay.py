@@ -9,13 +9,14 @@ consoles at the same moment. The game left some numbers of messages unused. Ours
     6   the next 8 bytes of the sender's backpack 2, after his hero
     7   the sender changes backpacks: the one he wants, and the page to open then
     8   Sell all: a bit for each square to sell, 8 of the backpack in use, 8 of the other
+    9   Move Item: the square in the other backpack, and the one in the backpack in use
 
 Each console keeps backpack 2 of its own player where it always is, at OTHER_BAG, and that
 of the other player at PARTNER_BAG. All other messages name items by their square, and
 those of the backpack in use are always 8 to 15, so they need no changes.
 """
 
-HELLO, BAG_PART, CHANGE_BAG, SELL_ALL = 5, 6, 7, 8
+HELLO, BAG_PART, CHANGE_BAG, SELL_ALL, MOVE_ITEM = 5, 6, 7, 8, 9
 # This number is different for every build. It is filled in at the end of qos.py.
 build_number = data(b"LOTR" + bytes(4))
 
@@ -31,7 +32,7 @@ def handler(number):
 
 
 NEXT_MESSAGE = 0x803FDAD
-assert all(handler(n) == NEXT_MESSAGE for n in (HELLO, BAG_PART, CHANGE_BAG, SELL_ALL))
+assert all(handler(n) == NEXT_MESSAGE for n in (HELLO, BAG_PART, CHANGE_BAG, SELL_ALL, MOVE_ITEM))
 # r0 = player -> where his other backpack is: which one that is, then the 8 items. The heroes
 # are unpacked before the game sets LOCAL_PLAYER, but the link knows its number already.
 otherof = add(f"""

@@ -18,6 +18,7 @@ the size of anything, moves everything that follows it.
     fav        locking items
     padlock    the small padlock on locked items
     compare    Compare in the item menu
+    movebag    Move Item, from one backpack to the other
     map        the map on the pause screen (its pictures are in maps.bin)
     icon       the quill that shows an autosave
     bars       health bars, and everything drawn on top of a frame
@@ -437,6 +438,7 @@ for part in (
     "fav",
     "padlock",
     "compare",
+    "movebag",
     "map",
     "icon",
     "bars",

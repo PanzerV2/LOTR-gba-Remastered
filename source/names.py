@@ -36,6 +36,8 @@ addresses(
     SHOP_KIND=0x3001CB8,  # 1 in Ranger Hollow
     FRAME_FLAG=0x3001F10,  # bit 0 set at every screen refresh
     BAG_CURSOR=0x3001FE0,  # the cursor's object in the backpack, its square at +98
+    BAG_ICONS=0x3001F20,  # the pictures of 16 items in the backpack, 0 for an empty square
+    TARGET_CURSOR=0x3001FE4,  # Move Item: the second cursor
     MENU_PLACES=0x3001FE8,  # item menu: for each line, how far down it is
     BUTTON_A=0x3002030,  # button pictures on the save screens, shown when bit 0
     BUTTON_R=0x3002034,  # of +232 is set
@@ -115,6 +117,8 @@ addresses(
     GEMS_SHOWN=0x3007944,  # 2 bytes, the number in the bar
     GEMS_TIME=0x3007946,  # steps it still shows, 30 per second
     GEMS_CHANGED=0x3007947,  # 1 it has to be drawn again
+    # Move Item to the other backpack, see movebag.py
+    ITEM_IN_HAND=0x3007948,  # its square, 8 to 15, +16 when that is in backpack 2, or 0
 )
 
 # --- the save file. saves.py has the full layout
@@ -144,6 +148,7 @@ addresses(
 addresses(
     ITEM_KINDS=0x8068F50,  # 40 bytes for each of the 15 kinds of items
     RUNES=0x80691A8,
+    SQUARE_PLACES=0x8062AA4,  # x and y of each square in the backpack
     EMPTY_BAR=0x8781D92,  # the 24 cells of the bar for names, minus 5
     ENEMY=0x80150B9,  # what objects run that are ordinary enemies
     LOAD_SAVE_PAGE=0x8FFDE49,  # part of the 72-slot edition
@@ -169,6 +174,7 @@ class game:
     """Routines of the original game."""
 
     free_objects = Address(0xBBC)
+    place_object = Address(0x1C20)  # r0 object, r1 x, r2 y, both * 65536
     set_picture = Address(0x1AC4)
     max_health = Address(0x10818)  # r0 level, r1 health now
     setup_layer = Address(0x123E0)  # r0 layer, r1 settings
@@ -204,6 +210,9 @@ class game:
     place_for_item = Address(0x2D634)  # where Equip would put it
     apply_bonuses = Address(0x2DB90)  # r0 item, r1 its place, r3 1 = take away
     clear_items = Address(0x2E8F0)
+    show_icon = Address(0x2E1E0)  # r0 square: the picture of its item
+    target_cursor = Address(0x2E540)  # r0 0 for Move Item
+    cursor_look = Address(0x2E600)  # r0 the square it is on
     options_keys = Address(0x36A74)  # one frame of the Options screen
     pick_up = Address(0x2F580)
     draw_save_buttons = Address(0x30C80)

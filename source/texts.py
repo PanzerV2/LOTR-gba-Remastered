@@ -86,6 +86,12 @@ WORDS = {
         "SELECT blocca o sblocca un oggetto.",
         "SELECT bloquea o desbloquea un objeto.",
     ),
+    "Press L or R to take it to the other backpack.": (
+        "L ou R l'emporte dans l'autre sac.",
+        "L oder R bringt es in den anderen Rucksack.",
+        "L o R lo porta nell'altro zaino.",
+        "L o R lo lleva a la otra mochila.",
+    ),
     # Load Game
     "Back": ("Retour", "Zurück", "Indietro", "Volver"),
     "Auto Save": ("Sauvegarde auto", "Auto-Speichern", "Salvataggio auto", "Autoguardado"),
@@ -435,9 +441,9 @@ GUIDE = {}
 GUIDE["en"] = [
     [
         "Backpacks",
-        "Press START to open your backpack.",
-        "There are two, with 8 items each.",
+        "START opens your two backpacks, 8 items each.",
         "R: Backpack 2. L: back to Backpack 1.",
+        "Move Item, then L or R: to the other backpack.",
         "At a Shrine or Forge, L/R also switches them",
         "and A sells an item. The game asks first.",
         "Backpack 2 and the stash have safety copies.",
@@ -622,9 +628,9 @@ GUIDE["en"] = [
 GUIDE["fr"] = [
     [
         "Sacs",
-        "START ouvre votre sac.",
-        "Il y en a deux, de 8 objets chacun.",
+        "START ouvre vos deux sacs, de 8 objets chacun.",
         "R : sac 2. L : retour au sac 1.",
+        "Déplacer objet, puis L ou R : dans l'autre sac.",
         "A l'autel et à la forge, L/R change aussi de sac",
         "et A vend un objet. Le jeu demande d'abord.",
         "Sac 2 et réserve ont des copies de secours.",
@@ -809,9 +815,9 @@ GUIDE["fr"] = [
 GUIDE["de"] = [
     [
         "Rucksäcke",
-        "START öffnet deinen Rucksack.",
-        "Es gibt zwei mit je 8 Gegenständen.",
+        "START öffnet deine 2 Rucksäcke, je 8 Objekte.",
         "R: Rucksack 2. L: zurück zu Rucksack 1.",
+        "Objekt verschieben, dann L/R: in den anderen.",
         "Bei Schrein und Schmiede wechselt L/R auch,",
         "und A verkauft. Das Spiel fragt vorher.",
         "Rucksack 2 und Truhe haben Sicherheitskopien.",
@@ -996,9 +1002,9 @@ GUIDE["de"] = [
 GUIDE["it"] = [
     [
         "Zaini",
-        "Premi START per aprire lo zaino.",
-        "Ce ne sono due, da 8 oggetti ciascuno.",
+        "START apre i due zaini, da 8 oggetti ciascuno.",
         "R: zaino 2. L: ritorno allo zaino 1.",
+        "Sposta, poi L o R: nell'altro zaino.",
         "In santuari e fucine L/R cambia zaino",
         "e A vende un oggetto. Il gioco chiede prima.",
         "Zaino 2 e deposito hanno copie di sicurezza.",
@@ -1183,9 +1189,9 @@ GUIDE["it"] = [
 GUIDE["es"] = [
     [
         "Mochilas",
-        "Pulsa START para abrir la mochila.",
-        "Hay dos, con 8 objetos cada una.",
+        "START abre las dos mochilas, de 8 objetos.",
         "R: mochila 2. L: volver a la mochila 1.",
+        "Mov. objeto y luego L o R: a la otra mochila.",
         "En altares y forjas, L/R también las cambia",
         "y A vende un objeto. El juego pregunta antes.",
         "Mochila 2 y almacén tienen copia de seguridad.",
