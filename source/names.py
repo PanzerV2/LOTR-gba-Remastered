@@ -29,11 +29,16 @@ def addresses(**names):
 
 # --- the game's memory
 addresses(
+    TEXT_LAYOUT=0x3001B6C,  # address of the layout of the layer that text goes to
+    TEXT_COLOUR=0x3001B5C,
     SHOP_CURSOR=0x3001C90,  # the cursor's object in a shop, its square at +98
     SHOP_BAG_ICONS=0x3001C98,  # eight item pictures of the backpack in a shop
     SHOP_KIND=0x3001CB8,  # 1 in Ranger Hollow
     FRAME_FLAG=0x3001F10,  # bit 0 set at every screen refresh
     BAG_CURSOR=0x3001FE0,  # the cursor's object in the backpack, its square at +98
+    BAG_ICONS=0x3001F20,  # the pictures of 16 items in the backpack, 0 for an empty square
+    TARGET_CURSOR=0x3001FE4,  # Move Item: the second cursor
+    MENU_PLACES=0x3001FE8,  # item menu: for each line, how far down it is
     BUTTON_A=0x3002030,  # button pictures on the save screens, shown when bit 0
     BUTTON_R=0x3002034,  # of +232 is set
     CAMERA=0x30020F8,  # x, y
@@ -46,14 +51,19 @@ addresses(
     HERO_HEALTH=0x3003C28,
     HERO_ITEMS=0x3003C3C,  # 8 worn, then the 8 of the backpack
     BACKPACK=0x3003C5C,
+    GEMS=0x3003D84,  # 2 bytes
     STASH_SHOWN=0x3003C7C,  # the stash page on the screen, 9 items
     HERO_LEVEL=0x3003D9C,  # the hero's number at +3
     PLAYERS=0x3003F58,
+    LOCAL_PLAYER=0x3003F59,  # in link play: 0 or 1, whose console this is
     LANGUAGE=0x300215C,  # 0 English, 1 French, 2 German, 3 Italian, 4 Spanish
     QUEST_TARGET=0x3004074,  # what the compass points to
+    PLAYER_HELD=0x300407C,  # buttons held by each player, 2 bytes each, sent over the link
     PLAYER_KEYS=0x3004080,
     KEYS_HELD=0x3004090,
     KEYS_NEW=0x3004094,
+    LINK_NUMBER=0x3006D05,  # which end of the cable this is, 0 or 1
+    MESSAGE_OUT=0x30069C0,  # link play: number, count, 2 bytes to check it, 8 bytes
     GAME_FLAGS=0x3004144,  # 32 link play, 128 Bonus Maps
     LEVEL=0x3004174,
     FRAME_COUNT=0x30041A4,
@@ -66,7 +76,7 @@ addresses(
     NEXT_SCREEN=0x30041F0,
     SPRITE_COUNT=0x3004220,
     SPRITE_LIST=0x3004B40,  # address of the sprites for the next refresh
-    CAMPAIGN_LEVEL=0x30055B0,  # kept here while in Bonus Maps
+    CAMPAIGN_LEVEL=0x30055B0,  # kept here in Bonus Maps and link play, 8 bytes per player
     SLOT_RECORDS=0x3005630,  # the four heroes on the save screen, 112 bytes each
     SAVE_HEAD=0x30057F0,  # the first 64 bytes of the save
     STASH_FIRST_PAGE=0x30057F8,
@@ -94,6 +104,21 @@ addresses(
     AUTO_PAGE=0x3007910,  # page of the Auto Save list
     COMPARE=0x3007914,  # page, number of pages and worn slot
     OLD_SAVE=0x3007917,  # 1 the warning about an old save shows, 2 the answer was no
+    # link play, see linkplay.py
+    PARTNER_BAG_NUMBER=0x3007918,  # the same two for the other player
+    PARTNER_BAG=0x300791C,
+    SAME_GAME=0x300793C,  # 1 the other player has the same game, 2 another one
+    LINK_TURNS=0x300793D,  # turns since the players can choose their heroes
+    BAG_SENT=0x300793E,  # parts of backpack 2, of 4
+    BAG_ARRIVED=0x300793F,
+    BAG_ASKED=0x3007940,  # 1 waiting for the other backpack, 2 the shop has to draw it
+    SQUARES_TO_SELL=0x3007942,  # 2 bytes, while Sell all asks
+    # Auto Pickup Gems, see pickup.py
+    GEMS_SHOWN=0x3007944,  # 2 bytes, the number in the bar
+    GEMS_TIME=0x3007946,  # steps it still shows, 30 per second
+    GEMS_CHANGED=0x3007947,  # 1 it has to be drawn again
+    # Move Item to the other backpack, see movebag.py
+    ITEM_IN_HAND=0x3007948,  # its square, 8 to 15, +16 when that is in backpack 2, or 0
 )
 
 # --- the save file. saves.py has the full layout
@@ -123,6 +148,8 @@ addresses(
 addresses(
     ITEM_KINDS=0x8068F50,  # 40 bytes for each of the 15 kinds of items
     RUNES=0x80691A8,
+    SQUARE_PLACES=0x8062AA4,  # x and y of each square in the backpack
+    EMPTY_BAR=0x8781D92,  # the 24 cells of the bar for names, minus 5
     ENEMY=0x80150B9,  # what objects run that are ordinary enemies
     LOAD_SAVE_PAGE=0x8FFDE49,  # part of the 72-slot edition
 )
@@ -147,6 +174,7 @@ class game:
     """Routines of the original game."""
 
     free_objects = Address(0xBBC)
+    place_object = Address(0x1C20)  # r0 object, r1 x, r2 y, both * 65536
     set_picture = Address(0x1AC4)
     max_health = Address(0x10818)  # r0 level, r1 health now
     setup_layer = Address(0x123E0)  # r0 layer, r1 settings
@@ -157,21 +185,34 @@ class game:
     free_layers = Address(0x12B04)
     stop_effects = Address(0x16D70)
     draw_text = Address(0x1D104)  # r0 tile, r1 x, r2 y, r3 text, [sp] 1 = centred
-    draw_page_number = Address(0x1D210)
+    draw_page_number = Address(0x1D210)  # r0 tile, r1 x, r2 y, r3 text
     setup_text = Address(0x1D578)
     text_colour = Address(0x1D5C0)  # r0 font, r1 colour, r2 background
+    text_width = Address(0x1D608)
     append_number = Address(0x1D844)
-    describe_shop_item = Address(0x1E568)
+    draw_paragraph = Address(0x1D6D0)  # r0 tile, r1 x, r2 y, r3 width, [sp] text
+    fill_in = Address(0x1D7C8)  # r0 text that takes the place of "@1" in the next one
+    sell_item = Address(0x1E338)  # r0 player, r1 square + 8, r2 square
+    describe_shop_item = Address(0x1E568)  # r0 square, r1 player
     draw_shop_bag = Address(0x1EBC8)
     offer_sale = Address(0x1EC8C)
+    add_gems = Address(0x1F7D4)  # r0 gems, r1 player. Draws the new sum in a shop
+    item_price = Address(0x1F9BC)  # r0 item -> gems
+    draw_yes_no = Address(0x1FEFC)  # r0 line, 0 Yes or 1 No, r1 the selected line
     item_picture = Address(0x1FFB0)
     starting_items = Address(0x26424)
     wait_for_screen = Address(0x2A398)
+    setup_bars = Address(0x28870)  # r0 player, r1 0 new level, 1 back from a menu
+    draw_name = Address(0x2951C)  # r0 player: the name of the item he stands on
+    menu_line = Address(0x2C5BC)  # item menu: r0 line, r1 the selected one
     discard_item = Address(0x2C658)
     describe_item = Address(0x2CFFC)
     place_for_item = Address(0x2D634)  # where Equip would put it
     apply_bonuses = Address(0x2DB90)  # r0 item, r1 its place, r3 1 = take away
     clear_items = Address(0x2E8F0)
+    show_icon = Address(0x2E1E0)  # r0 square: the picture of its item
+    target_cursor = Address(0x2E540)  # r0 0 for Move Item
+    cursor_look = Address(0x2E600)  # r0 the square it is on
     options_keys = Address(0x36A74)  # one frame of the Options screen
     pick_up = Address(0x2F580)
     draw_save_buttons = Address(0x30C80)
@@ -180,6 +221,7 @@ class game:
     distance = Address(0x329E0)
     open_screen = Address(0x33154)
     open_screen_with = Address(0x33170)
+    fill_bytes = Address(0x32D9C)  # r0 from, r1 value, r2 count
     finish_sprites = Address(0x366A4)
     draw_option = Address(0x36AE8)
     random = Address(0x3A4BC)  # a whole number from r0 to r1
@@ -197,7 +239,7 @@ class game:
     write_blocks = Address(0x3CF40)
     fade_out = Address(0x3D3CC)
     fade_in = Address(0x3E148)
-    ask_trade = Address(0x3FDF0)
+    send_message = Address(0x3FDF0)  # link play: r0 its number, r1 to r3 what it says
     set_link_flag = Address(0x46D8C)
     link_state = Address(0x46DC4)
     play_sound = Address(0x46EEC)  # 2 move, 3 choose, 4 back, 5 refuse

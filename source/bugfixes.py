@@ -64,6 +64,41 @@ change(0x62998, [1, 0, 0, 0], struct.pack("<I", 131073))
 patch_one(0x10650, "cmp r0, #50")
 patch_one(0x27E12, "cmp r0, #50")
 
+# --- Attribute points. The number still to spend is a single byte, and past 255 it started
+# again at 0. Stop there instead: after 500 enemies, a new level or a reward in a level.
+for address, more, then in (
+    (0x105C8, "adds r0, #2", "movs r2, #0"),
+    (0x10738, "adds r0, #5", "strb r0, [r4]"),
+    (0x17F9A, "adds r0, r0, r3", "strb r0, [r1]"),
+):
+    hook(
+        address,
+        f"""
+    {more}
+    cmp r0, #255
+    bls fits
+    movs r0, #255
+fits:
+    {then}
+    bx lr
+""",
+    )
+# A shop does not sell another one then, as when 255 were bought. r1 = hero, r2 = bought
+hook(
+    0x1E26A,
+    f"""
+    ldrb r0, [r2]
+    ldr r3, ={HERO_LEVEL+1-HERO}
+    ldrb r3, [r1, r3]
+    cmp r3, #255
+    bne sell
+    movs r0, #255
+sell:
+    cmp r0, #254
+    bx lr
+""",
+)
+
 # --- Weapons. Bonuses of the off hand count half. Changing between a two-handed weapon
 # and a shield moves the weapon there for a moment, and half of its damage stayed for
 # good. A two-handed weapon always counts in full now. The item is still on the stack.
@@ -326,12 +361,10 @@ item:
     beq no
     cmp r3, #8
     bne item
-    // the other backpack, which only exists for a single player
-    ldr r0, ={PLAYERS}
-    ldrb r0, [r0]
-    cmp r0, #1
-    bne no
-    ldr r1, ={OTHER_BAG}
+    // the other backpack
+    mov r0, r8
+    bl {otherof}
+    adds r1, r0, #4
     b item
 no:
     movs r0, #0
@@ -573,3 +606,33 @@ reword(549, de=("+5%", "+3%"), it=("+5%", "+3%"), es=("+5%", "+3%"))
 reword(522, it=("+0,5", "+5"))  # Ring's Persuasion (ours)
 
 swap_area()
+# L changes the skill, but not while its icon opens (1) or closes (3). In link play each
+# console animates the icons by itself, and closing a menu starts them anew there. So one
+# could take the button and the other not, and from then on they disagreed about the skill.
+# There L always works now, and a closing icon opens again.
+hook(
+    0x4325A,
+    f"""
+    ldrb r0, [r1]
+    str r2, [sp]
+    ldr r3, ={PLAYERS}
+    ldrb r3, [r3]
+    cmp r3, #1
+    beq done
+    cmp r0, #3
+    bne always
+    movs r0, #1
+    strb r0, [r1]
+    subs r1, #2
+    strh r0, [r1]
+always:
+    movs r0, #0
+done:
+    bx lr
+""",
+)
+# The skill buttons of a player were skipped while his own menu is open, but only on his own
+# console. A button pressed just as the menu opened therefore counted on the other one alone,
+# and so did the automatic change to the next skill. A console sends no buttons while its
+# menu is open, so both can always run this. Without link play the check never applied.
+patch_one(0x23798, "b 0x237a6")

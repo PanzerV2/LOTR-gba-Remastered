@@ -31,14 +31,66 @@ WORDS = {
     "Continue: ": ("Continuer : ", "Fortsetzen: ", "Continua: ", "Continuar: "),
     # stats screen
     "XP to level": ("Exp. restante", "EP bis Level", "Esp. mancante", "Exp. restante"),
+    # after picking up gems: +8 Gems
+    " Gem": (" gemme", " Juwel", " gemma", " gema"),
+    " Gems": (" gemmes", " Juwelen", " gemme", " gemas"),
     # backpack
     "Compare": ("Comparer", "Vergleichen", "Confronta", "Comparar"),
+    # shops
+    "Sell all @ unlocked items": (
+        "Vendre @ objets",
+        "@ Gegenstände aus beiden",
+        "Vendere @ oggetti",
+        "¿Vender @ objetos",
+    ),
+    "Sell 1 unlocked item": (
+        "Vendre 1 objet",
+        "1 Gegenstand aus beiden",
+        "Vendere 1 oggetto",
+        "¿Vender 1 objeto",
+    ),
+    "in both backpacks?": (
+        "des deux sacs ?",
+        "Rucksäcken verkaufen?",
+        "dei due zaini?",
+        "de las dos mochilas?",
+    ),
+    "Locked and rare items stay.": (
+        "Sauf verrouillés et rares.",
+        "Gesperrtes, Seltenes bleibt.",
+        "Bloccati e rari restano.",
+        "Bloqueados y raros no.",
+    ),
+    "Only 65,535 gems fit.": (
+        "Maximum 65 535 gemmes.",
+        "Höchstens 65.535 Juwelen.",
+        "Massimo 65.535 gemme.",
+        "Máximo 65.535 gemas.",
+    ),
+    "The rest is lost.": (
+        "Le reste est perdu.",
+        "Der Rest geht verloren.",
+        "Il resto va perso.",
+        "El resto se pierde.",
+    ),
+    "START: Sell all": (
+        "START : Tout vendre",
+        "START: Alle verkaufen",
+        "START: Vendi tutto",
+        "START: Vender todo",
+    ),
     "Locked": ("Verrouillé", "Gesperrt", "Bloccato", "Bloqueado"),
     "Press SELECT on an item to lock or unlock it.": (
         "SELECT verrouille ou déverrouille un objet.",
         "SELECT sperrt oder entsperrt einen Gegenstand.",
         "SELECT blocca o sblocca un oggetto.",
         "SELECT bloquea o desbloquea un objeto.",
+    ),
+    "Press L or R to take it to the other backpack.": (
+        "L ou R l'emporte dans l'autre sac.",
+        "L oder R bringt es in den anderen Rucksack.",
+        "L o R lo porta nell'altro zaino.",
+        "L o R lo lleva a la otra mochila.",
     ),
     # Load Game
     "Back": ("Retour", "Zurück", "Indietro", "Volver"),
@@ -60,6 +112,19 @@ WORDS = {
         "A  Trotzdem laden      B  Abbruch",
         "A  Carica comunque      B  Annulla",
         "A  Cargar igualmente      B  Cancelar",
+    ),
+    # link play, when the other player has another version
+    "The other player has a different game file.": (
+        "L'autre joueur a un autre fichier de jeu.",
+        "Der andere Spieler hat eine andere Spieldatei.",
+        "L'altro giocatore ha un file di gioco diverso.",
+        "El otro jugador tiene otro archivo de juego.",
+    ),
+    "You both need the same .gba.      B  Back": (
+        "Il vous faut le même .gba.      B  Retour",
+        "Ihr braucht die gleiche .gba.      B  Zurück",
+        "Serve lo stesso .gba a entrambi.      B  Indietro",
+        "Necesitáis el mismo .gba.      B  Volver",
     ),
     "Backpack 2 in this save is damaged.": (
         "Le sac 2 de cette partie est endommagé.",
@@ -376,9 +441,9 @@ GUIDE = {}
 GUIDE["en"] = [
     [
         "Backpacks",
-        "Press START to open your backpack.",
-        "There are two, with 8 items each.",
+        "START opens your two backpacks, 8 items each.",
         "R: Backpack 2. L: back to Backpack 1.",
+        "Move Item, then L or R: to the other backpack.",
         "At a Shrine or Forge, L/R also switches them",
         "and A sells an item. The game asks first.",
         "Backpack 2 and the stash have safety copies.",
@@ -400,6 +465,15 @@ GUIDE["en"] = [
         "You can still equip, use and store them.",
         "Identical items share the same lock.",
         "After a Forge or Shrine, check the lock again.",
+    ],
+    [
+        "Sell all",
+        "At a Shrine, Forge or Rune Forge, press START.",
+        "It sells the items of both backpacks at once.",
+        "Locked items stay. So do rare items, with blue",
+        "or red names. You can still sell those one by one.",
+        "The game shows the gems and asks first.",
+        "Sold items cannot be bought back.",
     ],
     [
         "Map",
@@ -459,7 +533,7 @@ GUIDE["en"] = [
         "Options",
         "Skip Intro Screens: the game starts faster.",
         "Animation Speed: see the next page.",
-        "Auto Pickup Gems: picks up nearby gems.",
+        "Auto Pickup Gems: picks them up, shows how many.",
         "Enemy HP Bars: health bars above enemies.",
         "Rare Drops (blue items): see after Loot.",
         "These settings apply to all heroes.",
@@ -496,6 +570,15 @@ GUIDE["en"] = [
         "press Left or Right until you see him.",
         "Highlight a locked Bonus Map to see",
         "how to unlock it.",
+    ],
+    [
+        "Multiplayer",
+        "Both players need the same .gba. The game checks.",
+        "Works here too: both backpacks, Compare (below",
+        "Trade), Sell all, Auto Save, Map, all stash pages.",
+        "Each player uses his own locks, stash and options.",
+        "Your own campaign stays where it was.",
+        "Rare Drops is always High.",
     ],
     [
         "Bug fixes: items",
@@ -545,9 +628,9 @@ GUIDE["en"] = [
 GUIDE["fr"] = [
     [
         "Sacs",
-        "START ouvre votre sac.",
-        "Il y en a deux, de 8 objets chacun.",
+        "START ouvre vos deux sacs, de 8 objets chacun.",
         "R : sac 2. L : retour au sac 1.",
+        "Déplacer objet, puis L ou R : dans l'autre sac.",
         "A l'autel et à la forge, L/R change aussi de sac",
         "et A vend un objet. Le jeu demande d'abord.",
         "Sac 2 et réserve ont des copies de secours.",
@@ -569,6 +652,15 @@ GUIDE["fr"] = [
         "Vous pouvez toujours le porter et le ranger.",
         "Les objets identiques partagent le verrou.",
         "Après une forge ou un autel, vérifiez le verrou.",
+    ],
+    [
+        "Tout vendre",
+        "A l'autel, à la forge ou forge runique : START.",
+        "Vend les objets des deux sacs d'un coup.",
+        "Les objets verrouillés restent. Les rares aussi",
+        "(nom bleu ou rouge) : vendez-les un par un.",
+        "Le jeu montre les gemmes et demande d'abord.",
+        "Un objet vendu ne peut pas être racheté.",
     ],
     [
         "Carte",
@@ -628,7 +720,7 @@ GUIDE["fr"] = [
         "Options",
         "Saut de l'intro : le jeu démarre plus vite.",
         "Vitesse anim. : voir page suivante.",
-        "Ramassage auto gemmes : prend les plus proches.",
+        "Ramassage auto gemmes : les prend, montre combien.",
         "Barres de vie ennemies : au-dessus d'eux.",
         "Butin rare (objets bleus) : voir après Butin.",
         "Ces réglages valent pour tous les héros.",
@@ -665,6 +757,15 @@ GUIDE["fr"] = [
         "appuyez sur Gauche ou Droite jusqu'à Sam.",
         "Choisissez une Carte bonus verrouillée pour",
         "voir comment l'ouvrir.",
+    ],
+    [
+        "Multijoueur",
+        "Il faut le même .gba pour les deux. Le jeu vérifie.",
+        "Marchent ici : deux sacs, Comparer (sous Echanger),",
+        "Tout vendre, Sauvegarde auto, carte, réserve.",
+        "Chacun a ses verrous, sa réserve et ses options.",
+        "Votre campagne reste où elle en était.",
+        "Butin rare est toujours sur Élevé.",
     ],
     [
         "Bugs corrigés : objets",
@@ -714,9 +815,9 @@ GUIDE["fr"] = [
 GUIDE["de"] = [
     [
         "Rucksäcke",
-        "START öffnet deinen Rucksack.",
-        "Es gibt zwei mit je 8 Gegenständen.",
+        "START öffnet deine 2 Rucksäcke, je 8 Objekte.",
         "R: Rucksack 2. L: zurück zu Rucksack 1.",
+        "Objekt verschieben, dann L/R: in den anderen.",
         "Bei Schrein und Schmiede wechselt L/R auch,",
         "und A verkauft. Das Spiel fragt vorher.",
         "Rucksack 2 und Truhe haben Sicherheitskopien.",
@@ -738,6 +839,15 @@ GUIDE["de"] = [
         "Tragen, nutzen und lagern geht weiterhin.",
         "Gleiche Gegenstände teilen sich die Sperre.",
         "Nach Schmiede oder Schrein die Sperre prüfen.",
+    ],
+    [
+        "Alle verkaufen",
+        "Drücke START bei Schrein oder Schmiede.",
+        "Verkauft die Dinge aus beiden Rucksäcken.",
+        "Gesperrtes bleibt. Seltenes auch (Name blau oder",
+        "rot), das verkaufst du einzeln.",
+        "Das Spiel zeigt die Juwelen und fragt vorher.",
+        "Verkauftes kannst du nicht zurückkaufen.",
     ],
     [
         "Karte",
@@ -797,7 +907,7 @@ GUIDE["de"] = [
         "Optionen",
         "Intro auslassen: Das Spiel startet schneller.",
         "Animationstempo: siehe nächste Seite.",
-        "Juwelen autom. sammeln: hebt nahe Juwelen auf.",
+        "Juwelen autom. sammeln: hebt auf, zeigt wie viele.",
         "TP-Balken der Gegner: zeigt ihre TP über ihnen.",
         "Seltene Beute (blau): siehe nach Beute.",
         "Das alles gilt für alle Helden.",
@@ -834,6 +944,15 @@ GUIDE["de"] = [
         "drücke Links oder Rechts, bis er erscheint.",
         "Wähle eine gesperrte Bonuskarte und du",
         "siehst, wie du sie freischaltest.",
+    ],
+    [
+        "Multiplayer",
+        "Beide brauchen dieselbe .gba. Das Spiel prüft es.",
+        "Geht auch: beide Rucksäcke, Vergleichen (unter",
+        "Geben), Alle verkaufen, Auto-Speichern, Karte.",
+        "Jeder hat eigene Sperren, Truhe und Optionen.",
+        "Deine Kampagne bleibt, wo sie war.",
+        "Seltene Beute steht immer auf Hoch.",
     ],
     [
         "Behobene Fehler: Dinge",
@@ -883,9 +1002,9 @@ GUIDE["de"] = [
 GUIDE["it"] = [
     [
         "Zaini",
-        "Premi START per aprire lo zaino.",
-        "Ce ne sono due, da 8 oggetti ciascuno.",
+        "START apre i due zaini, da 8 oggetti ciascuno.",
         "R: zaino 2. L: ritorno allo zaino 1.",
+        "Sposta, poi L o R: nell'altro zaino.",
         "In santuari e fucine L/R cambia zaino",
         "e A vende un oggetto. Il gioco chiede prima.",
         "Zaino 2 e deposito hanno copie di sicurezza.",
@@ -907,6 +1026,15 @@ GUIDE["it"] = [
         "Puoi ancora usarlo e depositarlo.",
         "Gli oggetti identici condividono il blocco.",
         "Dopo fucina o santuario, controlla il blocco.",
+    ],
+    [
+        "Vendi tutto",
+        "Premi START in un santuario o in una fucina.",
+        "Vende gli oggetti di entrambi gli zaini.",
+        "Quelli bloccati restano. Anche quelli rari (nome",
+        "blu o rosso): vendili uno alla volta.",
+        "Il gioco mostra le gemme e chiede prima.",
+        "Non puoi ricomprare ciò che hai venduto.",
     ],
     [
         "Mappa",
@@ -966,7 +1094,7 @@ GUIDE["it"] = [
         "Opzioni",
         "Salta introduzione: il gioco parte prima.",
         "Velocità animaz.: vedi pagina seguente.",
-        "Raccolta auto gemme: prende quelle vicine.",
+        "Raccolta auto gemme: le prende e mostra quante.",
         "Barre vita nemici: la vita sopra i nemici.",
         "Bottino raro (oggetti blu): vedi dopo Bottino.",
         "Valgono per tutti gli eroi.",
@@ -1003,6 +1131,15 @@ GUIDE["it"] = [
         "premi Sinistra o Destra finché appare.",
         "Scegli una Mappa bonus bloccata per",
         "vedere come sbloccarla.",
+    ],
+    [
+        "Multigiocatore",
+        "Serve lo stesso .gba a entrambi. Il gioco verifica.",
+        "Anche qui: due zaini, Confronta (sotto Scambia),",
+        "Vendi tutto, Salvataggio auto, mappa e deposito.",
+        "Ognuno ha i propri blocchi, deposito e opzioni.",
+        "La tua campagna resta dov'era.",
+        "Bottino raro è sempre su Alto.",
     ],
     [
         "Errori corretti: oggetti",
@@ -1052,9 +1189,9 @@ GUIDE["it"] = [
 GUIDE["es"] = [
     [
         "Mochilas",
-        "Pulsa START para abrir la mochila.",
-        "Hay dos, con 8 objetos cada una.",
+        "START abre las dos mochilas, de 8 objetos.",
         "R: mochila 2. L: volver a la mochila 1.",
+        "Mov. objeto y luego L o R: a la otra mochila.",
         "En altares y forjas, L/R también las cambia",
         "y A vende un objeto. El juego pregunta antes.",
         "Mochila 2 y almacén tienen copia de seguridad.",
@@ -1076,6 +1213,15 @@ GUIDE["es"] = [
         "Aún puedes equiparlo, usarlo y guardarlo.",
         "Los objetos idénticos comparten el bloqueo.",
         "Tras una forja o altar, revisa el bloqueo.",
+    ],
+    [
+        "Vender todo",
+        "Pulsa START en un altar o una forja.",
+        "Vende los objetos de las dos mochilas.",
+        "Los bloqueados se quedan. También los raros",
+        "(nombre azul o rojo): véndelos uno a uno.",
+        "El juego muestra las gemas y pregunta antes.",
+        "No puedes recuperar lo que vendes.",
     ],
     [
         "Mapa",
@@ -1135,7 +1281,7 @@ GUIDE["es"] = [
         "Opciones",
         "Omitir intro: el juego arranca antes.",
         "Vel. animación: ver página siguiente.",
-        "Recoger gemas auto: recoge las cercanas.",
+        "Recoger gemas auto: las recoge y muestra cuántas.",
         "Barras de vida enemigas: su vida sobre ellos.",
         "Botín raro (obj. azules): ver tras Botín.",
         "Valen para todos los héroes.",
@@ -1172,6 +1318,15 @@ GUIDE["es"] = [
         "pulsa Izquierda o Derecha hasta verlo.",
         "Elige un Mapa bonus cerrado para",
         "ver cómo desbloquearlo.",
+    ],
+    [
+        "Multijugador",
+        "Necesitáis el mismo .gba. El juego lo comprueba.",
+        "También aquí: dos mochilas, Vender todo, mapa,",
+        "Comparar (bajo Comerciar), Autoguardado, almacén.",
+        "Cada uno tiene sus bloqueos, almacén y opciones.",
+        "Tu campaña sigue donde estaba.",
+        "Botín raro siempre está en Alto.",
     ],
     [
         "Errores corregidos: objetos",

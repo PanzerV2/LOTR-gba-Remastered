@@ -1,7 +1,19 @@
 # Compare: a fifth entry in the menu of a backpack item. It shows the item next
 # to the worn one, bonus by bonus, over the left half of the backpack.
-# Multiplayer uses this entry for trading and keeps it.
+# Multiplayer uses this entry for trading, and gets a sixth one for Compare.
 # RAM: 7914 page, 7915 pages, 7916 worn slot. Backpack mode 9 = panel open.
+# -> r0 = where the items of the player at this console are
+myitems = add(f"""
+    push {{r1, lr}}
+    ldr r0, ={LOCAL_PLAYER}
+    ldrb r0, [r0]
+    movs r1, #214
+    lsls r1, r1, #1
+    muls r0, r1
+    ldr r1, ={HERO_ITEMS}
+    adds r0, r0, r1
+    pop {{r1, pc}}
+""")
 swap_area()
 COLS, ROWS = 15, 17
 T_ART, T_TEXT, T_LOAD = 224, 288, 560
@@ -409,9 +421,10 @@ drawpage = add(f"""
     ldr r0, ={BAG_CURSOR}
     ldr r0, [r0]
     adds r0, #0x62
-    ldrb r0, [r0]
-    lsls r0, r0, #2
-    ldr r4, ={HERO_ITEMS}
+    ldrb r5, [r0]
+    bl {myitems}
+    adds r4, r0, #0
+    lsls r0, r5, #2
     ldr r0, [r4, r0]
     add r1, sp, #24
     bl {bonuses}
@@ -647,16 +660,12 @@ pair:
     bx lr
 """)
 # The entry was chosen. Compare with the square Equip would use, whatever the
-# hero's level. A second one-handed weapon is compared with the main hand.
+# hero's level. A second one-handed weapon is compared with the main hand. In link play
+# nothing has to be sent: this only shows something to the player at this console.
 opencompare = add(f"""
-    push {{r4, r5, r6, lr}}
-    ldr r4, ={GAME_FLAGS}
-    ldr r4, [r4]
-    lsls r4, r4, #26
-    bpl single
-    bl {game.ask_trade}
-    pop {{r4, r5, r6, pc}}
-single:
+    push {{r3, r4, r5, r6, r7, lr}}
+    bl {myitems}
+    adds r7, r0, #0
     ldr r0, ={BAG_CURSOR}
     ldr r0, [r0]
     adds r0, #0x62
@@ -664,17 +673,18 @@ single:
     cmp r5, #8
     blo refuse
     lsls r0, r5, #2
-    ldr r1, ={HERO_ITEMS}
-    ldr r6, [r1, r0]
-    ldr r4, ={HERO_LEVEL}
+    ldr r6, [r7, r0]
+    ldr r4, ={HERO_LEVEL-HERO_ITEMS}
+    adds r4, r4, r7
     ldrb r0, [r4]
-    push {{r0}}
+    str r0, [sp]
     movs r0, #98
     strb r0, [r4]
     adds r0, r6, #0
-    movs r1, #0
+    ldr r1, ={LOCAL_PLAYER}
+    ldrb r1, [r1]
     bl {game.place_for_item}
-    pop {{r1}}
+    ldr r1, [sp]
     strb r1, [r4]
     lsls r0, r0, #24
     lsrs r0, r0, #24
@@ -689,8 +699,7 @@ single:
     lsrs r1, r1, #28
     cmp r1, #9
     beq slotted
-    ldr r1, ={HERO_ITEMS+8}
-    ldrb r1, [r1]
+    ldrb r1, [r7, #8]
     lsls r1, r1, #28
     lsrs r1, r1, #28
     cmp r1, #15
@@ -702,8 +711,7 @@ slotted:
     strb r2, [r1]
     strb r0, [r1, #2]
     lsls r0, r0, #2
-    ldr r1, ={HERO_ITEMS}
-    ldr r4, [r1, r0]
+    ldr r4, [r7, r0]
     adds r0, r5, #0
     bl {game.describe_item}
     adds r0, r6, #0
@@ -727,11 +735,44 @@ refuse:
     movs r0, #5
 sound:
     bl {game.play_sound}
-    pop {{r4, r5, r6, pc}}
+    pop {{r3, r4, r5, r6, r7, pc}}
 """)
-# The game used the fifth line for trading.
-call(0x2C916, opencompare)
-# Menu: draw the entry, and let the cursor reach it
+# The lines of the menu are 0 Equip, 1 Discard, 2 Carve Rune, 3 Move Item and 4 Trade. The
+# last one only exists in link play, and is Compare otherwise. In link play, Compare is a
+# line of its own below it, number 5. Both are only there for the 8 squares of the backpack.
+# Line 4 was chosen
+hook(
+    0x2C916,
+    f"""
+    push {{r4, lr}}
+    ldr r4, ={GAME_FLAGS}
+    ldr r4, [r4]
+    lsls r4, r4, #26
+    bpl single
+    bl {game.send_message}
+    pop {{r4, pc}}
+single:
+    bl {opencompare}
+    pop {{r4, pc}}
+""",
+)
+# or line 5. r2 = line
+hook(
+    0x2C90A,
+    f"""
+    cmp r2, #4
+    bne other
+    bx lr
+other:
+    cmp r2, #5
+    bne out
+    bl {opencompare}
+out:
+    ldr r0, =0x802c91b
+    bx r0
+""",
+)
+# Menu: draw line 4. r7 = square
 hook(
     0x2A92A,
     f"""
@@ -744,10 +785,83 @@ old:
     bx lr
 """,
 )
-# Cursor: down past the last line, up from the first, and the last line itself.
+# and line 5. r8 = place of line 4 in the list
+wrap(
+    0x2A942,
+    game.menu_line,
+    after=f"""
+    cmp r7, #7
+    bls out
+    ldr r0, ={GAME_FLAGS}
+    ldr r0, [r0]
+    lsls r0, r0, #26
+    bpl out
+    ldr r0, ={MENU_PLACES}
+    mov r1, r8
+    adds r1, #1
+    strb r1, [r0, #5]
+    ldr r1, ={SCREEN_CURSOR}
+    ldrb r1, [r1]
+    movs r0, #5
+    bl {game.menu_line}
+out:
+""",
+)
+# The game gives every line 10 tiles, from 169 on. After line 4 comes our panel, so line 5
+# takes some of the item's description, which is not there while the menu is. r2 = line
+hook(
+    0x2C5DC,
+    """
+    adds r0, r0, r1
+    lsrs r6, r0, #16
+    cmp r2, #5
+    bne done
+    movs r6, #100
+done:
+    bx lr
+""",
+)
+# Cursor, playing alone: down past the last line, up from the first, and the last line
+# itself.
 patch_one(0x2CDA4, "movs r2, #4")
 patch_one(0x2CDD6, "movs r0, #4")
 patch_one(0x2CDFE, "cmp r7, #4")
+# The same in link play, for items with a line 2,
+patch_one(0x2CD34, "movs r2, #5")
+# and for all others. r4 = square, r7 = line. Up from the first line:
+hook(
+    0x2CD50,
+    f"""
+    movs r0, #4
+    cmp r4, #7
+    bls worn
+    movs r0, #5
+worn:
+    ldr r1, =0x802ce0b
+    bx r1
+""",
+)
+# down, back to the first one from the last
+hook(
+    0x2CD26,
+    f"""
+    movs r0, #4
+    cmp r4, #7
+    bls worn
+    movs r0, #5
+worn:
+    cmp r7, r0
+    bne more
+    movs r0, #0
+    b set
+more:
+    // not from ip, as the game does: getting here may have changed it
+    adds r0, r7, #1
+set:
+    ldr r1, =0x802ce0b
+    bx r1
+""",
+)
 # Keys while the panel is open
 hook(
     0x2A7F4,
@@ -762,7 +876,10 @@ hook(
     cmp r0, #255
     beq close
     ldr r0, ={KEYS_NEW}
-    ldrh r4, [r0]
+    ldr r1, ={LOCAL_PLAYER}
+    ldrb r1, [r1]
+    lsls r1, r1, #1
+    ldrh r4, [r0, r1]
     movs r0, #2
     tst r4, r0
     bne leave
@@ -843,7 +960,8 @@ comparesprites = add(f"""
     ldr r0, ={artpal}
     ldr r1, =0x50000e0
     bl colours
-    ldr r4, ={HERO_ITEMS}
+    bl {myitems}
+    adds r4, r0, #0
     ldr r0, ={BAG_CURSOR}
     ldr r0, [r0]
     adds r0, #0x62

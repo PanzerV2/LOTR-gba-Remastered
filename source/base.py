@@ -26,12 +26,12 @@ hook(
     0x2A99C,
     f"""
     push {{lr}}
-    ldr r1, ={PLAYERS}
-    ldrb r1, [r1]
-    cmp r1, #1
-    bne done
+    ldr r2, ={PLAYERS}
+    ldrb r2, [r2]
     ldr r1, ={BAG_NUMBER}
     ldr r1, [r1]
+    cmp r2, #1
+    bne linked
     cmp r1, #0
     bne second
     cmp r0, #15
@@ -47,13 +47,58 @@ restore:
 done:
     bl {game.open_screen}
     pop {{pc}}
+linked:
+    // L from backpack 2 or R from backpack 1: change them, on both consoles. Leaving
+    // backpack 2 to the right needs no change, the next page is the same for both.
+    subs r0, #14
+    cmp r0, r1
+    bne turn
+    adds r0, #14
+    b done
+turn:
+    movs r0, #1
+    eors r0, r1
+    movs r1, #10
+    bl {changebag}
+    pop {{pc}}
 """,
 )
-# Leaving it in any other way: put backpack 1 back first.
+# In link play, coming back from the pages next to it: r0 = page to open. From screen 14
+# that is backpack 1, from screen 15 backpack 2.
+for address, bag in ((0x277DC, 0), (0x4178A, 1)):
+    hook(
+        address,
+        f"""
+    push {{lr}}
+    cmp r0, #10
+    bne open
+    ldr r1, ={PLAYERS}
+    ldrb r1, [r1]
+    cmp r1, #1
+    beq open
+    ldr r1, ={BAG_NUMBER}
+    ldrb r1, [r1]
+    cmp r1, #{bag}
+    beq open
+    movs r0, #{bag}
+    movs r1, #10
+    bl {changebag}
+    pop {{pc}}
+open:
+    bl {game.open_screen}
+    pop {{pc}}
+""",
+    )
+# Leaving it in any other way: put backpack 1 back first. In link play that happens when
+# the player is back in the level.
 hook(
     0x2A9BE,
     f"""
     push {{lr}}
+    ldr r3, ={PLAYERS}
+    ldrb r3, [r3]
+    cmp r3, #1
+    bne done
     ldr r3, ={BAG_NUMBER}
     ldr r3, [r3]
     cmp r3, #1
@@ -123,30 +168,24 @@ hook(
     pop {{pc}}
 """,
 )
-# Some items work from the backpack. When the game goes through all items to add
-# up their bonuses, continue with squares 16 to 23, the other backpack.
+# A new item goes to the first empty square. After squares 8 to 15 of the backpack in use,
+# continue with 16 to 23, the other one. r2 = player * 428, r4 = player
 hook(
     0x2AE56,
     f"""
     lsls r0, r0, #24
     lsrs r3, r0, #24
     cmp r3, #16
-    bne ret
-    ldr r0, ={PLAYERS}
-    ldrb r0, [r0]
-    cmp r0, #1
-    beq single
-    movs r3, #24
-    b ret
-single:
-    cmp r4, #0
-    beq ok
-    movs r3, #24
-    b ret
-ok:
-    ldr r6, ={OTHER_BAG-0x7C}
-ret:
+    beq other
     bx lr
+other:
+    push {{lr}}
+    adds r0, r4, #0
+    bl {otherof}
+    adds r6, r0, #0
+    subs r6, #{0x7C-4}
+    subs r6, r6, r2
+    pop {{pc}}
 """,
 )
 patch(0x2AE5A, "cmp r3, #23")
@@ -169,52 +208,48 @@ skip:
     pop {{pc}}
 """,
 )
-# The second place where the game goes through all items. The first two hooks give
-# the address of a square and its end; 0x3acc = OTHER_BAG - HERO_ITEMS - 64.
+# Some items work from the backpack. When the game goes through all items to add up their
+# bonuses, include the other backpack too. r4 = square, r5 = player -> r0 = where the
+# item is, counted from HERO_ITEMS
 hook(
     0x2AC7C,
-    """
-    lsls r0, r4, #2
-    adds r0, r0, r7
-    cmp r4, #16
-    blo ret
-    ldr r0, =0x3acc
-    lsls r1, r4, #2
-    adds r0, r0, r1
-ret:
-    bx lr
-""",
-)
-hook(
-    0x2ACBE,
     f"""
-    lsls r0, r0, #24
-    lsrs r4, r0, #24
+    lsls r0, r4, #2
     cmp r4, #16
-    bne ret
-    ldr r0, ={PLAYERS}
-    ldrb r0, [r0]
-    cmp r0, #2
-    blo ret
-    movs r4, #24
-ret:
+    bhs other
+    adds r0, r0, r7
     bx lr
+other:
+    push {{r0, lr}}
+    adds r0, r5, #0
+    bl {otherof}
+    pop {{r1}}
+    adds r0, r0, r1
+    ldr r1, ={HERO_ITEMS+64-4}
+    subs r0, r0, r1
+    pop {{pc}}
 """,
 )
+patch(0x2ACBE, "lsls r0, r0, #24\nlsrs r4, r0, #24")
 patch(0x2ACC2, "cmp r4, #23")
-# Items of the other backpack: swap the bags while the game looks at them.
+# Items of the other backpack: swap the bags while the game looks at them. r2 = player
 passive = add(f"""
-    push {{lr}}
+    push {{r4, lr}}
     cmp r1, #16
     blo normal
     subs r1, #8
-    bl {swap}
+    adds r4, r2, #0
+    push {{r0}}
+    adds r0, r4, #0
+    bl {swapof}
+    pop {{r0}}
     bl {game.apply_bonuses}
-    bl {swap}
-    pop {{pc}}
+    adds r0, r4, #0
+    bl {swapof}
+    pop {{r4, pc}}
 normal:
     bl {game.apply_bonuses}
-    pop {{pc}}
+    pop {{r4, pc}}
 """)
 call(0x2ACB8, passive)
 call(0x2AE4A, passive)

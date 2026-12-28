@@ -4,7 +4,8 @@
 # 78d0 NEWEST_KIND  newest save for Continue: 0 none, 1 autosave, 2 manual
 # 78d1 NEWEST_PLACE its autosave place 0..8 or slot 0..71 (manual)
 # 78d2 PICKED       autosave place of the selected hero
-# 78d3 QUESTION     open question: 1 restore stash, 2 stash changed, 3 damaged bag
+# 78d3 QUESTION     open question: 1 restore stash, 2 stash changed, 3 damaged bag,
+#                   4 the other player has another game
 # 78d4 BAG_ACCEPTED the damaged bag was accepted
 # 78d5 RED          the last autosave failed
 # 78d6 NEWEST_HERO, 78d7 NEWEST_LEVEL, 78d8..7907 TEXT

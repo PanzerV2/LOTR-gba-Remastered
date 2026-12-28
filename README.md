@@ -8,10 +8,12 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Second backpack** (16 items in total) and **Ranger Hollow (shared stash)** with room for 90 items
 - **Compare** item stats with what you are wearing
 - **Lock items** you want to keep, to avoid accidental selling or discard
+- **Sell all** unlocked items at once in shops
 - **Continue** button, 72 save slots\* and auto save (experimental)
 - **Better loot:** rare items drop more often (you can turn this off), and loot stays on the ground 5 minutes (original is 1 minute)
 - **Bug fixes:** many bugs of the original game are fixed, most of them thanks to TheKidPunisher and Ïgni. See [Bug fixes](#9-bug-fixes)
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
+- **Multiplayer:** the map, item locks and auto pickup gems work there too. See [Multiplayer](#multiplayer)
 - **New options:** enemy HP bars, auto pickup gems, rare drops, faster menus and skip intro
 - **Safer saves:** safety copies, and a warning when you use an older save
 - **All new texts in five languages:** English, French, German, Italian and Spanish (they are all machine translated)
@@ -24,7 +26,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 
 > [!NOTE]
 > I'm a Software Engineer but want to be clear - Claude AI was used for coding, review and for this GitHub page documentation.
-> I've done tests on mGBA and played most campaigns on a Gameboy Advance SP using an EZ-Flash Omega Definitive Edition. I've only tested in single player.
+> I've done tests on mGBA and played most campaigns on a Gameboy Advance SP using an EZ-Flash Omega Definitive Edition. I've tested multiplayer only in mGBA, not with a real link cable.
 > 
 > This was done entirely for fun during my vacation time and because I love this game.
 
@@ -108,10 +110,11 @@ On a flashcart (like EZ-Flash Omega), convert the save to SRAM first. An old sav
 | | SELECT | Lock or unlock the item - Locked items can't be sold or discarded |
 | Shops | L / R | Switch backpacks |
 | | A | Sell the item. Locked items cannot be sold. Unlock them first to sell |
+| | START | Sell all unlocked items of both backpacks. The game asks first |
 | Ranger Hollow | L / R | Change stash page |
 | | SELECT | Switch backpacks |
 | | A | Move the item |
-| Load Game | Left | From page 1: see the autosaves. This also works in Bonus Maps. You cannot manually save on top of them |
+| Load Game | Left | From page 1: see the autosaves. This also works in Bonus Maps and multiplayer. You cannot manually save on top of them |
 
 ## 3. Map
 
@@ -135,7 +138,7 @@ Press SELECT in a level and choose Map to see the whole level.
 
 - The star and your position are up to date each time you open it.
 - R zooms in, centred on you. It enlarges the same picture.
-- It works for all heroes and in Bonus Maps, but not in link play.
+- It works for all heroes, in Bonus Maps and in multiplayer.
 - Dark tunnels are shown lit, so you can see the map.
 - A few places and shrines/forges appear/spawn only later in a level. Some of them show on the map only once they are there.
 
@@ -173,6 +176,19 @@ Press SELECT on an item to lock it. A small gold lock appears. Locked items cann
 
 - Identical items share the same lock - this is because there is no item ID, so the game compares the item itself: its type, affix/suffix and any changes made to it. If any of these are different, it will count as a different item. The number of arrows in a quiver does not matter.
 - If you change a locked item at a Forge or Shrine, check that it is still locked. It may count as a different item, so you would need to lock it again.
+
+### Sell all
+
+Press START at a Shrine, Forge or Rune Forge to sell all unlocked items of both backpacks at once. The game shows how many items and gems it is, and asks first. "No" is selected, so pressing A by accident sells nothing.
+
+| START: Sell all | The question |
+|:---:|:---:|
+| ![A Forge with "START: Sell all" at the bottom](screenshots/sell-all-hint.png) | ![Sell all 8 unlocked items in both backpacks? Locked and rare items stay.](screenshots/sell-all-question.png) |
+
+- Locked items stay.
+- Rare items stay too, even when they are not locked: those with a blue name, like Sting, or a red name, like Celeborn's Phial. You can still sell them one by one.
+- Sold items cannot be bought back.
+- A hero can carry 65,535 gems at most, as in the original. The game warns you if the sale would go over that.
 
 ## 5. Ranger Hollow (shared stash)
 
@@ -222,7 +238,7 @@ Turn it on in Options. It is off by default.
 - It saves about every minute, after a level up and after entering a new area. The timer pauses in menus and in the backpack.
 - Each hero has one autosave slot. Two games with the same hero share it, so the newer one replaces the older one.
 - Sam has two: one for the campaign and one for Bonus Maps.
-- To see the autosaves, open Load Game and press Left from page 1. You can do the same in Bonus Maps, to play there with an autosave.
+- To see the autosaves, open Load Game and press Left from page 1. You can do the same in Bonus Maps and multiplayer, to play there with an autosave.
 
 ![The list of autosaves](screenshots/auto-save-list.png)
 
@@ -281,6 +297,33 @@ Animation Speed has three choices:
 
 - CPU optimization: in the original game, the processor never rests, even when it has nothing to do. Now it sleeps in the tiny pauses before each new frame. For example, it can sleep while you read a menu or stand in a quiet area, and little or not at all in a big fight. The game runs at the same speed and should use less battery. This is very difficult to test, but nothing should be affected or broken by this.
 
+### Multiplayer
+
+Both players need this same version of the game, the same .gba file. With different versions, the two games would stop matching, so the game checks it while you choose your heroes. If the other player has another version or the original game, a message tells you, and B takes both players back to the title screen.
+
+![The other player has a different game file. You both need the same .gba.](screenshots/multiplayer-different-game.png)
+
+![The same map on two consoles: each player sees his own position](screenshots/map-multiplayer.png)
+
+- **Map:** pausing stops the game for both players, as in the original. Each player can then open the map and sees his own position.
+- **Both backpacks:** they work as in single player: in a level, in shops and in Ranger Hollow. If a player's backpack is full, items you give him with Trade go to his other one.
+
+![Two consoles, each player looking at his own Backpack 2](screenshots/multiplayer-backpack-2.png)
+
+- **Item locks:** each player locks his own items. You can still give a locked item to the other player with Trade.
+- **Auto Pickup Gems:** each player uses his own setting.
+- **Compare:** it is the last line of the item menu, below Trade. The game does not pause, so enemies can still hit you.
+
+![The item menu with Compare below Trade, and the comparison](screenshots/multiplayer-compare.png)
+
+- **Sell all:** it works as in single player. If the other player gives you something while the question is open, that item stays.
+- **Ranger Hollow:** all 10 stash pages work. Each player uses the stash of his own save.
+- **Auto Save:** each game saves its own hero, in the same autosave slot as in single player.
+- **Your campaign:** what your hero gets in multiplayer stays with him, like experience, items and gems. In single player he continues his campaign where he was.
+- Rare Drops is always High.
+
+This was tested with two linked games in an emulator, not with a real link cable.
+
 ## 9. Bug fixes
 
 These are bugs of the original game. Most of them were found and first fixed by **TheKidPunisher**, some together with **Ïgni** (Bug Fixes V1.4.1), and are used here with permission. Thank you both! See https://drive.google.com/drive/folders/1AIO0perNEfQXuQvjX59MvxOz34I4ssJp for full details. You can also join the awesome Discord server for LOTR GBA https://discord.gg/yjHm8uf49e
@@ -315,6 +358,9 @@ The ones marked with \* were other bugs found while checking that list and compa
 - About 30 skills now have the numbers in their description. For example, "8 damage +1 / level" means 8 at level 1. Some get better, some get worse.
 - Bonuses to spirit regeneration did almost nothing.
 - The stats screen shows the real limit of 75% for Dodge and Shield Block.
+- Unspent attribute points went back to 0 after 255. Now they stop at 255. \*
+- In multiplayer, the two games could disagree about which skill a player had selected. A herb or skill then worked on only one of them. \*
+- In multiplayer, an item you gave to the other player could disappear when he took something from the stash at the same moment. \*
 
 
 ## 10. The code
