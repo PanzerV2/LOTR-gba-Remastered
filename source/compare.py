@@ -654,7 +654,7 @@ opencompare = add(f"""
     ldr r4, [r4]
     lsls r4, r4, #26
     bpl single
-    bl {game.ask_trade}
+    bl {game.send_message}
     pop {{r4, r5, r6, pc}}
 single:
     ldr r0, ={BAG_CURSOR}

@@ -57,6 +57,8 @@ addresses(
     PLAYER_KEYS=0x3004080,
     KEYS_HELD=0x3004090,
     KEYS_NEW=0x3004094,
+    LINK_NUMBER=0x3006D05,  # which end of the cable this is, 0 or 1
+    MESSAGE_OUT=0x30069C0,  # link play: number, count, 2 bytes to check it, 8 bytes
     GAME_FLAGS=0x3004144,  # 32 link play, 128 Bonus Maps
     LEVEL=0x3004174,
     FRAME_COUNT=0x30041A4,
@@ -97,6 +99,14 @@ addresses(
     AUTO_PAGE=0x3007910,  # page of the Auto Save list
     COMPARE=0x3007914,  # page, number of pages and worn slot
     OLD_SAVE=0x3007917,  # 1 the warning about an old save shows, 2 the answer was no
+    # link play, see linkplay.py
+    PARTNER_BAG_NUMBER=0x3007918,  # the same two for the other player
+    PARTNER_BAG=0x300791C,
+    SAME_GAME=0x300793C,  # 1 the other player has the same game, 2 another one
+    LINK_TURNS=0x300793D,  # turns since the players can choose their heroes
+    BAG_SENT=0x300793E,  # parts of backpack 2, of 4
+    BAG_ARRIVED=0x300793F,
+    BAG_ASKED=0x3007940,  # 1 waiting for the other backpack, 2 the shop has to draw it
 )
 
 # --- the save file. saves.py has the full layout
@@ -189,6 +199,7 @@ class game:
     distance = Address(0x329E0)
     open_screen = Address(0x33154)
     open_screen_with = Address(0x33170)
+    fill_bytes = Address(0x32D9C)  # r0 from, r1 value, r2 count
     finish_sprites = Address(0x366A4)
     draw_option = Address(0x36AE8)
     random = Address(0x3A4BC)  # a whole number from r0 to r1
@@ -206,7 +217,7 @@ class game:
     write_blocks = Address(0x3CF40)
     fade_out = Address(0x3D3CC)
     fade_in = Address(0x3E148)
-    ask_trade = Address(0x3FDF0)
+    send_message = Address(0x3FDF0)  # link play: r0 its number, r1 to r3 what it says
     set_link_flag = Address(0x46D8C)
     link_state = Address(0x46DC4)
     play_sound = Address(0x46EEC)  # 2 move, 3 choose, 4 back, 5 refuse

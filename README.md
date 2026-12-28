@@ -299,15 +299,21 @@ Animation Speed has three choices:
 
 ### Multiplayer
 
-Both players need this same version of the game. With different versions, the two games can stop matching.
+Both players need this same version of the game, the same .gba file. With different versions, the two games would stop matching, so the game checks it while you choose your heroes. If the other player has another version or the original game, a message tells you, and B takes both players back to the title screen.
+
+![The other player has a different game file. You both need the same .gba.](screenshots/multiplayer-different-game.png)
 
 ![The same map on two consoles: each player sees his own position](screenshots/map-multiplayer.png)
 
 - **Map:** pausing stops the game for both players, as in the original. Each player can then open the map and sees his own position.
+- **Both backpacks:** they work as in single player: in a level, in shops and in Ranger Hollow. If a player's backpack is full, items you give him with Trade go to his other one.
+
+![Two consoles, each player looking at his own Backpack 2](screenshots/multiplayer-backpack-2.png)
+
 - **Item locks:** each player locks his own items. You can still give a locked item to the other player with Trade.
 - **Auto Pickup Gems:** each player uses his own setting.
 - Rare Drops is always High.
-- Compare, Backpack 2, Sell all, the other stash pages and auto save are not available in multiplayer. Save Game works as usual.
+- Compare, Sell all, stash pages 2 to 10 and auto save are not available in multiplayer. Save Game works as usual.
 
 This was tested with two linked games in an emulator, not with a real link cable.
 

@@ -326,12 +326,10 @@ item:
     beq no
     cmp r3, #8
     bne item
-    // the other backpack, which only exists for a single player
-    ldr r0, ={PLAYERS}
-    ldrb r0, [r0]
-    cmp r0, #1
-    bne no
-    ldr r1, ={OTHER_BAG}
+    // the other backpack
+    mov r0, r8
+    bl {otherof}
+    adds r1, r0, #4
     b item
 no:
     movs r0, #0

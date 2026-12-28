@@ -54,7 +54,13 @@ cursorpicture = add(f"""
     ldrb r5, [r0]
     cmp r5, #7
     bhi out
+    ldr r0, ={LOCAL_PLAYER}
+    ldrb r0, [r0]
+    movs r1, #214
+    lsls r1, r1, #1
+    muls r0, r1
     ldr r1, ={BACKPACK}
+    adds r1, r1, r0
     lsls r0, r5, #2
     ldr r0, [r1, r0]
     movs r1, #0
@@ -69,11 +75,10 @@ out:
     adds r0, r5, #0
     pop {{r4, r5, pc}}
 """)
-# Change the visible eight slots in place. Retire only bag icons, preserve
-# the merchant stock, selected grid square, and the active Hollow page.
-flip = add(f"""
+# The backpacks have changed: draw the visible eight slots again. Retire only bag icons,
+# preserve the merchant stock, selected grid square, and the active Hollow page.
+redraw = add(f"""
     push {{r4, r5, r6, r7, lr}}
-    bl {swap}
     ldr r4, ={SHOP_BAG_ICONS}
     movs r5, #8
 remove:
@@ -107,10 +112,30 @@ skip:
     bne complete
 describe:
     adds r0, r5, #0
-    movs r1, #0
+    ldr r1, ={LOCAL_PLAYER}
+    ldrb r1, [r1]
     bl {game.describe_shop_item}
 complete:
     pop {{r4, r5, r6, r7, pc}}
+""")
+# Change them. In link play that takes a message, see linkplay.py.
+flip = add(f"""
+    push {{lr}}
+    ldr r0, ={PLAYERS}
+    ldrb r0, [r0]
+    cmp r0, #1
+    beq alone
+    ldr r0, ={BAG_NUMBER}
+    ldrb r0, [r0]
+    movs r1, #1
+    eors r0, r1
+    movs r1, #0
+    bl {changebag}
+    pop {{pc}}
+alone:
+    bl {swap}
+    bl {redraw}
+    pop {{pc}}
 """)
 # --- Sell all: START in a shop, for both backpacks. Not in link play, where
 # each sale has to go to the other console, and not in Ranger Hollow.
@@ -487,9 +512,6 @@ bag_labels = strings(
         "L  Bag 2 Locked  R",
         "SELECT Bag 1",
         "SELECT Bag 2",
-        # link play: the page keys are off
-        "Backpack",
-        "Locked",
     ],
     32,
 )
@@ -499,13 +521,6 @@ caption = add(f"""
     sub sp, #8
     bl {blocked}
     adds r4, r0, #0
-    ldr r0, ={PLAYERS}
-    ldrb r0, [r0]
-    cmp r0, #1
-    beq alone
-    adds r4, #6
-    b label
-alone:
     ldr r0, ={SHOP_KIND}
     ldrb r0, [r0]
     cmp r0, #1
@@ -516,7 +531,6 @@ ordinary:
     ldr r0, ={BAG_NUMBER}
     ldrb r0, [r0]
     adds r4, r4, r0
-label:
     lsls r4, r4, #5
     movs r0, #2
     str r0, [sp]
@@ -570,15 +584,22 @@ hook(
 """,
 )
 # Only act on a single page key while browsing. No swapping inside
-# purchase/sale confirmations, and no changing link play inventories.
+# purchase/sale confirmations. In link play the stash has one page and no Sell all.
 hook(
     0x1DF48,
     f"""
-    push {{lr}}
-    ldr r0, ={PLAYERS}
-    ldrb r0, [r0]
-    cmp r0, #1
-    bne done
+    push {{r4, lr}}
+    ldr r0, ={BAG_ASKED}
+    ldrb r1, [r0]
+    cmp r1, #2
+    bne browse
+    // link play: both consoles have changed the backpacks
+    movs r1, #0
+    strb r1, [r0]
+    bl {redraw}
+browse:
+    ldr r4, ={PLAYERS}
+    ldrb r4, [r4]
     ldr r0, ={SCREEN_STATE}
     ldr r0, [r0]
     cmp r0, #0
@@ -586,7 +607,8 @@ hook(
     ldr r0, ={SHOP_KIND}
     ldrb r0, [r0]
     ldr r1, ={KEYS_NEW}
-    ldrh r1, [r1]
+    lsls r2, r7, #1
+    ldrh r1, [r1, r2]
     cmp r0, #1
     bne vendor
     cmp r1, #4
@@ -594,6 +616,8 @@ hook(
 vendor:
     cmp r0, #1
     beq pages
+    cmp r4, #1
+    bne pages
     cmp r1, #8
     bne pages
     bl {question}
@@ -608,6 +632,8 @@ pages:
     bhi done
     cmp r0, #1
     bne bag
+    cmp r4, #1
+    bne done
     ldr r0, ={STASH_PAGE}
     ldr r0, [r0]
     cmp r1, #1
@@ -636,10 +662,11 @@ sound:
 done:
     ldr r0, ={KEYS_NEW}
     lsls r1, r7, #1
-    pop {{pc}}
+    pop {{r4, pc}}
 """,
 )
-# Leaving: put stash page 1 and backpack 1 back.
+# Leaving: put stash page 1 and backpack 1 back. In link play backpack 1 comes back when
+# the player is in the level again.
 wrap(
     0x1FE5E,
     0x33170,
@@ -647,6 +674,10 @@ wrap(
     push {{r0, r1, r2}}
     movs r0, #0
     bl {page}
+    ldr r0, ={PLAYERS}
+    ldrb r0, [r0]
+    cmp r0, #1
+    bne clean
     ldr r0, ={BAG_NUMBER}
     ldr r0, [r0]
     cmp r0, #1
@@ -662,10 +693,6 @@ hook(
     f"""
     movs r0, #6
     ldr r2, ={SHOP_KIND}
-    ldrb r2, [r2]
-    cmp r2, #1
-    bne test
-    ldr r2, ={PLAYERS}
     ldrb r2, [r2]
     cmp r2, #1
     bne test

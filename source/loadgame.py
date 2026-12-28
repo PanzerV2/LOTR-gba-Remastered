@@ -472,10 +472,12 @@ asks = strings(
         "A  Load anyway      B  Cancel",
         "Backpack 2 in this save is damaged.",
         "A  Load without it      B  Cancel",
+        "The other player has a different game file.",
+        "You both need the same .gba.      B  Back",
     ],
     52,
 )
-# r0 = question 1..3
+# r0 = question 1..4
 ask = add(f"""
     push {{r4, r5, lr}}
     sub sp, #8
@@ -527,6 +529,71 @@ hide:
     add sp, #8
     pop {{r4, r5, pc}}
 """)
+# --- link play: both choose a hero here (mode 2). Consoles with this game say hello every
+# four turns. No hello for 90 turns, 3 seconds, means that the other player has
+# the original or an older version. The two would soon disagree about what happens, so stop
+# here. r0 = keys -> r0 = keys the game may see
+WAIT_FOR_HELLO = 90
+linkkeys = add(f"""
+    push {{r4, r5, lr}}
+    adds r4, r0, #0
+    ldr r5, ={SAVE_STATE+QUESTION}
+    ldrb r0, [r5]
+    cmp r0, #0
+    beq choose
+    // A, B or START: the game's own message for going back, for both players
+    movs r0, #11
+    ands r0, r4
+    beq nothing
+    movs r0, #0
+    strb r0, [r5]
+    movs r0, #40
+    movs r1, #0
+    movs r2, #0
+    movs r3, #0
+    bl {game.send_message}
+    movs r0, #4
+    bl {game.play_sound}
+    b nothing
+choose:
+    ldr r5, ={SAME_GAME}
+    ldrb r1, [r5, #{LINK_TURNS-SAME_GAME}]
+    cmp r1, #{WAIT_FOR_HELLO}
+    beq waited
+    adds r1, #1
+    strb r1, [r5, #{LINK_TURNS-SAME_GAME}]
+waited:
+    ldrb r0, [r5]
+    cmp r0, #1
+    beq hello
+    cmp r0, #2
+    beq different
+    cmp r1, #{WAIT_FOR_HELLO}
+    beq different
+    // Not known yet: no A
+    lsrs r4, r4, #1
+    lsls r4, r4, #1
+hello:
+    ldr r0, ={FRAME_COUNT}
+    ldr r0, [r0]
+    lsls r0, r0, #30
+    bne quiet
+    movs r0, #{HELLO}
+    ldr r1, ={build_number}
+    bl {send}
+quiet:
+    adds r0, r4, #0
+    pop {{r4, r5, pc}}
+different:
+    ldr r1, ={SCREEN_STATE}
+    movs r0, #0
+    str r0, [r1]
+    movs r0, #4
+    bl {ask}
+nothing:
+    movs r0, #0
+    pop {{r4, r5, pc}}
+""")
 # --- keys on the Load Game screen, which Bonus Maps uses too (mode 4). r0 = key address -> r1 = keys the game may see
 keys = add(f"""
     push {{r4, r5, r6, r7, lr}}
@@ -538,7 +605,14 @@ keys = add(f"""
     cmp r0, #0
     beq ours
     cmp r0, #4
+    beq ours
+    cmp r0, #2
     bne leave
+    adds r0, r7, #0
+    bl {linkkeys}
+    adds r7, r0, #0
+leave:
+    b pass
 ours:
     ldrb r0, [r5, #{QUESTION}]
     cmp r0, #0
@@ -571,8 +645,6 @@ first:
     adds r0, r7, #0
     bl {ask}
     b block
-leave:
-    b pass
 question:
     b answer
 browse:

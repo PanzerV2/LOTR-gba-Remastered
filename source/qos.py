@@ -12,6 +12,7 @@ the size of anything, moves everything that follows it.
     names      what the addresses in the game are
     texts      everything we wrote on the screen, in five languages
     toolkit    how new code gets into the game
+    linkplay   link play: backpack 2 of both players, and is it the same game
     base       backpack 2, and saving to battery memory
     qos        this file: drops, Sam, Bonus Map hints, picking up gems, stash pages
     fav        locking items
@@ -35,7 +36,7 @@ else indented; // starts a comment; {NAMES} are filled in when building, which i
 why the brackets of the assembler appear twice.
 """
 
-for part in ("names", "texts", "toolkit", "base"):
+for part in ("names", "texts", "toolkit", "linkplay", "base"):
     exec(open(part + ".py", encoding="utf-8").read())
 # --- Our texts in the language of the game. The code uses the English ones, and
 # the other languages follow at a fixed distance.
@@ -404,13 +405,17 @@ end:
     bx lr
 """)
 titles = strings([fill("L/R Stash  {}/10", (str(i),) * 5) for i in range(1, 11)], 32)
-# Heading of Ranger Hollow (text 298): add the page.
+# Heading of Ranger Hollow (text 298): add the page. Link play only has the first one.
 hook(
     0x1DE12,
     f"""
     push {{lr}}
     ldr r1, =298
     cmp r0, r1
+    bne old
+    ldr r1, ={PLAYERS}
+    ldrb r1, [r1]
+    cmp r1, #1
     bne old
     ldr r0, ={STASH_PAGE}
     ldr r0, [r0]
@@ -442,4 +447,8 @@ for part in (
 ):
     exec(open(part + ".py", encoding="utf-8").read())
 print("low area", hex(pos), "of 0x286200, new area", hex(high_pos), "of", hex(LIMIT))
+# The number of this build, for link play: the checksum of everything else
+rom[build_number - ROM_START + 4 : build_number - ROM_START + 8] = struct.pack(
+    "<I", zlib.crc32(rom)
+)
 open("shoprom", "wb").write(rom)
