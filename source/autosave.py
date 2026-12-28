@@ -14,7 +14,10 @@ hook(
     bne more
     movs r6, #0
 more:
-    cmp r7, #0
+    // r7 = player: only the one at this console
+    ldr r0, ={LOCAL_PLAYER}
+    ldrb r0, [r0]
+    cmp r7, r0
     bne resume
     ldr r0, ={LEVEL_GAINED}
     movs r1, #1
@@ -24,7 +27,9 @@ resume:
     bx lr
 """,
 )
-# Only reached after the game's death and input-lock checks.
+# Only reached after the game's death and input-lock checks. In link play each console saves
+# the hero of its own player. That takes a quarter of a frame and changes nothing in the
+# level, so the other console does not have to know. r5 = this player.
 hook(
     0x31F18,
     f"""
@@ -34,9 +39,12 @@ hook(
     ldrb r0, [r0]
     cmp r0, #117
     bne done
-    ldr r0, ={PLAYERS}
-    ldrb r0, [r0]
-    cmp r0, #1
+    ldr r5, ={LOCAL_PLAYER}
+    ldrb r5, [r5]
+    // link play: back from backpack 2, but not changed back yet
+    ldr r0, ={BAG_NUMBER}
+    ldr r0, [r0]
+    cmp r0, #0
     bne done
     ldr r0, ={NEXT_SCREEN}
     ldr r0, [r0]
@@ -44,28 +52,43 @@ hook(
     bne done
     ldr r0, ={GAME_FLAGS}
     ldr r0, [r0]
-    ldr r1, =0x40086020
+    ldr r1, =0x40082000
     tst r0, r1
     bne away
-    // Bonus Maps: the game keeps the campaign level aside there and puts it back
-    // into every record it builds.
-    lsls r0, r0, #24
-    bpl story
+    // 0x4000: set for good in link play. Without a link, do not save either.
+    movs r1, #1
+    lsls r1, r1, #14
+    ands r1, r0
+    lsrs r1, r1, #9
+    movs r2, #32
+    ands r2, r0
+    cmp r1, r2
+    bne away
+    // Bonus Maps (128) and link play (32): the game keeps the campaign level aside
+    // there and puts it back into every record it builds.
+    movs r1, #160
+    tst r0, r1
+    beq story
     ldr r0, ={CAMPAIGN_LEVEL}
-    ldrh r0, [r0]
+    lsls r1, r5, #3
+    ldrh r0, [r0, r1]
     cmp r0, #129
     bls story
 away:
     b done
 story:
     ldr r0, ={HERO_HEALTH}
-    ldrh r0, [r0]
+    movs r1, #214
+    lsls r1, r1, #1
+    muls r1, r5
+    ldrh r0, [r0, r1]
     lsls r0, r0, #16
     bmi done
     cmp r0, #0
     beq done
     ldr r0, ={PLAYER_KEYS}
-    ldrh r0, [r0]
+    lsls r1, r5, #1
+    ldrh r0, [r0, r1]
     movs r1, #12
     tst r0, r1
     bne done

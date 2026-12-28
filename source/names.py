@@ -71,7 +71,7 @@ addresses(
     NEXT_SCREEN=0x30041F0,
     SPRITE_COUNT=0x3004220,
     SPRITE_LIST=0x3004B40,  # address of the sprites for the next refresh
-    CAMPAIGN_LEVEL=0x30055B0,  # kept here while in Bonus Maps
+    CAMPAIGN_LEVEL=0x30055B0,  # kept here in Bonus Maps and link play, 8 bytes per player
     SLOT_RECORDS=0x3005630,  # the four heroes on the save screen, 112 bytes each
     SAVE_HEAD=0x30057F0,  # the first 64 bytes of the save
     STASH_FIRST_PAGE=0x30057F8,

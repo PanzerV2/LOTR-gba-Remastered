@@ -151,8 +151,14 @@ loadhero = add(f"""
     bne slot
     movs r0, #0
     strb r0, [r7]
+    // link play still needs the cursor, to send the hero from this place
+    ldr r1, ={GAME_FLAGS}
+    ldr r1, [r1]
+    lsls r1, r1, #26
+    bmi keep
     ldr r1, ={SCREEN_CURSOR}
     str r0, [r1]
+keep:
     ldr r0, ={SAVE_STATE+PICKED}
     ldrb r0, [r0]
     bl {bankof}
@@ -539,8 +545,8 @@ linkkeys = add(f"""
     adds r4, r0, #0
     ldr r5, ={SAVE_STATE+QUESTION}
     ldrb r0, [r5]
-    cmp r0, #0
-    beq choose
+    cmp r0, #4
+    bne choose
     // A, B or START: the game's own message for going back, for both players
     movs r0, #11
     ands r0, r4
@@ -594,7 +600,7 @@ nothing:
     movs r0, #0
     pop {{r4, r5, pc}}
 """)
-# --- keys on the Load Game screen, which Bonus Maps uses too (mode 4). r0 = key address -> r1 = keys the game may see
+# --- keys on the Load Game screen, which Bonus Maps and link play use too (modes 4 and 2). r0 = key address -> r1 = keys the game may see
 keys = add(f"""
     push {{r4, r5, r6, r7, lr}}
     ldrh r7, [r0]
@@ -611,6 +617,9 @@ keys = add(f"""
     adds r0, r7, #0
     bl {linkkeys}
     adds r7, r0, #0
+    ldrb r0, [r5, #{QUESTION}]
+    cmp r0, #4
+    bne ours
 leave:
     b pass
 ours:
@@ -736,8 +745,8 @@ try:
     ldr r1, [r4, #4]
     cmp r1, #0
     beq campaign
-    // Bonus Maps take every hero. An empty place starts a new one, but not among
-    // the autosaves.
+    // Bonus Maps and link play take every hero. An empty place starts a new one, but not
+    // among the autosaves.
     bl {game.record_level}
     lsls r0, r0, #24
     lsrs r0, r0, #24
