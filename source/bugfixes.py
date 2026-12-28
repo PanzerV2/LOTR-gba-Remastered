@@ -64,6 +64,41 @@ change(0x62998, [1, 0, 0, 0], struct.pack("<I", 131073))
 patch_one(0x10650, "cmp r0, #50")
 patch_one(0x27E12, "cmp r0, #50")
 
+# --- Attribute points. The number still to spend is a single byte, and past 255 it started
+# again at 0. Stop there instead: after 500 enemies, a new level or a reward in a level.
+for address, more, then in (
+    (0x105C8, "adds r0, #2", "movs r2, #0"),
+    (0x10738, "adds r0, #5", "strb r0, [r4]"),
+    (0x17F9A, "adds r0, r0, r3", "strb r0, [r1]"),
+):
+    hook(
+        address,
+        f"""
+    {more}
+    cmp r0, #255
+    bls fits
+    movs r0, #255
+fits:
+    {then}
+    bx lr
+""",
+    )
+# A shop does not sell another one then, as when 255 were bought. r1 = hero, r2 = bought
+hook(
+    0x1E26A,
+    f"""
+    ldrb r0, [r2]
+    ldr r3, ={HERO_LEVEL+1-HERO}
+    ldrb r3, [r1, r3]
+    cmp r3, #255
+    bne sell
+    movs r0, #255
+sell:
+    cmp r0, #254
+    bx lr
+""",
+)
+
 # --- Weapons. Bonuses of the off hand count half. Changing between a two-handed weapon
 # and a shield moves the weapon there for a moment, and half of its damage stayed for
 # good. A two-handed weapon always counts in full now. The item is still on the stack.
