@@ -21,6 +21,7 @@ the size of anything, moves everything that follows it.
     map        the map on the pause screen (its pictures are in maps.bin)
     icon       the quill that shows an autosave
     bars       health bars, and everything drawn on top of a frame
+    pickup     how many gems were just picked up
     menus      Mods, and our lines on the Options screen
     shop       shops, Ranger Hollow, and how long items stay on the ground
     saves      the save file: safety copies, save numbers, autosaves
@@ -439,6 +440,7 @@ for part in (
     "map",
     "icon",
     "bars",
+    "pickup",
     "menus",
     "shop",
     "saves",

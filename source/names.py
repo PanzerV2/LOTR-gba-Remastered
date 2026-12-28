@@ -29,6 +29,8 @@ def addresses(**names):
 
 # --- the game's memory
 addresses(
+    TEXT_LAYOUT=0x3001B6C,  # address of the layout of the layer that text goes to
+    TEXT_COLOUR=0x3001B5C,
     SHOP_CURSOR=0x3001C90,  # the cursor's object in a shop, its square at +98
     SHOP_BAG_ICONS=0x3001C98,  # eight item pictures of the backpack in a shop
     SHOP_KIND=0x3001CB8,  # 1 in Ranger Hollow
@@ -109,6 +111,10 @@ addresses(
     BAG_ARRIVED=0x300793F,
     BAG_ASKED=0x3007940,  # 1 waiting for the other backpack, 2 the shop has to draw it
     SQUARES_TO_SELL=0x3007942,  # 2 bytes, while Sell all asks
+    # Auto Pickup Gems, see pickup.py
+    GEMS_SHOWN=0x3007944,  # 2 bytes, the number in the bar
+    GEMS_TIME=0x3007946,  # steps it still shows, 30 per second
+    GEMS_CHANGED=0x3007947,  # 1 it has to be drawn again
 )
 
 # --- the save file. saves.py has the full layout
@@ -138,6 +144,7 @@ addresses(
 addresses(
     ITEM_KINDS=0x8068F50,  # 40 bytes for each of the 15 kinds of items
     RUNES=0x80691A8,
+    EMPTY_BAR=0x8781D92,  # the 24 cells of the bar for names, minus 5
     ENEMY=0x80150B9,  # what objects run that are ordinary enemies
     LOAD_SAVE_PAGE=0x8FFDE49,  # part of the 72-slot edition
 )
@@ -172,9 +179,10 @@ class game:
     free_layers = Address(0x12B04)
     stop_effects = Address(0x16D70)
     draw_text = Address(0x1D104)  # r0 tile, r1 x, r2 y, r3 text, [sp] 1 = centred
-    draw_page_number = Address(0x1D210)
+    draw_page_number = Address(0x1D210)  # r0 tile, r1 x, r2 y, r3 text
     setup_text = Address(0x1D578)
     text_colour = Address(0x1D5C0)  # r0 font, r1 colour, r2 background
+    text_width = Address(0x1D608)
     append_number = Address(0x1D844)
     draw_paragraph = Address(0x1D6D0)  # r0 tile, r1 x, r2 y, r3 width, [sp] text
     fill_in = Address(0x1D7C8)  # r0 text that takes the place of "@1" in the next one
@@ -188,6 +196,8 @@ class game:
     item_picture = Address(0x1FFB0)
     starting_items = Address(0x26424)
     wait_for_screen = Address(0x2A398)
+    setup_bars = Address(0x28870)  # r0 player, r1 0 new level, 1 back from a menu
+    draw_name = Address(0x2951C)  # r0 player: the name of the item he stands on
     menu_line = Address(0x2C5BC)  # item menu: r0 line, r1 the selected one
     discard_item = Address(0x2C658)
     describe_item = Address(0x2CFFC)
