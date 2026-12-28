@@ -8,6 +8,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Second backpack** (16 items in total) and **Ranger Hollow (shared stash)** with room for 90 items
 - **Compare** item stats with what you are wearing
 - **Lock items** you want to keep, to avoid accidental selling or discard
+- **Sell all** unlocked items at once in shops
 - **Continue** button, 72 save slots\* and auto save (experimental)
 - **Better loot:** rare items drop more often (you can turn this off), and loot stays on the ground 5 minutes (original is 1 minute)
 - **Bug fixes:** many bugs of the original game are fixed, most of them thanks to TheKidPunisher and Ïgni. See [Bug fixes](#9-bug-fixes)
@@ -109,6 +110,7 @@ On a flashcart (like EZ-Flash Omega), convert the save to SRAM first. An old sav
 | | SELECT | Lock or unlock the item - Locked items can't be sold or discarded |
 | Shops | L / R | Switch backpacks |
 | | A | Sell the item. Locked items cannot be sold. Unlock them first to sell |
+| | START | Sell all unlocked items of both backpacks. The game asks first |
 | Ranger Hollow | L / R | Change stash page |
 | | SELECT | Switch backpacks |
 | | A | Move the item |
@@ -174,6 +176,19 @@ Press SELECT on an item to lock it. A small gold lock appears. Locked items cann
 
 - Identical items share the same lock - this is because there is no item ID, so the game compares the item itself: its type, affix/suffix and any changes made to it. If any of these are different, it will count as a different item. The number of arrows in a quiver does not matter.
 - If you change a locked item at a Forge or Shrine, check that it is still locked. It may count as a different item, so you would need to lock it again.
+
+### Sell all
+
+Press START at a Shrine, Forge or Rune Forge to sell all unlocked items of both backpacks at once. The game shows how many items and gems it is, and asks first. "No" is selected, so pressing A by accident sells nothing.
+
+| START: Sell all | The question |
+|:---:|:---:|
+| ![A Forge with "START: Sell all" at the bottom](screenshots/sell-all-hint.png) | ![Sell all 8 unlocked items in both backpacks? Locked and rare items stay.](screenshots/sell-all-question.png) |
+
+- Locked items stay.
+- Rare items stay too, even when they are not locked: those with a blue name, like Sting, or a red name, like Celeborn's Phial. You can still sell them one by one.
+- Sold items cannot be bought back.
+- A hero can carry 65,535 gems at most, as in the original. The game warns you if the sale would go over that.
 
 ## 5. Ranger Hollow (shared stash)
 
@@ -292,7 +307,7 @@ Both players need this same version of the game. With different versions, the tw
 - **Item locks:** each player locks his own items. You can still give a locked item to the other player with Trade.
 - **Auto Pickup Gems:** each player uses his own setting.
 - Rare Drops is always High.
-- Compare, Backpack 2, the other stash pages and auto save are not available in multiplayer. Save Game works as usual.
+- Compare, Backpack 2, Sell all, the other stash pages and auto save are not available in multiplayer. Save Game works as usual.
 
 This was tested with two linked games in an emulator, not with a real link cable.
 

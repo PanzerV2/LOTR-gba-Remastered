@@ -46,6 +46,7 @@ addresses(
     HERO_HEALTH=0x3003C28,
     HERO_ITEMS=0x3003C3C,  # 8 worn, then the 8 of the backpack
     BACKPACK=0x3003C5C,
+    GEMS=0x3003D84,  # 2 bytes
     STASH_SHOWN=0x3003C7C,  # the stash page on the screen, 9 items
     HERO_LEVEL=0x3003D9C,  # the hero's number at +3
     PLAYERS=0x3003F58,
@@ -163,9 +164,15 @@ class game:
     setup_text = Address(0x1D578)
     text_colour = Address(0x1D5C0)  # r0 font, r1 colour, r2 background
     append_number = Address(0x1D844)
-    describe_shop_item = Address(0x1E568)
+    draw_paragraph = Address(0x1D6D0)  # r0 tile, r1 x, r2 y, r3 width, [sp] text
+    fill_in = Address(0x1D7C8)  # r0 text that takes the place of "@1" in the next one
+    sell_item = Address(0x1E338)  # r0 player, r1 square + 8, r2 square
+    describe_shop_item = Address(0x1E568)  # r0 square, r1 player
     draw_shop_bag = Address(0x1EBC8)
     offer_sale = Address(0x1EC8C)
+    add_gems = Address(0x1F7D4)  # r0 gems, r1 player. Draws the new sum in a shop
+    item_price = Address(0x1F9BC)  # r0 item -> gems
+    draw_yes_no = Address(0x1FEFC)  # r0 line, 0 Yes or 1 No, r1 the selected line
     item_picture = Address(0x1FFB0)
     starting_items = Address(0x26424)
     wait_for_screen = Address(0x2A398)
