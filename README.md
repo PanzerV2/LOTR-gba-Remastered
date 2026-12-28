@@ -9,9 +9,10 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Compare** item stats with what you are wearing
 - **Lock items** you want to keep, to avoid accidental selling or discard
 - **Continue** button, 72 save slots\* and auto save (experimental)
-- **Better loot:** rare items drop more often, and loot stays on the ground 5 minutes (original is 1 minute)
+- **Better loot:** rare items drop more often (you can turn this off), and loot stays on the ground 5 minutes (original is 1 minute)
+- **Bug fixes:** many bugs of the original game are fixed, most of them thanks to TheKidPunisher and Ïgni. See [Bug fixes](#9-bug-fixes)
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
-- **New options:** enemy HP bars, auto pickup gems, faster menus and skip intro
+- **New options:** enemy HP bars, auto pickup gems, rare drops, faster menus and skip intro
 - **Safer saves:** safety copies, and a warning when you use an older save
 - **All new texts in five languages:** English, French, German, Italian and Spanish (they are all machine translated)
 
@@ -19,7 +20,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 
 | Main menu with "Continue" and "Mods" | The guide in the game |
 |:---:|:---:|
-| ![Main menu with a Continue line that names the hero and level](screenshots/main-menu.png) | ![First page of the Mods guide](screenshots/mods-page-1.png) |
+| ![Main menu with a Continue line that names the hero and level](screenshots/main-menu.png) | ![First page of the Mods guide](screenshots/mods-guide-first-page.png) |
 
 > [!NOTE]
 > I'm a Software Engineer but want to be clear - Claude AI was used for coding, review and for this GitHub page documentation.
@@ -38,7 +39,8 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 6. [Saving](#6-saving)
 7. [Options](#7-options)
 8. [Loot, heroes and Bonus Maps](#8-loot-heroes-and-bonus-maps)
-9. [The code](#9-the-code)
+9. [Bug fixes](#9-bug-fixes)
+10. [The code](#10-the-code)
 
 ## 1. Before you play
 
@@ -242,7 +244,7 @@ Deleting a save does not clear your artifacts unless all 72 slots are empty. Thi
 
 These settings apply to all heroes.
 
-![Options, with the five new lines at the bottom](screenshots/options-menu.png)
+![Options, with the six new lines at the bottom](screenshots/options-with-rare-drops.png)
 
 | Setting | What it does |
 |---|---|
@@ -251,6 +253,7 @@ These settings apply to all heroes.
 | Animation Speed | How fast menus open and close. The speed of the game itself does not change. |
 | Auto Pickup Gems | Automatically picks up nearby gems for you. Other loot stays on the ground. |
 | Enemy HP Bars | Shows health bar above enemies. |
+| Rare Drops (blue items) | High (default): rare items drop more often. Normal: as rare as in the original game. It covers items with a blue name, like Sting, and backpack items with a red name, like Celeborn's Phial. Always High in multiplayer. |
 
 Animation Speed has three choices:
 
@@ -266,7 +269,7 @@ Animation Speed has three choices:
 
 ## 8. Loot, heroes and Bonus Maps
 
-- Rare items drop more often, and the same hero can find them again. The original games limits blue items to only drop once for a character, then it can never drop again.
+- Rare items drop more often, and the same hero can find them again. If you want them as rare as in the original, set Rare Drops to Normal in [Options](#7-options). The original games limits blue items to only drop once for a character, then it can never drop again.
 - Ten items that needed a link cable event can now drop in single player, including the Prestige Sword, Imperial Sword and Horn Bow.
 - Loot stays on the ground for about 5 minutes - original was 1 minute. The timer stops while your backpack is open. Leaving the area can still clear it.
 - Sam can be played without a link cable. In Bonus Maps, choose an empty slot and press Left or Right until you see him.
@@ -278,7 +281,43 @@ Animation Speed has three choices:
 
 - CPU optimization: in the original game, the processor never rests, even when it has nothing to do. Now it sleeps in the tiny pauses before each new frame. For example, it can sleep while you read a menu or stand in a quiet area, and little or not at all in a big fight. The game runs at the same speed and should use less battery. This is very difficult to test, but nothing should be affected or broken by this.
 
-## 9. The code
+## 9. Bug fixes
+
+These are bugs of the original game. Most of them were found and first fixed by **TheKidPunisher**, some together with **Ïgni** (Bug Fixes V1.4.1), and are used here with permission. Thank you both! See https://drive.google.com/drive/folders/1AIO0perNEfQXuQvjX59MvxOz34I4ssJp for full details. You can also join the awesome Discord server for LOTR GBA https://discord.gg/yjHm8uf49e
+
+The ones marked with \* were other bugs found while checking that list and comparing to game files.
+
+![The bug fixes page of the Mods guide](screenshots/mods-guide-bug-fixes.png)
+
+**Fights**
+
+- Changing between a two-handed weapon and a shield could leave extra damage behind until you loaded your save again.
+- When your armor was higher than a hit, you always lost 5 health, so armor could make weak hits stronger. Now you lose 1. \*
+- Armor below zero counted as 65,535.
+- Skills that need a sword, axe, bow, staff or shield now also work with unique weapons.
+- "Damage to Animals" and the Woodsman skill did nothing. They now work on spiders, wargs, bats, crebain and mumakil.
+- "Fire Damage", "Poison Damage" and the "30% knockback chance" of Morgul Rune III did nothing. \*
+- Obsidian weapons and the Crystal Crook of Jas Mynn could delete the first item of your backpack instead of breaking. Now the weapon itself breaks. \*
+
+**Items**
+
+- 14 of the 16 special backpack items, like Celeborn's Phial, could never be found.
+- A hero could find each of those only once, even after selling or dropping it. Now it can be found again when he no longer carries one. \*
+- Items now do what their description says: Glamdring, Celeborn's Phial, Galadriel's Phial, Sam's Cookpot, Fletching Kit, Scrolls of Minas Tirith, both Palantirs, Woven Goblin Doll, Oliphaunt Ivory Statuette, Swollen Spider Glands and Featherwood Flute. Some get better, some get worse.
+- "Cheap" and "Valuable" now always count in the price.
+- Man Rune II (Nature) gives +10 health from herbs, as it says, not +20.
+- Gimli can no longer equip King Aldazar's Longsword. He could not attack with it.
+- A few wrong names and numbers in the texts, mostly in French, German, Italian and Spanish.
+
+**Heroes and skills**
+
+- Level 50 went straight to 52. Now level 51 comes in between.
+- About 30 skills now have the numbers in their description. For example, "8 damage +1 / level" means 8 at level 1. Some get better, some get worse.
+- Bonuses to spirit regeneration did almost nothing.
+- The stats screen shows the real limit of 75% for Dodge and Shield Block.
+
+
+## 10. The code
 
 Everything is in the [`source`](source) folder. [`qos.py`](source/qos.py) builds the game, and the text at the top explains how and what each file does.
 

@@ -100,7 +100,9 @@ addresses(
 addresses(
     SAVE=0xE000000,
     SAVE_SLOTS=0xE000040,
-    SAVE_OPTIONS=0xE004000,  # bit 0 Auto Pickup Gems off, bit 1 Enemy HP Bars off
+    # bit 0 Auto Pickup Gems off, bit 1 Enemy HP Bars off, bits 2 and 3 the value 2 when
+    # Rare Drops is Normal. An empty save has all bits set or none, which is High.
+    SAVE_OPTIONS=0xE004000,
     SAVE_SKIP_INTRO=0xE004001,  # 117 on
     SAVE_AUTOSAVE_ON=0xE004002,  # 117 on
     SAVE_ANIMATION=0xE004003,  # 121 Fast, 122 none
@@ -180,6 +182,7 @@ class game:
     open_screen_with = Address(0x33170)
     finish_sprites = Address(0x366A4)
     draw_option = Address(0x36AE8)
+    random = Address(0x3A4BC)  # a whole number from r0 to r1
     draw_pause_line = Address(0x398D0)
     unpack_hero = Address(0x3C294)  # r0 record, r1 player
     pack_hero = Address(0x3C6CC)  # r0 record, r1 level
