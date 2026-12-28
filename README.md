@@ -253,7 +253,7 @@ These settings apply to all heroes.
 | Animation Speed | How fast menus open and close. The speed of the game itself does not change. |
 | Auto Pickup Gems | Automatically picks up nearby gems for you. Other loot stays on the ground. |
 | Enemy HP Bars | Shows health bar above enemies. |
-| Rare Drops (blue items) | High (default): rare items drop more often. Normal: as rare as in the original game. It covers items with a blue name, like Sting, and backpack items with a red name, like Celeborn's Phial. |
+| Rare Drops (blue items) | High (default): rare items drop more often. Normal: as rare as in the original game. It covers items with a blue name, like Sting, and backpack items with a red name, like Celeborn's Phial. Always High in multiplayer. |
 
 Animation Speed has three choices:
 

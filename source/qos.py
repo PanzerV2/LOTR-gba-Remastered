@@ -80,14 +80,20 @@ hook(
 )
 # Items with a name of their own have to pass one more chance, 1 in 20 or 1 in 10, or
 # another item takes their place. With Rare Drops on High, the dice always show the
-# highest number, which is the one that wins.
+# highest number, which is the one that wins. Always High in link play: both games
+# work out the finds by themselves, so they have to agree.
 luck = add(f"""
+    ldr r2, ={PLAYERS}
+    ldrb r2, [r2]
+    cmp r2, #1
+    bne high
     ldr r2, ={SAVE_OPTIONS}
     ldrb r2, [r2]
     movs r3, #12
     ands r2, r3
     cmp r2, #8
     beq dice
+high:
     adds r0, r1, #0
     bx lr
 dice:
