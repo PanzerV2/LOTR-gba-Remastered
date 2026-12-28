@@ -107,6 +107,7 @@ addresses(
     BAG_SENT=0x300793E,  # parts of backpack 2, of 4
     BAG_ARRIVED=0x300793F,
     BAG_ASKED=0x3007940,  # 1 waiting for the other backpack, 2 the shop has to draw it
+    SQUARES_TO_SELL=0x3007942,  # 2 bytes, while Sell all asks
 )
 
 # --- the save file. saves.py has the full layout

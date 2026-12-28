@@ -8,13 +8,14 @@ consoles at the same moment. The game left some numbers of messages unused. Ours
     5   the number of this build, sent while the players choose their heroes
     6   the next 8 bytes of the sender's backpack 2, after his hero
     7   the sender changes backpacks: the one he wants, and the page to open then
+    8   Sell all: a bit for each square to sell, 8 of the backpack in use, 8 of the other
 
 Each console keeps backpack 2 of its own player where it always is, at OTHER_BAG, and that
 of the other player at PARTNER_BAG. All other messages name items by their square, and
 those of the backpack in use are always 8 to 15, so they need no changes.
 """
 
-HELLO, BAG_PART, CHANGE_BAG = 5, 6, 7
+HELLO, BAG_PART, CHANGE_BAG, SELL_ALL = 5, 6, 7, 8
 # This number is different for every build. It is filled in at the end of qos.py.
 build_number = data(b"LOTR" + bytes(4))
 
@@ -30,7 +31,7 @@ def handler(number):
 
 
 NEXT_MESSAGE = 0x803FDAD
-assert all(handler(n) == NEXT_MESSAGE for n in (HELLO, BAG_PART, CHANGE_BAG))
+assert all(handler(n) == NEXT_MESSAGE for n in (HELLO, BAG_PART, CHANGE_BAG, SELL_ALL))
 # r0 = player -> where his other backpack is: which one that is, then the 8 items. The heroes
 # are unpacked before the game sets LOCAL_PLAYER, but the link knows its number already.
 otherof = add(f"""
@@ -161,6 +162,82 @@ open:
     orrs r2, r3
     str r2, [r1]
     bl {game.open_screen}
+out:
+    ldr r0, ={NEXT_MESSAGE}
+    bx r0
+"""),
+)
+# Sell all. Only the console of the seller knows which items he locked, so it says which
+# squares to sell. Nobody can change those in the meantime: what the other player trades to
+# him goes to empty ones. No kind of item below 14 works from the backpack, so there are
+# no bonuses to take away.
+on_message(
+    SELL_ALL,
+    add(f"""
+    ldrh r7, [r6, #4]
+    mov r0, r9
+    movs r4, #214
+    lsls r4, r4, #1
+    muls r4, r0
+    ldr r0, ={BACKPACK}
+    adds r4, r4, r0
+    movs r5, #16
+    // the sum, in the place of the next message
+    movs r0, #0
+    str r0, [r6, #8]
+square:
+    lsrs r7, r7, #1
+    bcc next
+    ldr r0, [r4]
+    lsls r1, r0, #28
+    lsrs r1, r1, #28
+    cmp r1, #14
+    bhs next
+    bl {game.item_price}
+    lsls r0, r0, #16
+    asrs r0, r0, #16
+    ldr r1, [r6, #8]
+    adds r1, r1, r0
+    str r1, [r6, #8]
+    movs r0, #0
+    mvns r0, r0
+    str r0, [r4]
+next:
+    adds r4, #4
+    subs r5, #1
+    cmp r5, #8
+    bne same
+    mov r0, r9
+    bl {otherof}
+    adds r4, r0, #4
+same:
+    cmp r5, #0
+    bne square
+    // the game adds 32767 gems at most, and a hero has 65535 at most: in three parts
+    ldr r4, [r6, #8]
+    movs r5, #3
+gems:
+    ldr r0, =30000
+    cmp r4, r0
+    bhs part
+    adds r0, r4, #0
+part:
+    subs r4, r4, r0
+    mov r1, r9
+    bl {game.add_gems}
+    cmp r4, #0
+    beq sold
+    subs r5, #1
+    bne gems
+sold:
+    ldr r0, ={LOCAL_PLAYER}
+    ldrb r0, [r0]
+    cmp r0, r9
+    bne out
+    // the shop draws the squares again
+    ldr r1, ={BAG_ASKED}
+    movs r0, #2
+    strb r0, [r1]
 out:
     ldr r0, ={NEXT_MESSAGE}
     bx r0

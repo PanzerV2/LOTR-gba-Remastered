@@ -137,8 +137,8 @@ alone:
     bl {redraw}
     pop {{pc}}
 """)
-# --- Sell all: START in a shop, for both backpacks. Not in link play, where
-# each sale has to go to the other console, and not in Ranger Hollow.
+# --- Sell all: START in a shop, for both backpacks, and not in Ranger Hollow. In link play
+# both consoles have to carry out the sale, see linkplay.py.
 # SCREEN_STATE is 0 while browsing, 1 for the question about buying, 2 about selling one
 # item, and SELLING for ours. The game itself moves between Yes and No, and B leaves.
 SELLING = 3
@@ -162,12 +162,21 @@ no:
     movs r0, #0
     pop {{r1, pc}}
 """)
-# -> r0 = how many items Sell all takes from both backpacks, r1 = gems for all of them
+# -> r0 = how many items Sell all takes from both backpacks, r1 = gems for all of them,
+# r2 = a bit for each of their squares, the backpack in use first
 sale = add(f"""
-    push {{r4, r5, r6, r7, lr}}
+    push {{r3, r4, r5, r6, r7, lr}}
+    movs r0, #0
+    str r0, [sp]
     movs r5, #0
     movs r6, #0
-    ldr r7, ={BACKPACK}
+    ldr r0, ={LOCAL_PLAYER}
+    ldrb r0, [r0]
+    movs r7, #214
+    lsls r7, r7, #1
+    muls r7, r0
+    ldr r0, ={BACKPACK}
+    adds r7, r7, r0
     movs r4, #16
 square:
     ldr r0, [r7]
@@ -175,6 +184,13 @@ square:
     cmp r0, #0
     beq next
     adds r5, #1
+    movs r0, #1
+    movs r1, #16
+    subs r1, r1, r4
+    lsls r0, r1
+    ldr r1, [sp]
+    orrs r1, r0
+    str r1, [sp]
     ldr r0, [r7]
     bl {game.item_price}
     lsls r0, r0, #16
@@ -191,7 +207,8 @@ same:
     bne square
     adds r0, r5, #0
     adds r1, r6, #0
-    pop {{r4, r5, r6, r7, pc}}
+    ldr r2, [sp]
+    pop {{r3, r4, r5, r6, r7, pc}}
 """)
 sell_texts = strings(
     [
@@ -212,10 +229,6 @@ hint = add(f"""
     sub sp, #4
     cmp r0, #7
     bhi out
-    ldr r0, ={PLAYERS}
-    ldrb r0, [r0]
-    cmp r0, #1
-    bne out
     ldr r0, ={SHOP_KIND}
     ldrb r0, [r0]
     cmp r0, #1
@@ -260,6 +273,8 @@ question = add(f"""
     bl {sale}
     adds r4, r0, #0
     adds r5, r1, #0
+    ldr r0, ={SQUARES_TO_SELL}
+    strh r2, [r0]
     cmp r4, #0
     bne ask
     movs r0, #5
@@ -325,8 +340,13 @@ plain:
     ldr r3, ={sell_texts + 3 * 40}
     bl {game.draw_text}
     // more gems than a hero can have
-    ldr r0, ={GEMS}
-    ldrh r0, [r0]
+    ldr r0, ={LOCAL_PLAYER}
+    ldrb r0, [r0]
+    movs r1, #214
+    lsls r1, r1, #1
+    muls r0, r1
+    ldr r1, ={GEMS}
+    ldrh r0, [r1, r0]
     adds r0, r0, r5
     ldr r1, ={MOST_GEMS}
     cmp r0, r1
@@ -434,11 +454,30 @@ answer = add(f"""
     str r0, [r1]
     cmp r5, #0
     bne finish
+    ldr r0, ={PLAYERS}
+    ldrb r0, [r0]
+    cmp r0, #1
+    beq alone
+    // exactly what the question was about, even if the other player traded something since
+    movs r0, #1
+    ldr r1, ={BAG_ASKED}
+    strb r0, [r1]
+    movs r0, #{SELL_ALL}
+    ldr r1, ={SQUARES_TO_SELL-2}
+    ldr r1, [r1]
+    lsrs r1, r1, #16
+    push {{r1, r2}}
+    mov r1, sp
+    bl {send}
+    pop {{r1, r2}}
+    b finish
+alone:
     bl {sellother}
     bl {sellbag}
 finish:
     bl {cursorpicture}
-    movs r1, #0
+    ldr r1, ={LOCAL_PLAYER}
+    ldrb r1, [r1]
     bl {game.describe_shop_item}
     movs r0, #4
     cmp r5, #0
@@ -584,22 +623,20 @@ hook(
 """,
 )
 # Only act on a single page key while browsing. No swapping inside
-# purchase/sale confirmations. In link play there is no Sell all.
+# purchase/sale confirmations.
 hook(
     0x1DF48,
     f"""
-    push {{r4, lr}}
+    push {{lr}}
     ldr r0, ={BAG_ASKED}
     ldrb r1, [r0]
     cmp r1, #2
     bne browse
-    // link play: both consoles have changed the backpacks
+    // link play: both consoles have changed the backpacks, or sold the items
     movs r1, #0
     strb r1, [r0]
     bl {redraw}
 browse:
-    ldr r4, ={PLAYERS}
-    ldrb r4, [r4]
     ldr r0, ={SCREEN_STATE}
     ldr r0, [r0]
     cmp r0, #0
@@ -616,8 +653,6 @@ browse:
 vendor:
     cmp r0, #1
     beq pages
-    cmp r4, #1
-    bne pages
     cmp r1, #8
     bne pages
     bl {question}
@@ -660,7 +695,7 @@ sound:
 done:
     ldr r0, ={KEYS_NEW}
     lsls r1, r7, #1
-    pop {{r4, pc}}
+    pop {{pc}}
 """,
 )
 # Leaving: put stash page 1 and backpack 1 back. In link play backpack 1 comes back when
