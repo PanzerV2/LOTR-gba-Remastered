@@ -15,6 +15,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
 - **Multiplayer:** the map, item locks and auto pickup gems work there too. See [Multiplayer](#multiplayer)
 - **New options:** enemy HP bars, auto pickup gems, rare drops, faster menus and skip intro
+- **Faster sound mixing:** the same sound with less work for the processor, so big fights slow down less. See [Sound optimization](#10-sound-optimization)
 - **Safer saves:** safety copies, and a warning when you use an older save
 - **All new texts in five languages:** English, French, German, Italian and Spanish (they are all machine translated)
 
@@ -42,7 +43,8 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 7. [Options](#7-options)
 8. [Loot, heroes and Bonus Maps](#8-loot-heroes-and-bonus-maps)
 9. [Bug fixes](#9-bug-fixes)
-10. [The code](#10-the-code)
+10. [Sound optimization](#10-sound-optimization)
+11. [The code](#11-the-code)
 
 ## 1. Before you play
 
@@ -363,7 +365,37 @@ The ones marked with \* were other bugs found while checking that list and compa
 - In multiplayer, an item you gave to the other player could disappear when he took something from the stash at the same moment. \*
 
 
-## 10. The code
+## 10. Sound optimization
+
+The music and effects sound the same, but the processor needs less time for them. Big fights slow down less.
+
+**Why sound is so much work**
+
+The GBA cannot blend recorded sounds by itself, so the processor has to do it. It works out about 16,000 values per second for each side (left and right), and repeats that for every sound that is playing. In a big fight, that is often 12 or 13 sounds at once.
+
+**What changed**
+
+- Each value lies between two neighbouring bytes of a recording. The original game reads both bytes from the cartridge every time, which is slow.
+- Most sounds play slower than they were recorded, so it is often the same two bytes again. Now the game remembers them, and only reads a new byte when it needs one.
+
+**Results**
+
+| | Before | Now |
+|---|---|---|
+| Processor time for sound, normal play | 10-23% | 8-18% |
+| Processor time for sound, big fight | 36-39% | about 29% |
+| Game speed in that fight | 88% | 93% |
+| Slow seconds in that fight (out of 120) | 59 | 40 |
+
+Measured in mGBA, not on a real console. Normal play: 15 levels. Big fight: 8 enemies at the broken wall of Helm's Deep. A slow second is one below 93% speed.
+
+The mixing gives exactly the same result as the original. This was compared with 180,000 random sounds and almost 4,000 moments from 12 levels.
+
+**Credit**
+
+The sound engine of the game is Krawall, by **Sebastian Kienzl**. This optimization is based on the source code he published (LGPL v2.1): https://github.com/sebknzl/krawall. It showed how each part works. The faster loops were written for this mod, and are in [`sound.py`](source/sound.py).
+
+## 11. The code
 
 Everything is in the [`source`](source) folder. [`qos.py`](source/qos.py) builds the game, and the text at the top explains how and what each file does.
 

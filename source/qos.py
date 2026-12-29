@@ -32,6 +32,7 @@ the size of anything, moves everything that follows it.
     warning    the question before a save of another version is used
     bugfixes   bugs of the original game: fights, items, skills, prices, texts
     idle       letting the processor sleep
+    sound      mixing the sound with less work
 
 How the texts of the routines are written: labels at the start of the line, all
 else indented; // starts a comment; {NAMES} are filled in when building, which is
@@ -452,6 +453,7 @@ for part in (
     "warning",
     "bugfixes",
     "idle",
+    "sound",
 ):
     exec(open(part + ".py", encoding="utf-8").read())
 print("low area", hex(pos), "of 0x286200, new area", hex(high_pos), "of", hex(LIMIT))
