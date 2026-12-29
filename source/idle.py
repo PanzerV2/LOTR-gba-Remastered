@@ -1,30 +1,32 @@
 """Letting the processor sleep until the next frame."""
 
-# The game waits for the next screen refresh by reading a flag in a loop.
-# Sleep in between instead. Interrupts are held off while the flag is read,
-# so a refresh can never slip in between the check and the sleep: the CPU
-# still wakes, and the handler runs as soon as they are allowed again.
+# The game waits for the next screen refresh by reading a flag in a loop. Sleep in between
+# instead. Any interrupt wakes the CPU, and the loop then looks at the flag again.
+#
+# A refresh between that look and the sleep would go unnoticed, and the CPU would sleep a
+# frame too long. So stay awake during the last lines before a refresh, which begins at line
+# 160. Holding off the interrupts would do as well, on a real GBA and in mGBA. But VBA-M,
+# Delta, VBA Next and gpSP never wake up then, and the game stayed on a white screen.
+AWAKE_FROM, AWAKE_LINES = 150, 12
 idle = add(f"""
     push {{r4, r5, lr}}
     ldr r4, ={FRAME_FLAG}
-    ldr r5, ={REG_IME}
+    ldr r5, ={REG_VCOUNT}
     ldrh r1, [r4]
     lsrs r1, r1, #1
     lsls r1, r1, #1
     strh r1, [r4]
 wait:
-    movs r1, #0
-    strh r1, [r5]
-    ldrh r1, [r4]
-    lsrs r1, r1, #1
+    ldrh r1, [r5]
+    subs r1, #{AWAKE_FROM}
+    ldrh r0, [r4]
+    lsrs r0, r0, #1
     bcs done
+    cmp r1, #{AWAKE_LINES}
+    blo wait
     swi #2
-    movs r1, #1
-    strh r1, [r5]
     b wait
 done:
-    movs r1, #1
-    strh r1, [r5]
     pop {{r4, r5, pc}}
 """)
 # In place of the loop.
