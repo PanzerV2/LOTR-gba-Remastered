@@ -3,6 +3,8 @@
 Off by default. White for a normal hit, orange for a critical one. Hits that follow each
 other very quickly are added up, any later hit starts again with a number of its own.
 
+Only hits by a hero count, not those of companions or of enemies who hit each other.
+
 The numbers are only for the eyes: they are kept in memory of our own and nothing in the
 game reads them. So in link play each player can have them on or off.
 """
@@ -347,8 +349,9 @@ out:
 """)
 swap_area()
 
-# --- Everywhere the game takes health from an enemy. The last two instructions before the
-# subtraction go first, or are repeated here.
+# --- Everywhere a hero takes health from an enemy. Two more routines, at 0x10304 and
+# 0x11330, are left out: those hits come from companions, explosions and other enemies.
+# What our calls replace is repeated in each piece, before or after counting.
 # A hit with a weapon or an arrow. The sound tells whether it is critical: 17.
 hook(
     0xF41A,
@@ -377,37 +380,6 @@ hook(
     movs r2, #0
     bl {count_damage}
     ldrh r0, [r4]
-    pop {{pc}}
-""",
-)
-# Fire and the like
-hook(
-    0x10350,
-    f"""
-    push {{r2, lr}}
-    adds r0, r4, #0
-    adds r1, r5, #0
-    movs r2, #0
-    bl {count_damage}
-    ldrh r1, [r3]
-    lsls r0, r5, #16
-    pop {{r2, pc}}
-""",
-)
-# Everyone around. The routine still needs ip, which a call to the other area changes.
-hook(
-    0x113A4,
-    f"""
-    push {{r2, r3, r6, lr}}
-    mov r6, ip
-    adds r0, r5, #0
-    adds r1, r4, #0
-    movs r2, #0
-    bl {count_damage}
-    mov ip, r6
-    pop {{r2, r3, r6}}
-    ldrh r1, [r2]
-    lsls r0, r4, #16
     pop {{pc}}
 """,
 )

@@ -288,6 +288,12 @@ Animation Speed has three choices:
 |:---:|:---:|
 | ![Three enemies with health bars above them](screenshots/hp-bars.png) | ![Animation: Aragorn attacks a troll and its health bar goes down](screenshots/hp-bars.gif) |
 
+**Damage Numbers in a fight:**
+
+| Normal and critical hit | Attacking the troll |
+|:---:|:---:|
+| ![A white 13 above one enemy and an orange 14 above another](screenshots/damage-numbers.png) | ![Animation: Aragorn attacks a troll, and the damage of each hit rises above it](screenshots/damage-numbers.gif) |
+
 ## 8. Loot, heroes and Bonus Maps
 
 - Rare items drop more often, and the same hero can find them again. If you want them as rare as in the original, set Rare Drops to Normal in [Options](#7-options). The original games limits blue items to only drop once for a character, then it can never drop again.
