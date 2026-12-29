@@ -25,7 +25,7 @@ from keystone import KS_MODE_ARM
 
 FAST_RAM = 0x3000000
 FAST_RAM_IMAGE = 0xFF9F98  # the game copies it from here to FAST_RAM when it starts
-LOW_QUALITY = (0x3000604, 0x30007C0)  # free: five loops the game never uses
+LOW_QUALITY = (0x3000604, DAMAGE_NUMBERS)  # free: loops the game never uses
 CENTER = (0x30008C8, 0x30009B0)  # free: the stereo loop does the same with equal volumes
 OLD_STEREO, OLD_LEFT, OLD_RIGHT = 0x30009B0, 0x30007C0, 0x30008A4
 LOOPS = 0x280D10  # which loop to use: stereo, left, stereo, right, centre. +32: high quality

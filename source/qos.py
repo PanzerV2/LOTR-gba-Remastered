@@ -21,6 +21,7 @@ the size of anything, moves everything that follows it.
     movebag    Move Item, from one backpack to the other
     map        the map on the pause screen (its pictures are in maps.bin)
     icon       the quill that shows an autosave
+    damage     damage numbers above enemies
     bars       health bars, and everything drawn on top of a frame
     pickup     how many gems were just picked up
     menus      Mods, and our lines on the Options screen
@@ -442,6 +443,7 @@ for part in (
     "movebag",
     "map",
     "icon",
+    "damage",
     "bars",
     "pickup",
     "menus",

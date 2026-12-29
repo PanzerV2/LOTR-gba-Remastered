@@ -187,6 +187,12 @@ WORDS = {
         "Barre vita nemici",
         "Barras de vida enemigas",
     ),
+    "Damage Numbers": (
+        "Dégâts affichés",
+        "Schadenszahlen",
+        "Numeri dei danni",
+        "Números de daño",
+    ),
     "Rare Drops (blue items)": (
         "Butin rare (objets bleus)",
         "Seltene Beute (blau)",
@@ -532,9 +538,9 @@ GUIDE["en"] = [
     [
         "Options",
         "Skip Intro Screens: the game starts faster.",
-        "Animation Speed: see the next page.",
         "Auto Pickup Gems: picks them up, shows how many.",
         "Enemy HP Bars: health bars above enemies.",
+        "Damage Numbers: how hard you hit. Off by default.",
         "Rare Drops (blue items): see after Loot.",
         "These settings apply to all heroes.",
     ],
@@ -719,9 +725,9 @@ GUIDE["fr"] = [
     [
         "Options",
         "Saut de l'intro : le jeu démarre plus vite.",
-        "Vitesse anim. : voir page suivante.",
         "Ramassage auto gemmes : les prend, montre combien.",
         "Barres de vie ennemies : au-dessus d'eux.",
+        "Dégâts affichés : leur force. Au départ Sans.",
         "Butin rare (objets bleus) : voir après Butin.",
         "Ces réglages valent pour tous les héros.",
     ],
@@ -906,9 +912,9 @@ GUIDE["de"] = [
     [
         "Optionen",
         "Intro auslassen: Das Spiel startet schneller.",
-        "Animationstempo: siehe nächste Seite.",
         "Juwelen autom. sammeln: hebt auf, zeigt wie viele.",
         "TP-Balken der Gegner: zeigt ihre TP über ihnen.",
+        "Schadenszahlen: wie stark du triffst. Anfangs Aus.",
         "Seltene Beute (blau): siehe nach Beute.",
         "Das alles gilt für alle Helden.",
     ],
@@ -1093,9 +1099,9 @@ GUIDE["it"] = [
     [
         "Opzioni",
         "Salta introduzione: il gioco parte prima.",
-        "Velocità animaz.: vedi pagina seguente.",
         "Raccolta auto gemme: le prende e mostra quante.",
         "Barre vita nemici: la vita sopra i nemici.",
+        "Numeri dei danni: la loro forza. All'inizio No.",
         "Bottino raro (oggetti blu): vedi dopo Bottino.",
         "Valgono per tutti gli eroi.",
     ],
@@ -1280,9 +1286,9 @@ GUIDE["es"] = [
     [
         "Opciones",
         "Omitir intro: el juego arranca antes.",
-        "Vel. animación: ver página siguiente.",
         "Recoger gemas auto: las recoge y muestra cuántas.",
         "Barras de vida enemigas: su vida sobre ellos.",
+        "Números de daño: su fuerza. Al inicio en No.",
         "Botín raro (obj. azules): ver tras Botín.",
         "Valen para todos los héroes.",
     ],

@@ -207,28 +207,28 @@ original:
     bx lr
 """,
 )
-# --- The Options screen: the title, then 14 lines, 10 pixels apart. The game has
+# --- The Options screen: the title, then 15 lines, 10 pixels apart. The game has
 # 8 of them, and ours follow: 8 Skip Intro Screens, 9 Auto Save, 10 Animation
-# Speed, 11 Auto Pickup Gems, 12 Enemy HP Bars and 13 Rare Drops.
+# Speed, 11 Auto Pickup Gems, 12 Enemy HP Bars, 13 Damage Numbers and 14 Rare Drops.
 #
 # Most lines do not start on a row of tiles, so neighbours share tiles. Text is
 # therefore mixed into what is there, and only the pixels of the old value are
 # wiped. Every line has tiles of its own, so it can be drawn again at any time.
-OPTIONS = 14
+OPTIONS = 15
 OPTION_X, VALUE_X = 24, 152
 # How many tiles the longest name and value of a line are wide, in any language.
-option_widths = [11, 12, 14, 12, 12, 16, 11, 8, 14, 18, 22, 16, 17, 21]
-option_ys = [20 + 10 * i for i in range(OPTIONS)]
+option_widths = [11, 12, 14, 12, 12, 16, 11, 8, 14, 18, 22, 16, 17, 21, 21]
+option_ys = [12 + 10 * i for i in range(OPTIONS)]
 option_tiles = [256]
 for width, y in zip(option_widths, option_ys):
     option_tiles.append(option_tiles[-1] + (width + 1) * (2 if y % 8 else 1))
 assert len(option_tiles) == OPTIONS + 1 and option_tiles[-1] <= 768
 ys = data(bytes(option_ys))
 optiles = data(struct.pack(f"<{OPTIONS}H", *option_tiles[:-1]))
-# The title is the game's own, in the middle and 4 dots from the top.
+# The title is the game's own, in the middle and 1 dot from the top.
 call(0x36968, game.text)
 patch_one(0x36974, "movs r1, #120")
-patch_one(0x36976, "movs r2, #4")
+patch_one(0x36976, "movs r2, #1")
 call(0x36978, game.draw_text)
 # r0 = height of a line: wipe its value. The map of the layer is at 0x600e000.
 wipevalue = add(f"""
@@ -307,18 +307,21 @@ optnames = strings(
         "Animation Speed",
         "Auto Pickup Gems",
         "Enemy HP Bars",
+        "Damage Numbers",
         "Rare Drops (blue items)",
     ],
     32,
 )
 optvalues = strings(["On", "Off", "Default", "Fast", "Remove Animations", "High", "Normal"], 20)
-# r0 = line 8 to 13 -> number of its value in optvalues. In the save, 117 is on for
+# r0 = line 8 to 14 -> number of its value in optvalues. In the save, 117 is on for
 # lines 8 and 9, and 120 to 122 are the three speeds. Lines 11 and 12 are bits, where
-# set means off, so that both are off in an empty save. Line 13 has two bits: only the
-# value 2 is Normal, so that an empty save, all set or all clear, means High.
+# set means off, so that both are off in an empty save. Lines 13 and 14 have two bits: only
+# the value 2 is On or Normal, so that an empty save, all set or all clear, means Off and High.
 value_of = add(f"""
-    cmp r0, #13
+    cmp r0, #14
     beq drops
+    cmp r0, #13
+    beq damage
     cmp r0, #11
     bhs bits
     ldr r1, ={SAVE_SKIP_INTRO-8}
@@ -356,6 +359,17 @@ drops:
     beq normal
     movs r0, #5
 normal:
+    bx lr
+damage:
+    ldr r1, ={SAVE_OPTIONS}
+    ldrb r1, [r1]
+    movs r0, #48
+    ands r1, r0
+    movs r0, #0
+    cmp r1, #32
+    beq shown
+    movs r0, #1
+shown:
     bx lr
 """)
 # r0 = line, r1 = selected line: draw it.
@@ -428,16 +442,32 @@ toggle:
     adds r3, r0, #0
     cmp r3, #11
     blo bytes
-    cmp r3, #13
+    cmp r3, #14
     beq drops
-    // the two before the last are bits
+    cmp r3, #13
+    beq damage
+    // lines 11 and 12 are bits
     subs r0, #10
     ldr r1, ={SAVE_OPTIONS}
     ldrb r2, [r1]
     eors r0, r2
     b store
+damage:
+    // 2 in bits 4 and 5 becomes 3, all else 2
+    ldr r1, ={SAVE_OPTIONS}
+    ldrb r2, [r1]
+    movs r0, #48
+    ands r0, r2
+    bics r2, r0
+    cmp r0, #32
+    beq hide
+    movs r0, #32
+    b joined
+hide:
+    movs r0, #48
+    b joined
 drops:
-    // 2 in bits 2 and 3 becomes 3, all else 2
+    // the same for bits 2 and 3
     ldr r1, ={SAVE_OPTIONS}
     ldrb r2, [r1]
     movs r0, #12

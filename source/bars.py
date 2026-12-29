@@ -204,6 +204,7 @@ hook(
     f"""
     push {{lr}}
     bl {overlay}
+    bl {draw_damage}
     ldr r1, [r5]
     movs r0, #1
     pop {{pc}}
