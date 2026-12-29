@@ -274,7 +274,7 @@ Options has two pages. Press L or R to switch between them. The first page has t
 | Auto Pickup Gems | Automatically picks up nearby gems for you. Other loot stays on the ground. |
 | Enemy HP Bars | Shows health bar above enemies. |
 | Damage Numbers | Shows how much damage you do, above the enemy. White is a normal hit, orange a critical one. Off by default. |
-| XP Numbers | Shows the XP you gain, inside the green vial, for a second. Quick kills are added together. Off by default. |
+| XP Numbers | Shows the XP you gain, inside the green vial, for 1.5 seconds. Quick kills are added together. Off by default. |
 | Rare Drops (blue items) | High (default): rare items drop more often. Normal: as rare as in the original game. It covers items with a blue name, like Sting, and backpack items with a red name, like Celeborn's Phial. Always High in multiplayer. |
 
 Animation Speed has three choices:
@@ -299,7 +299,7 @@ Animation Speed has three choices:
 
 | Inside the green vial | Quick kills are added together |
 |:---:|:---:|
-| ![Close up of the green vial with +34 in it](screenshots/xp-numbers.png) | ![Animation: Gimli defeats enemies, and the number in the vial goes from +17 to +34](screenshots/xp-numbers.gif) |
+| ![Close up of the green vial with +34 in it](screenshots/xp-numbers.png) | ![Animation: Gimli defeats enemies, and the number in the vial goes from +17 to +34 and +69](screenshots/xp-numbers.gif) |
 
 ## 8. Loot, heroes and Bonus Maps
 

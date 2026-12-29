@@ -1,13 +1,13 @@
 """XP Numbers: how much experience the hero just gained, in white inside the green vial.
 
-Off by default. It stays for a second. What he gains in the meantime is added, and the
-second starts again. It counts what he really gets, with the bonuses of items, skills and
+Off by default. It stays for 1.5 seconds. What he gains in the meantime is added, and the
+time starts again. It counts what he really gets, with the bonuses of items, skills and
 difficulty.
 
 Like the damage numbers, it is only for the eyes: nothing in the game reads it.
 """
 
-XP_STEPS = 30  # how long it stays, 30 steps per second
+XP_STEPS = 45  # how long it stays, 30 steps per second. pickup.py uses the same
 XP_TILE = 956  # 4 tiles, the damage numbers follow
 XP_MOST = 99999
 XP_X, XP_Y = 11, 147  # the middle of the vial, and the top of the digits' outline
@@ -67,6 +67,11 @@ draw_xp = add(f"""
     ldrb r0, [r5, #4]
     cmp r0, #0
     beq nothing
+    // the bars are hidden, and the vial with them
+    ldr r1, ={GAME_FLAGS}
+    ldr r1, [r1]
+    lsls r1, r1, #9
+    bmi nothing
     subs r0, #1
     strb r0, [r5, #4]
     beq nothing
