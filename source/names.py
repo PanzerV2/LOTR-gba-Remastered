@@ -78,6 +78,7 @@ addresses(
     NEXT_SCREEN=0x30041F0,
     SPRITE_COUNT=0x3004220,
     SPRITE_LIST=0x3004B40,  # address of the sprites for the next refresh
+    COMPANIONS=0x3004218,  # the objects of the first and the second one, or 0
     CAMPAIGN_LEVEL=0x30055B0,  # kept here in Bonus Maps and link play, 8 bytes per player
     SLOT_RECORDS=0x3005630,  # the four heroes on the save screen, 112 bytes each
     SAVE_HEAD=0x30057F0,  # the first 64 bytes of the save
@@ -125,6 +126,10 @@ addresses(
     ITEM_IN_HAND=0x3007948,  # its square, 8 to 15, +16 when that is in backpack 2, or 0
     # Bonus Maps and link play, see bonusmaps.py
     CAMPAIGN_DIFFICULTY=0x3007949,  # 128 + that of the campaign, 0 to 2, or 0
+    # see companion.py
+    COMPANION_CHOICE=0x300794A,  # 0 the usual ones, 1 nobody, 2 + who
+    OUR_COMPANION=0x300794C,  # his object, 0 when there is none in this level
+    COMPANION_DATA=0x3007950,  # 12 bytes: what a level says of somebody
 )
 
 # --- sound.py frees this in the middle of the game's fast memory
@@ -189,6 +194,14 @@ class game:
     """Routines of the original game."""
 
     free_objects = Address(0xBBC)
+    next_part = Address(0xC4AC)  # r0 group to bring in, r1 script to start, 0 for none
+    level_data = Address(0xC5D0)  # r0 group, r1 number: what the level says of somebody
+    find_object = Address(0xC5F8)  # r0 group, r1 number -> his object, or 0
+    draw_path_title = Address(0x134C4)  # Bonus Maps: the name of the card
+    draw_path_place = Address(0x13528)  # r0 line, r1 the selected one
+    draw_difficulty = Address(0x135C8)  # the same
+    follow = Address(0x17530)  # command 30 of a level's story, r0 its address
+    make_somebody = Address(0x356E0)  # r0 group, r1 number -> object
     place_object = Address(0x1C20)  # r0 object, r1 x, r2 y, both * 65536
     set_picture = Address(0x1AC4)
     max_health = Address(0x10818)  # r0 level, r1 health now

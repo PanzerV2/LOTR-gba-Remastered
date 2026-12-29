@@ -13,7 +13,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Better loot:** rare items drop more often (you can turn this off), and loot stays on the ground 5 minutes (original is 1 minute)
 - **Bug fixes:** many bugs of the original game are fixed, most of them thanks to TheKidPunisher and Ïgni. See [Bug fixes](#9-bug-fixes)
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
-- **Play the campaign again:** Bonus Maps also has the campaign levels, with the difficulty you choose. See [Campaign in Bonus Maps](#campaign-in-bonus-maps)
+- **Play the campaign again:** Bonus Maps also has the campaign levels, with the difficulty and the companion you choose. See [Campaign in Bonus Maps](#campaign-in-bonus-maps)
 - **Multiplayer:** the map, item locks and auto pickup gems work there too. See [Multiplayer](#multiplayer)
 - **New options:** enemy HP bars, damage numbers, XP numbers, auto pickup gems, rare drops, faster menus and skip intro
 - **Faster sound mixing:** the same sound with less work for the processor, so big fights slow down less. See [Sound optimization](#10-sound-optimization)
@@ -329,6 +329,20 @@ In the original, only multiplayer lets you choose where in the campaign to play.
 - When a hero has finished the campaign, he can go to any place of any path. The game remembers this for each hero, not for each save slot. Finishing a Bonus Map counts too, as in the original.
 - Sam and Smeagol have no campaign. For them, all paths open once Frodo has finished his.
 - Your hero keeps the XP, gems and items he finds. His real campaign stays where it was, and so does its difficulty.
+
+After the difficulty, you choose who comes with you. This works for the campaign levels and for the four Bonus Maps:
+
+- **Default:** the usual companions of each level.
+- **No companion:** you play alone.
+- **Choose:** one hero of your choice. He replaces the usual companions, and also comes along in levels that have none. You cannot choose the hero you are playing.
+
+| Choose a companion | Gandalf with Smeagol |
+|:---:|:---:|
+| ![The list of names, with Smeagol selected](screenshots/bonus-maps-companion.png) | ![Gandalf and Smeagol fighting orcs side by side](screenshots/bonus-maps-smeagol.png) |
+
+- Your choice stays for the next levels too, until you go back to the main menu. The real campaign always has its usual companions.
+- The story and its texts do not change. Other characters who are part of the story still appear.
+- Companions fight as they do in the campaign. Smeagol is clearly weaker than the others.
 
 ### Multiplayer
 

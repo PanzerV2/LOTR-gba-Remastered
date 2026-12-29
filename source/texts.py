@@ -399,6 +399,14 @@ PATH_HINTS = {
     ],
 }
 
+# Who comes with the hero in Bonus Maps: the three options, and the title of the names.
+COMPANION_OPTIONS = [
+    ("Default", "Par défaut", "Standard", "Predefinito", "Por defecto"),
+    ("No companion", "Sans compagnon", "Ohne Begleiter", "Nessun compagno", "Sin compañero"),
+    ("Choose", "Choisir", "Wählen", "Scegli", "Elegir"),
+]
+COMPANION_TITLE = ("Companion", "Compagnon", "Begleiter", "Compagno", "Compañero")
+
 # The first screen when the save comes from another version. A title, three pairs of
 # lines and the question. Then what shows after a no.
 OLD_SAVE_QUESTION = {
@@ -623,6 +631,15 @@ GUIDE["en"] = [
         "does its difficulty.",
     ],
     [
+        "Companions in Bonus Maps",
+        "After the difficulty, choose who comes with you.",
+        "Default: the usual companions of each level.",
+        "No companion: you play alone.",
+        "Choose: one hero of your choice, in every level.",
+        "This stays until you return to the main menu.",
+        "The story and its texts do not change.",
+    ],
+    [
         "Sam and Bonus Maps",
         "Sam can be played without a link cable.",
         "In Bonus Maps, choose an empty slot and",
@@ -817,6 +834,15 @@ GUIDE["fr"] = [
         "Le héros garde l'exp., les gemmes et les objets.",
         "La vraie campagne reste où elle était,",
         "avec sa difficulté.",
+    ],
+    [
+        "Compagnons en Cartes bonus",
+        "Après la difficulté, choisissez votre compagnon.",
+        "Par défaut : les compagnons habituels.",
+        "Sans compagnon : vous jouez seul.",
+        "Choisir : le héros de votre choix, partout.",
+        "Cela reste jusqu'au retour au menu principal.",
+        "L'histoire et ses textes ne changent pas.",
     ],
     [
         "Sam et Cartes bonus",
@@ -1015,6 +1041,15 @@ GUIDE["de"] = [
         "auch ihr Schwierigkeitsgrad.",
     ],
     [
+        "Begleiter in Bonuskarten",
+        "Wähle nach der Schwierigkeit, wer mitkommt.",
+        "Standard: die üblichen Begleiter jedes Levels.",
+        "Ohne Begleiter: Du spielst allein.",
+        "Wählen: ein Held deiner Wahl, in jedem Level.",
+        "Das gilt, bis du ins Hauptmenü zurückkehrst.",
+        "Die Geschichte und ihre Texte bleiben gleich.",
+    ],
+    [
         "Sam und Bonuskarten",
         "Sam ist ohne Link-Kabel spielbar.",
         "Wähle in Bonuskarten einen leeren Platz und",
@@ -1211,6 +1246,15 @@ GUIDE["it"] = [
         "con la sua difficoltà.",
     ],
     [
+        "Compagni in Mappe bonus",
+        "Dopo la difficoltà, scegli chi viene con te.",
+        "Predefinito: i soliti compagni di ogni livello.",
+        "Nessun compagno: giochi da solo.",
+        "Scegli: un eroe a tua scelta, in ogni livello.",
+        "Vale finché non torni al menu principale.",
+        "La storia e i suoi testi non cambiano.",
+    ],
+    [
         "Sam e Mappe bonus",
         "Sam è giocabile senza cavo link.",
         "In Mappe bonus scegli un posto vuoto e",
@@ -1405,6 +1449,15 @@ GUIDE["es"] = [
         "El héroe conserva la Exp., las gemas y objetos.",
         "La campaña real sigue donde estaba,",
         "con su dificultad.",
+    ],
+    [
+        "Compañeros en Mapas bonus",
+        "Tras la dificultad, elige quién va contigo.",
+        "Por defecto: los compañeros de siempre.",
+        "Sin compañero: juegas solo.",
+        "Elegir: un héroe a tu gusto, en cada nivel.",
+        "Vale hasta que vuelvas al menú principal.",
+        "La historia y sus textos no cambian.",
     ],
     [
         "Sam y Mapas bonus",
