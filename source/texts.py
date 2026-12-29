@@ -152,6 +152,14 @@ WORDS = {
     "L: zoom out": ("L : zoom -", "L: Zoom -", "L: zoom -", "L: zoom -"),
     "D-pad: move": ("Croix : bouger", "Kreuz: bewegen", "Croce: sposta", "Cruz: mover"),
     # options
+    "Mod Options": ("Options du mod", "Mod-Optionen", "Opzioni mod", "Opciones del mod"),
+    "L/R   Mod Options": (
+        "L/R   Options du mod",
+        "L/R   Mod-Optionen",
+        "L/R   Opzioni mod",
+        "L/R   Opciones del mod",
+    ),
+    "L/R   Options": ("L/R   Options", "L/R   Optionen", "L/R   Opzioni", "L/R   Opciones"),
     "Skip Intro Screens": (
         "Saut de l'intro",
         "Intro auslassen",
@@ -186,6 +194,18 @@ WORDS = {
         "TP-Balken der Gegner",
         "Barre vita nemici",
         "Barras de vida enemigas",
+    ),
+    "Damage Numbers": (
+        "Dégâts affichés",
+        "Schadenszahlen",
+        "Numeri dei danni",
+        "Números de daño",
+    ),
+    "XP Numbers": (
+        "Exp. affichée",
+        "EP-Zahlen",
+        "Numeri di Esp.",
+        "Números de Exp.",
     ),
     "Rare Drops (blue items)": (
         "Butin rare (objets bleus)",
@@ -532,11 +552,11 @@ GUIDE["en"] = [
     [
         "Options",
         "Skip Intro Screens: the game starts faster.",
-        "Animation Speed: see the next page.",
         "Auto Pickup Gems: picks them up, shows how many.",
         "Enemy HP Bars: health bars above enemies.",
-        "Rare Drops (blue items): see after Loot.",
-        "These settings apply to all heroes.",
+        "Damage Numbers: how hard you hit. Off by default.",
+        "XP Numbers: XP you gain, in the vial. Off as well.",
+        "Press L/R in Options. They apply to all heroes.",
     ],
     [
         "Animation Speed",
@@ -719,11 +739,11 @@ GUIDE["fr"] = [
     [
         "Options",
         "Saut de l'intro : le jeu démarre plus vite.",
-        "Vitesse anim. : voir page suivante.",
         "Ramassage auto gemmes : les prend, montre combien.",
         "Barres de vie ennemies : au-dessus d'eux.",
-        "Butin rare (objets bleus) : voir après Butin.",
-        "Ces réglages valent pour tous les héros.",
+        "Dégâts affichés : leur force. Au départ Sans.",
+        "Exp. affichée : le gain, dans la fiole. Sans aussi.",
+        "L/R dans Options. Valent pour tous les héros.",
     ],
     [
         "Vitesse anim.",
@@ -906,11 +926,11 @@ GUIDE["de"] = [
     [
         "Optionen",
         "Intro auslassen: Das Spiel startet schneller.",
-        "Animationstempo: siehe nächste Seite.",
         "Juwelen autom. sammeln: hebt auf, zeigt wie viele.",
         "TP-Balken der Gegner: zeigt ihre TP über ihnen.",
-        "Seltene Beute (blau): siehe nach Beute.",
-        "Das alles gilt für alle Helden.",
+        "Schadenszahlen: wie stark du triffst. Anfangs Aus.",
+        "EP-Zahlen: gewonnene EP, im Fläschchen. Auch Aus.",
+        "L/R in Optionen. Gilt für alle Helden.",
     ],
     [
         "Animationstempo",
@@ -1093,11 +1113,11 @@ GUIDE["it"] = [
     [
         "Opzioni",
         "Salta introduzione: il gioco parte prima.",
-        "Velocità animaz.: vedi pagina seguente.",
         "Raccolta auto gemme: le prende e mostra quante.",
         "Barre vita nemici: la vita sopra i nemici.",
-        "Bottino raro (oggetti blu): vedi dopo Bottino.",
-        "Valgono per tutti gli eroi.",
+        "Numeri dei danni: la loro forza. All'inizio No.",
+        "Numeri di Esp.: quella ottenuta. Anche questo No.",
+        "L/R in Opzioni. Valgono per tutti gli eroi.",
     ],
     [
         "Velocità animaz.",
@@ -1280,11 +1300,11 @@ GUIDE["es"] = [
     [
         "Opciones",
         "Omitir intro: el juego arranca antes.",
-        "Vel. animación: ver página siguiente.",
         "Recoger gemas auto: las recoge y muestra cuántas.",
         "Barras de vida enemigas: su vida sobre ellos.",
-        "Botín raro (obj. azules): ver tras Botín.",
-        "Valen para todos los héroes.",
+        "Números de daño: su fuerza. Al inicio en No.",
+        "Números de Exp.: la que ganas. También en No.",
+        "L/R en Opciones. Valen para todos los héroes.",
     ],
     [
         "Vel. animación",

@@ -14,7 +14,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Bug fixes:** many bugs of the original game are fixed, most of them thanks to TheKidPunisher and Ïgni. See [Bug fixes](#9-bug-fixes)
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
 - **Multiplayer:** the map, item locks and auto pickup gems work there too. See [Multiplayer](#multiplayer)
-- **New options:** enemy HP bars, auto pickup gems, rare drops, faster menus and skip intro
+- **New options:** enemy HP bars, damage numbers, XP numbers, auto pickup gems, rare drops, faster menus and skip intro
 - **Faster sound mixing:** the same sound with less work for the processor, so big fights slow down less. See [Sound optimization](#10-sound-optimization)
 - **Safer saves:** safety copies, and a warning when you use an older save
 - **All new texts in five languages:** English, French, German, Italian and Spanish (they are all machine translated)
@@ -260,9 +260,11 @@ Deleting a save does not clear your artifacts unless all 72 slots are empty. Thi
 
 ## 7. Options
 
-These settings apply to all heroes.
+Options has two pages. Press L or R to switch between them. The first page has the original options, and the second has the mod options, which apply to all heroes.
 
-![Options, with the six new lines at the bottom](screenshots/options-with-rare-drops.png)
+| Page 1: Options | Page 2: Mod Options |
+|:---:|:---:|
+| ![The eight original options](screenshots/options-page-1.png) | ![The eight mod options](screenshots/options-page-2.png) |
 
 | Setting | What it does |
 |---|---|
@@ -271,6 +273,8 @@ These settings apply to all heroes.
 | Animation Speed | How fast menus open and close. The speed of the game itself does not change. |
 | Auto Pickup Gems | Automatically picks up nearby gems for you. Other loot stays on the ground. |
 | Enemy HP Bars | Shows health bar above enemies. |
+| Damage Numbers | Shows how much damage you do, above the enemy. White is a normal hit, orange a critical one. Off by default. |
+| XP Numbers | Shows the XP you gain, inside the green vial, for 1.5 seconds. Quick kills are added together. Off by default. |
 | Rare Drops (blue items) | High (default): rare items drop more often. Normal: as rare as in the original game. It covers items with a blue name, like Sting, and backpack items with a red name, like Celeborn's Phial. Always High in multiplayer. |
 
 Animation Speed has three choices:
@@ -284,6 +288,18 @@ Animation Speed has three choices:
 | Health bars above enemies | Attacking the troll |
 |:---:|:---:|
 | ![Three enemies with health bars above them](screenshots/hp-bars.png) | ![Animation: Aragorn attacks a troll and its health bar goes down](screenshots/hp-bars.gif) |
+
+**Damage Numbers in a fight:**
+
+| Normal and critical hit | Attacking the troll |
+|:---:|:---:|
+| ![A white 13 above one enemy and an orange 14 above another](screenshots/damage-numbers.png) | ![Animation: Aragorn attacks a troll, and the damage of each hit rises above it](screenshots/damage-numbers.gif) |
+
+**XP Numbers in a fight:**
+
+| Inside the green vial | Quick kills are added together |
+|:---:|:---:|
+| ![Close up of the green vial with +34 in it](screenshots/xp-numbers.png) | ![Animation: Gimli defeats enemies, and the number in the vial goes from +17 to +34 and +69](screenshots/xp-numbers.gif) |
 
 ## 8. Loot, heroes and Bonus Maps
 

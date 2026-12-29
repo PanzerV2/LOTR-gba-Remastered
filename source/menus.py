@@ -207,28 +207,41 @@ original:
     bx lr
 """,
 )
-# --- The Options screen: the title, then 14 lines, 10 pixels apart. The game has
-# 8 of them, and ours follow: 8 Skip Intro Screens, 9 Auto Save, 10 Animation
-# Speed, 11 Auto Pickup Gems, 12 Enemy HP Bars and 13 Rare Drops.
+# --- The Options screen has two pages, and L and R switch between them. The first has
+# the 8 lines of the game, 0 to 7. The second has ours: 8 Skip Intro Screens, 9 Auto
+# Save, 10 Animation Speed, 11 Auto Pickup Gems, 12 Enemy HP Bars, 13 Damage Numbers,
+# 14 XP Numbers and 15 Rare Drops. The selected line tells which page is open.
 #
-# Most lines do not start on a row of tiles, so neighbours share tiles. Text is
+# Most lines do not start on a row of tiles, so neighbours can share tiles. Text is
 # therefore mixed into what is there, and only the pixels of the old value are
 # wiped. Every line has tiles of its own, so it can be drawn again at any time.
-OPTIONS = 14
-OPTION_X, VALUE_X = 24, 152
+OPTIONS = 16
+OUR_OPTIONS = 8  # the first of ours
+GAME_X, OPTION_X, VALUE_X = 64, 24, 152
+TITLE_Y, FIRST_LINE_Y, LINE_HEIGHT, HINT_Y = 8, 28, 14, 146
+TITLE_TILE, HINT_TILE = 226, 262
+# The white of the game blinks, for the selected line. So borrow a colour that this screen
+# does not use, a dark blue, and make it a steady white until the screen closes.
+HINT_COLOUR = 13
+HINT_WHITE = BG_COLOURS + 2 * (HINT_COLOUR + 1)
 # How many tiles the longest name and value of a line are wide, in any language.
-option_widths = [11, 12, 14, 12, 12, 16, 11, 8, 14, 18, 22, 16, 17, 21]
-option_ys = [20 + 10 * i for i in range(OPTIONS)]
-option_tiles = [256]
-for width, y in zip(option_widths, option_ys):
-    option_tiles.append(option_tiles[-1] + (width + 1) * (2 if y % 8 else 1))
-assert len(option_tiles) == OPTIONS + 1 and option_tiles[-1] <= 768
+option_widths = [11, 12, 14, 12, 12, 16, 11, 8, 14, 18, 22, 16, 17, 21, 21, 21]
+option_ys, option_tiles = [], []
+for number, width in enumerate(option_widths):
+    if number in (0, OUR_OPTIONS):
+        y, tile = FIRST_LINE_Y, HINT_TILE + 2 * 20
+    option_ys.append(y)
+    option_tiles.append(tile)
+    y += LINE_HEIGHT
+    tile += (width + 1) * 2
+    assert y <= HINT_Y and tile <= 768
+assert len(option_tiles) == OPTIONS
 ys = data(bytes(option_ys))
-optiles = data(struct.pack(f"<{OPTIONS}H", *option_tiles[:-1]))
-# The title is the game's own, in the middle and 4 dots from the top.
+optiles = data(struct.pack(f"<{OPTIONS}H", *option_tiles))
+# The title of the first page is the game's own.
 call(0x36968, game.text)
 patch_one(0x36974, "movs r1, #120")
-patch_one(0x36976, "movs r2, #4")
+patch_one(0x36976, f"movs r2, #{TITLE_Y}")
 call(0x36978, game.draw_text)
 # r0 = height of a line: wipe its value. The map of the layer is at 0x600e000.
 wipevalue = add(f"""
@@ -290,16 +303,30 @@ mixed_colour = add(f"""
     pop {{pc}}
 """)
 call(0x36B46, mixed_colour)
-patch_one(0x36B50, f"movs r1, #{OPTION_X}")
+patch_one(0x36B50, f"movs r1, #{GAME_X}")
 patch_one(0x36B5C, f"movs r7, #{VALUE_X}")
 # Leave out clearing the rest of the row, which would cut into the neighbours.
 patch_one(0x36BDE, "b 0x36c0e")
 for a in range(0x36BE0, 0x36C0E, 2):
     patch_one(a, "mov r8, r8")
-# Number of the last line.
-patch_one(0x36A36, f"cmp r4, #{OPTIONS - 1}")
-for a in [0x36E7E, 0x36EA8]:
-    patch_one(a, f"movs r2, #{OPTIONS - 1}")
+# The screen opens with the lines of the first page.
+patch_one(0x36A36, f"cmp r4, #{OUR_OPTIONS - 1}")
+# Up and Down stay on the page. r0 = address of the selected line -> r1 first, r2 last one
+for a in [0x36E7C, 0x36EA6]:
+    hook(
+        a,
+        f"""
+    ldr r2, [r0]
+    movs r1, #{OUR_OPTIONS}
+    cmp r2, r1
+    movs r2, #{OPTIONS - 1}
+    bhs ours
+    movs r1, #0
+    movs r2, #{OUR_OPTIONS - 1}
+ours:
+    bx lr
+""",
+    )
 optnames = strings(
     [
         "Skip Intro Screens",
@@ -307,18 +334,22 @@ optnames = strings(
         "Animation Speed",
         "Auto Pickup Gems",
         "Enemy HP Bars",
+        "Damage Numbers",
+        "XP Numbers",
         "Rare Drops (blue items)",
     ],
     32,
 )
 optvalues = strings(["On", "Off", "Default", "Fast", "Remove Animations", "High", "Normal"], 20)
-# r0 = line 8 to 13 -> number of its value in optvalues. In the save, 117 is on for
+# Lines 13 to 15 have two bits each in the save, from here on.
+two_bits = data(bytes([4, 6, 2]))
+# r0 = line 8 to 15 -> number of its value in optvalues. In the save, 117 is on for
 # lines 8 and 9, and 120 to 122 are the three speeds. Lines 11 and 12 are bits, where
-# set means off, so that both are off in an empty save. Line 13 has two bits: only the
-# value 2 is Normal, so that an empty save, all set or all clear, means High.
+# set means off, so that both are off in an empty save. Lines 13 to 15 have two bits: only
+# the value 2 is On or Normal, so that an empty save, all set or all clear, means Off and High.
 value_of = add(f"""
     cmp r0, #13
-    beq drops
+    bhs two
     cmp r0, #11
     bhs bits
     ldr r1, ={SAVE_SKIP_INTRO-8}
@@ -346,13 +377,25 @@ bits:
     movs r0, #1
     ands r0, r1
     bx lr
-drops:
+two:
+    ldr r2, ={two_bits-13}
+    ldrb r2, [r2, r0]
     ldr r1, ={SAVE_OPTIONS}
     ldrb r1, [r1]
-    movs r0, #12
-    ands r1, r0
+    lsrs r1, r2
+    movs r2, #3
+    ands r1, r2
+    cmp r0, #15
+    beq drops
+    movs r0, #0
+    cmp r1, #2
+    beq shown
+    movs r0, #1
+shown:
+    bx lr
+drops:
     movs r0, #6
-    cmp r1, #8
+    cmp r1, #2
     beq normal
     movs r0, #5
 normal:
@@ -407,8 +450,142 @@ colour:
     add sp, #4
     pop {{r4, r5, r6, pc}}
 """)
-# L and R do nothing here.
-call(0x36AD8, game.finish_sprites)
+mod_options = string("Mod Options")
+page_hints = strings(["L/R   Mod Options", "L/R   Options"], 32)
+# The last line says what L and R lead to. r0 = 0 or 32 for the open page
+draw_page_hint = add(f"""
+    push {{r4, lr}}
+    sub sp, #4
+    adds r4, r0, #0
+    movs r0, #1
+    movs r1, #{HINT_COLOUR}
+    bl {mixed_colour}
+    movs r0, #1
+    str r0, [sp]
+    ldr r3, ={page_hints}
+    adds r3, r3, r4
+    ldr r0, ={HINT_TILE}
+    movs r1, #120
+    movs r2, #{HINT_Y}
+    bl {game.draw_text}
+    add sp, #4
+    pop {{r4, pc}}
+""")
+hook(
+    0x36A3A,
+    f"""
+    push {{lr}}
+    movs r0, #0
+    bl {draw_page_hint}
+    bl {game.finish_sprites}
+    pop {{pc}}
+""",
+)
+# r0 = selected line: draw its whole page, on an empty layer.
+draw_options = add(f"""
+    push {{r4, r5, r6, lr}}
+    sub sp, #8
+    adds r5, r0, #0
+    movs r0, #20
+    str r0, [sp]
+    movs r0, #0
+    str r0, [sp, #4]
+    movs r0, #3
+    movs r1, #0
+    movs r2, #0
+    movs r3, #30
+    bl {game.clear_tiles}
+    movs r0, #0
+    str r0, [sp]
+    mov r0, sp
+    ldr r1, ={VRAM_TEXT + 32 * TITLE_TILE}
+    ldr r2, ={1 << 24 | 8 * (768 - TITLE_TILE)}
+    svc #12
+    movs r0, #2
+    movs r1, #3
+    bl {mixed_colour}
+    movs r4, #0
+    ldr r3, ={mod_options}
+    cmp r5, #{OUR_OPTIONS}
+    bhs title
+    movs r0, #56
+    bl {game.text}
+    adds r3, r0, #0
+title:
+    movs r0, #1
+    str r0, [sp]
+    movs r0, #{TITLE_TILE}
+    movs r1, #120
+    movs r2, #{TITLE_Y}
+    bl {game.draw_text}
+    movs r4, #0
+    movs r6, #{OUR_OPTIONS - 1}
+    cmp r5, #{OUR_OPTIONS}
+    blo line
+    movs r4, #{OUR_OPTIONS}
+    movs r6, #{OPTIONS - 1}
+line:
+    adds r0, r4, #0
+    adds r1, r5, #0
+    bl {row}
+    adds r4, #1
+    cmp r4, r6
+    bls line
+    movs r0, #0
+    cmp r5, #{OUR_OPTIONS}
+    blo hint
+    movs r0, #32
+hint:
+    bl {draw_page_hint}
+    add sp, #8
+    pop {{r4, r5, r6, pc}}
+""")
+# L or R, and nothing else: the first line of the other page.
+hook(
+    0x36AD8,
+    f"""
+    push {{lr}}
+    ldr r0, ={LOCAL_PLAYER}
+    ldrb r0, [r0]
+    lsls r0, r0, #1
+    ldr r1, ={KEYS_NEW}
+    ldrh r0, [r1, r0]
+    lsls r0, r0, #22
+    lsrs r0, r0, #22
+    beq done
+    lsls r1, r0, #24
+    bne done
+    ldr r1, ={MENU_ROW}
+    ldr r2, [r1]
+    movs r0, #0
+    cmp r2, #{OUR_OPTIONS}
+    bhs change
+    movs r0, #{OUR_OPTIONS}
+change:
+    str r0, [r1]
+    bl {draw_options}
+    movs r0, #2
+    bl {game.play_sound}
+done:
+    ldr r0, ={HINT_WHITE}
+    ldr r1, =0x7fff
+    strh r1, [r0]
+    bl {game.finish_sprites}
+    pop {{pc}}
+""",
+)
+# Closing the screen: put the dark blue back, from the game's copy of all colours.
+wrap(
+    0x36F12,
+    game.stop_effects,
+    before=f"""
+    ldr r0, ={COLOURS}
+    ldr r0, [r0]
+    ldrh r0, [r0, #{HINT_WHITE - BG_COLOURS}]
+    ldr r1, ={HINT_WHITE}
+    strh r0, [r1]
+""",
+)
 # Everywhere the game draws a line.
 for a in [0x36A2C, 0x36E3A, 0x36EB8, 0x36EC0]:
     call(a, row)
@@ -429,28 +606,43 @@ toggle:
     cmp r3, #11
     blo bytes
     cmp r3, #13
-    beq drops
-    // the two before the last are bits
+    bhs two
+    // lines 11 and 12 are bits
     subs r0, #10
     ldr r1, ={SAVE_OPTIONS}
     ldrb r2, [r1]
     eors r0, r2
     b store
-drops:
-    // 2 in bits 2 and 3 becomes 3, all else 2
-    ldr r1, ={SAVE_OPTIONS}
-    ldrb r2, [r1]
-    movs r0, #12
-    ands r0, r2
-    cmp r0, #8
-    beq high
-    bics r2, r0
-    movs r0, #8
+two:
+    // Of the two bits, 2 becomes 1 for Rare Drops and 3 for the others. All else becomes 2.
+    push {{r4}}
+    ldr r1, ={two_bits-13}
+    ldrb r1, [r1, r3]
+    ldr r4, ={SAVE_OPTIONS}
+    ldrb r2, [r4]
+    adds r0, r2, #0
+    lsrs r0, r1
+    lsls r0, r0, #30
+    lsrs r0, r0, #30
+    cmp r0, #2
+    beq was2
+    movs r0, #2
     b joined
-high:
-    movs r0, #4
+was2:
+    movs r0, #3
+    cmp r3, #15
+    bne joined
+    movs r0, #1
 joined:
+    lsls r0, r1
+    push {{r3}}
+    movs r3, #3
+    lsls r3, r1
+    bics r2, r3
+    pop {{r3}}
     orrs r0, r2
+    adds r1, r4, #0
+    pop {{r4}}
     b store
 bytes:
     ldr r1, ={SAVE_SKIP_INTRO-8}

@@ -5,7 +5,7 @@ on its own. Everything picked up while the text is on the screen is added up, an
 time it stays for another 1.5 seconds. In link play every player sees only his own.
 """
 
-SHOWN_FOR = 45  # steps of the game, 30 per second
+SHOWN_FOR = XP_STEPS  # steps of the game, 30 per second
 FIRST_CELL = VRAM_HUD + 0x2800 + 64 * 19 + 2 * 3  # the bar: 24 cells from column 3, line 19
 # The game draws a name from tile 16 on, one tile for each cell. Ours use the tile before
 # that, 15 for the first cell, so both can show and it is easy to see whose a cell is.
@@ -53,7 +53,7 @@ done:
     pop {{pc}}
 """,
 )
-# A new level starts without it.
+# A new level starts without it, and without the number of xp.py.
 wrap(
     0x31D00,
     game.setup_bars,
@@ -61,6 +61,8 @@ wrap(
     ldr r2, ={GEMS_SHOWN}
     movs r3, #0
     str r3, [r2]
+    ldr r2, ={XP_NUMBER}
+    strb r3, [r2, #4]
 """,
 )
 one_gem, more_gems = string(" Gem"), string(" Gems")
