@@ -125,6 +125,7 @@ addresses(
 # --- sound.py frees this in the middle of the game's fast memory
 addresses(
     DAMAGE_NUMBERS=0x3000740,  # 8 of 12 bytes, see damage.py
+    XP_NUMBER=0x30007A0,  # how much, and at +4 how many steps it still shows
 )
 
 # --- the save file. saves.py has the full layout
@@ -132,8 +133,8 @@ addresses(
     SAVE=0xE000000,
     SAVE_SLOTS=0xE000040,
     # bit 0 Auto Pickup Gems off, bit 1 Enemy HP Bars off, bits 2 and 3 the value 2 when
-    # Rare Drops is Normal, bits 4 and 5 the value 2 when Damage Numbers is on. An empty
-    # save has all bits set or none, which is High and off.
+    # Rare Drops is Normal, bits 4 and 5 the value 2 when Damage Numbers is on, bits 6 and
+    # 7 the same for XP Numbers. An empty save has all bits set or none: High, and off.
     SAVE_OPTIONS=0xE004000,
     SAVE_SKIP_INTRO=0xE004001,  # 117 on
     SAVE_AUTOSAVE_ON=0xE004002,  # 117 on

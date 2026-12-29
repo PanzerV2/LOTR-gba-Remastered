@@ -209,13 +209,13 @@ original:
 )
 # --- The Options screen has two pages, and L and R switch between them. The first has
 # the 8 lines of the game, 0 to 7. The second has ours: 8 Skip Intro Screens, 9 Auto
-# Save, 10 Animation Speed, 11 Auto Pickup Gems, 12 Enemy HP Bars, 13 Damage Numbers
-# and 14 Rare Drops. The selected line tells which page is open.
+# Save, 10 Animation Speed, 11 Auto Pickup Gems, 12 Enemy HP Bars, 13 Damage Numbers,
+# 14 XP Numbers and 15 Rare Drops. The selected line tells which page is open.
 #
 # Most lines do not start on a row of tiles, so neighbours can share tiles. Text is
 # therefore mixed into what is there, and only the pixels of the old value are
 # wiped. Every line has tiles of its own, so it can be drawn again at any time.
-OPTIONS = 15
+OPTIONS = 16
 OUR_OPTIONS = 8  # the first of ours
 GAME_X, OPTION_X, VALUE_X = 64, 24, 152
 TITLE_Y, FIRST_LINE_Y, LINE_HEIGHT, HINT_Y = 8, 28, 14, 146
@@ -225,7 +225,7 @@ TITLE_TILE, HINT_TILE = 226, 262
 HINT_COLOUR = 13
 HINT_WHITE = BG_COLOURS + 2 * (HINT_COLOUR + 1)
 # How many tiles the longest name and value of a line are wide, in any language.
-option_widths = [11, 12, 14, 12, 12, 16, 11, 8, 14, 18, 22, 16, 17, 21, 21]
+option_widths = [11, 12, 14, 12, 12, 16, 11, 8, 14, 18, 22, 16, 17, 21, 21, 21]
 option_ys, option_tiles = [], []
 for number, width in enumerate(option_widths):
     if number in (0, OUR_OPTIONS):
@@ -335,20 +335,21 @@ optnames = strings(
         "Auto Pickup Gems",
         "Enemy HP Bars",
         "Damage Numbers",
+        "XP Numbers",
         "Rare Drops (blue items)",
     ],
     32,
 )
 optvalues = strings(["On", "Off", "Default", "Fast", "Remove Animations", "High", "Normal"], 20)
-# r0 = line 8 to 14 -> number of its value in optvalues. In the save, 117 is on for
+# Lines 13 to 15 have two bits each in the save, from here on.
+two_bits = data(bytes([4, 6, 2]))
+# r0 = line 8 to 15 -> number of its value in optvalues. In the save, 117 is on for
 # lines 8 and 9, and 120 to 122 are the three speeds. Lines 11 and 12 are bits, where
-# set means off, so that both are off in an empty save. Lines 13 and 14 have two bits: only
+# set means off, so that both are off in an empty save. Lines 13 to 15 have two bits: only
 # the value 2 is On or Normal, so that an empty save, all set or all clear, means Off and High.
 value_of = add(f"""
-    cmp r0, #14
-    beq drops
     cmp r0, #13
-    beq damage
+    bhs two
     cmp r0, #11
     bhs bits
     ldr r1, ={SAVE_SKIP_INTRO-8}
@@ -376,27 +377,28 @@ bits:
     movs r0, #1
     ands r0, r1
     bx lr
-drops:
+two:
+    ldr r2, ={two_bits-13}
+    ldrb r2, [r2, r0]
     ldr r1, ={SAVE_OPTIONS}
     ldrb r1, [r1]
-    movs r0, #12
-    ands r1, r0
-    movs r0, #6
-    cmp r1, #8
-    beq normal
-    movs r0, #5
-normal:
-    bx lr
-damage:
-    ldr r1, ={SAVE_OPTIONS}
-    ldrb r1, [r1]
-    movs r0, #48
-    ands r1, r0
+    lsrs r1, r2
+    movs r2, #3
+    ands r1, r2
+    cmp r0, #15
+    beq drops
     movs r0, #0
-    cmp r1, #32
+    cmp r1, #2
     beq shown
     movs r0, #1
 shown:
+    bx lr
+drops:
+    movs r0, #6
+    cmp r1, #2
+    beq normal
+    movs r0, #5
+normal:
     bx lr
 """)
 # r0 = line, r1 = selected line: draw it.
@@ -603,45 +605,44 @@ toggle:
     adds r3, r0, #0
     cmp r3, #11
     blo bytes
-    cmp r3, #14
-    beq drops
     cmp r3, #13
-    beq damage
+    bhs two
     // lines 11 and 12 are bits
     subs r0, #10
     ldr r1, ={SAVE_OPTIONS}
     ldrb r2, [r1]
     eors r0, r2
     b store
-damage:
-    // 2 in bits 4 and 5 becomes 3, all else 2
-    ldr r1, ={SAVE_OPTIONS}
-    ldrb r2, [r1]
-    movs r0, #48
-    ands r0, r2
-    bics r2, r0
-    cmp r0, #32
-    beq hide
-    movs r0, #32
+two:
+    // Of the two bits, 2 becomes 1 for Rare Drops and 3 for the others. All else becomes 2.
+    push {{r4}}
+    ldr r1, ={two_bits-13}
+    ldrb r1, [r1, r3]
+    ldr r4, ={SAVE_OPTIONS}
+    ldrb r2, [r4]
+    adds r0, r2, #0
+    lsrs r0, r1
+    lsls r0, r0, #30
+    lsrs r0, r0, #30
+    cmp r0, #2
+    beq was2
+    movs r0, #2
     b joined
-hide:
-    movs r0, #48
-    b joined
-drops:
-    // the same for bits 2 and 3
-    ldr r1, ={SAVE_OPTIONS}
-    ldrb r2, [r1]
-    movs r0, #12
-    ands r0, r2
-    cmp r0, #8
-    beq high
-    bics r2, r0
-    movs r0, #8
-    b joined
-high:
-    movs r0, #4
+was2:
+    movs r0, #3
+    cmp r3, #15
+    bne joined
+    movs r0, #1
 joined:
+    lsls r0, r1
+    push {{r3}}
+    movs r3, #3
+    lsls r3, r1
+    bics r2, r3
+    pop {{r3}}
     orrs r0, r2
+    adds r1, r4, #0
+    pop {{r4}}
     b store
 bytes:
     ldr r1, ={SAVE_SKIP_INTRO-8}

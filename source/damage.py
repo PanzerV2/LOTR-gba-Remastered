@@ -49,7 +49,7 @@ def digit(number, colours):
 
 swap_area()
 digit_tiles = data(b"".join(digit(n, c) for c in (WHITE, CRITICAL) for n in range(10)))
-FIRST_TILE, TILES = 960, 40  # the health bars follow
+FIRST_TILE, TILES = XP_TILE + 4, 40  # the health bars follow
 # r0 = enemy, r1 = damage, r2 = not 0 when critical. Keeps every register.
 count_damage = add(f"""
     push {{r0, r1, r2, r3, r4, r5, r6, r7, lr}}
@@ -110,26 +110,41 @@ fits:
 out:
     pop {{r0, r1, r2, r3, r4, r5, r6, r7, pc}}
 """)
-# At every step, once the sprites and the health bars are ready. [sp] x and [sp, 4] y of
-# the next digit, 8 to 10 the digits, 11 how many, 12 the tile of a 0.
+# At every step, once the sprites and the health bars are ready: these numbers and the one
+# of xp.py. [sp] x and [sp, 4] y of the next digit, 8 to 10 the digits, 11 how many, 12 the
+# tile of a 0, 16 not 0 when there are damage numbers.
 draw_damage = add(f"""
     push {{r4, r5, r6, r7, lr}}
     sub sp, #20
     ldr r0, ={SCREEN}
     ldr r0, [r0]
-    cmp r0, #1
-    bne leave
-    // Is there any?
     ldr r4, ={DAMAGE_NUMBERS}
     movs r1, #{NUMBERS}
     movs r2, #0
+    cmp r0, #1
+    beq any
+    cmp r0, #5
+    bne leave
+    // The main menu: whatever still showed belongs to another game now.
+forget:
+    strb r2, [r4, #10]
+    adds r4, #{SIZE}
+    subs r1, #1
+    bne forget
+    ldr r4, ={XP_NUMBER}
+    strb r2, [r4, #4]
+    b leave
+    // Is there any?
 any:
     ldrb r0, [r4, #10]
     orrs r2, r0
     adds r4, #{SIZE}
     subs r1, #1
     bne any
-    cmp r2, #0
+    str r2, [sp, #16]
+    ldr r4, ={XP_NUMBER}
+    ldrb r0, [r4, #4]
+    orrs r2, r0
     bne some
 leave:
     b out
@@ -148,7 +163,7 @@ sprite:
     ldrh r3, [r0, #4]
     lsls r3, r3, #22
     lsrs r3, r3, #22
-    ldr r4, ={FIRST_TILE-128}
+    ldr r4, ={XP_TILE-128}
     cmp r3, r4
     blo clear
     ldr r4, ={FIRST_TILE+TILES}
@@ -166,23 +181,30 @@ sprite:
     lsls r4, r4, #1
 small:
     adds r3, r3, r4
-    ldr r4, ={FIRST_TILE}
+    ldr r4, ={XP_TILE}
     cmp r3, r4
     bhi busy
 clear:
     adds r0, #8
     subs r1, #1
     bne sprite
+    ldr r0, [sp, #16]
+    cmp r0, #0
+    beq only_xp
     ldr r0, ={digit_tiles}
     ldr r1, ={VRAM_SPRITES + 32 * FIRST_TILE}
     ldr r2, ={8 * TILES}
     svc #12  // the console's own fast copy
+only_xp:
     ldr r0, =1016
     adds r7, r7, r0
     b start
 busy:
     movs r7, #0
 start:
+    adds r0, r7, #0
+    bl {draw_xp}
+    adds r7, r0, #0
     ldr r5, ={DAMAGE_NUMBERS}
     movs r6, #{NUMBERS}
 number:

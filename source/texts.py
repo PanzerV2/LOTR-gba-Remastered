@@ -201,6 +201,12 @@ WORDS = {
         "Numeri dei danni",
         "Números de daño",
     ),
+    "XP Numbers": (
+        "Exp. affichée",
+        "EP-Zahlen",
+        "Numeri di Esp.",
+        "Números de Exp.",
+    ),
     "Rare Drops (blue items)": (
         "Butin rare (objets bleus)",
         "Seltene Beute (blau)",
@@ -549,7 +555,7 @@ GUIDE["en"] = [
         "Auto Pickup Gems: picks them up, shows how many.",
         "Enemy HP Bars: health bars above enemies.",
         "Damage Numbers: how hard you hit. Off by default.",
-        "Rare Drops (blue items): see after Loot.",
+        "XP Numbers: XP you gain, in the vial. Off as well.",
         "Press L/R in Options. They apply to all heroes.",
     ],
     [
@@ -736,7 +742,7 @@ GUIDE["fr"] = [
         "Ramassage auto gemmes : les prend, montre combien.",
         "Barres de vie ennemies : au-dessus d'eux.",
         "Dégâts affichés : leur force. Au départ Sans.",
-        "Butin rare (objets bleus) : voir après Butin.",
+        "Exp. affichée : le gain, dans la fiole. Sans aussi.",
         "L/R dans Options. Valent pour tous les héros.",
     ],
     [
@@ -923,7 +929,7 @@ GUIDE["de"] = [
         "Juwelen autom. sammeln: hebt auf, zeigt wie viele.",
         "TP-Balken der Gegner: zeigt ihre TP über ihnen.",
         "Schadenszahlen: wie stark du triffst. Anfangs Aus.",
-        "Seltene Beute (blau): siehe nach Beute.",
+        "EP-Zahlen: gewonnene EP, im Fläschchen. Auch Aus.",
         "L/R in Optionen. Gilt für alle Helden.",
     ],
     [
@@ -1110,7 +1116,7 @@ GUIDE["it"] = [
         "Raccolta auto gemme: le prende e mostra quante.",
         "Barre vita nemici: la vita sopra i nemici.",
         "Numeri dei danni: la loro forza. All'inizio No.",
-        "Bottino raro (oggetti blu): vedi dopo Bottino.",
+        "Numeri di Esp.: quella ottenuta. Anche questo No.",
         "L/R in Opzioni. Valgono per tutti gli eroi.",
     ],
     [
@@ -1297,7 +1303,7 @@ GUIDE["es"] = [
         "Recoger gemas auto: las recoge y muestra cuántas.",
         "Barras de vida enemigas: su vida sobre ellos.",
         "Números de daño: su fuerza. Al inicio en No.",
-        "Botín raro (obj. azules): ver tras Botín.",
+        "Números de Exp.: la que ganas. También en No.",
         "L/R en Opciones. Valen para todos los héroes.",
     ],
     [
