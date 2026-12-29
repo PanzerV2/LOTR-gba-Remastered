@@ -14,7 +14,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Bug fixes:** many bugs of the original game are fixed, most of them thanks to TheKidPunisher and Ïgni. See [Bug fixes](#9-bug-fixes)
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
 - **Multiplayer:** the map, item locks and auto pickup gems work there too. See [Multiplayer](#multiplayer)
-- **New options:** enemy HP bars, auto pickup gems, rare drops, faster menus and skip intro
+- **New options:** enemy HP bars, damage numbers, auto pickup gems, rare drops, faster menus and skip intro
 - **Faster sound mixing:** the same sound with less work for the processor, so big fights slow down less. See [Sound optimization](#10-sound-optimization)
 - **Safer saves:** safety copies, and a warning when you use an older save
 - **All new texts in five languages:** English, French, German, Italian and Spanish (they are all machine translated)
@@ -271,6 +271,7 @@ These settings apply to all heroes.
 | Animation Speed | How fast menus open and close. The speed of the game itself does not change. |
 | Auto Pickup Gems | Automatically picks up nearby gems for you. Other loot stays on the ground. |
 | Enemy HP Bars | Shows health bar above enemies. |
+| Damage Numbers | Shows how much damage you do, above the enemy. White is a normal hit, orange a critical one. Off by default. |
 | Rare Drops (blue items) | High (default): rare items drop more often. Normal: as rare as in the original game. It covers items with a blue name, like Sting, and backpack items with a red name, like Celeborn's Phial. Always High in multiplayer. |
 
 Animation Speed has three choices:
