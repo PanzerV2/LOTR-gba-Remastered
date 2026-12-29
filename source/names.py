@@ -54,7 +54,8 @@ addresses(
     BACKPACK=0x3003C5C,
     GEMS=0x3003D84,  # 2 bytes
     STASH_SHOWN=0x3003C7C,  # the stash page on the screen, 9 items
-    HERO_LEVEL=0x3003D9C,  # the hero's number at +3
+    HERO_LEVEL=0x3003D9C,
+    HERO_NUMBER=0x3003D9F,
     PLAYERS=0x3003F58,
     LOCAL_PLAYER=0x3003F59,  # in link play: 0 or 1, whose console this is
     LANGUAGE=0x300215C,  # 0 English, 1 French, 2 German, 3 Italian, 4 Spanish
@@ -81,6 +82,8 @@ addresses(
     SLOT_RECORDS=0x3005630,  # the four heroes on the save screen, 112 bytes each
     SAVE_HEAD=0x30057F0,  # the first 64 bytes of the save
     STASH_FIRST_PAGE=0x30057F8,
+    SAVE_UNLOCKED=0x300581C,  # what has been unlocked, 8 to 13 the finished campaigns
+    SAVE_DIFFICULTY=0x3005820,  # 0x20 Hard, 0x40 Grueling, and other settings
     LAST_SLOT=0x3005834,
 )
 
@@ -120,6 +123,8 @@ addresses(
     GEMS_CHANGED=0x3007947,  # 1 it has to be drawn again
     # Move Item to the other backpack, see movebag.py
     ITEM_IN_HAND=0x3007948,  # its square, 8 to 15, +16 when that is in backpack 2, or 0
+    # Bonus Maps and link play, see bonusmaps.py
+    CAMPAIGN_DIFFICULTY=0x3007949,  # 128 + that of the campaign, 0 to 2, or 0
 )
 
 # --- sound.py frees this in the middle of the game's fast memory
@@ -151,6 +156,8 @@ addresses(
     STASH_BACKUP=0xE006000,
     SAFETY_COPY=0xE006200,
 )
+
+LEVELS = 130
 
 # --- in the game file
 addresses(

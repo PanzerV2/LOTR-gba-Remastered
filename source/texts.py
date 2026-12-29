@@ -369,6 +369,36 @@ BONUS_HINTS = {
     ],
 }
 
+# Why a campaign path is locked, below its name: his own path before the first level is
+# done, the path of another hero, and for Sam and Smeagol.
+PATH_HINTS = {
+    "en": [
+        ["Play it in", "the campaign", "first."],
+        ["Finish this", "hero's own", "campaign."],
+        ["Finish the", "game with", "Frodo first."],
+    ],
+    "fr": [
+        ["Jouez-le", "d'abord dans", "sa campagne."],
+        ["Finissez", "d'abord sa", "campagne."],
+        ["Finissez", "d'abord avec", "Frodon."],
+    ],
+    "de": [
+        ["Spiele ihn", "zuerst in der", "Kampagne."],
+        ["Beende zuerst", "die eigene", "Kampagne."],
+        ["Beende das", "Spiel zuerst", "mit Frodo."],
+    ],
+    "it": [
+        ["Prima giocalo", "nella sua", "campagna."],
+        ["Prima finisci", "la sua", "campagna."],
+        ["Prima finisci", "il gioco", "con Frodo."],
+    ],
+    "es": [
+        ["Primero", "juégalo en", "su campaña."],
+        ["Primero", "termina su", "campaña."],
+        ["Primero", "termina con", "Frodo."],
+    ],
+}
+
 # The first screen when the save comes from another version. A title, three pairs of
 # lines and the question. Then what shows after a no.
 OLD_SAVE_QUESTION = {
@@ -584,6 +614,15 @@ GUIDE["en"] = [
         "The same hero can find them more than once.",
     ],
     [
+        "Campaign in Bonus Maps",
+        "Play the campaign levels again, any difficulty.",
+        "A place opens for a hero once he has done it.",
+        "After finishing the campaign, all paths are open.",
+        "XP, gems and items you find there are kept.",
+        "The real campaign stays where it was, and so",
+        "does its difficulty.",
+    ],
+    [
         "Sam and Bonus Maps",
         "Sam can be played without a link cable.",
         "In Bonus Maps, choose an empty slot and",
@@ -769,6 +808,15 @@ GUIDE["fr"] = [
         "Ce sont les objets au nom bleu, comme Dard,",
         "ou rouge, comme la Fiole de Celeborn.",
         "Un même héros peut les trouver plusieurs fois.",
+    ],
+    [
+        "Campagne en Cartes bonus",
+        "Rejouez la campagne, dans la difficulté choisie.",
+        "Un lieu s'ouvre quand ce héros l'a terminé.",
+        "Campagne finie : tous les chemins sont ouverts.",
+        "Le héros garde l'exp., les gemmes et les objets.",
+        "La vraie campagne reste où elle était,",
+        "avec sa difficulté.",
     ],
     [
         "Sam et Cartes bonus",
@@ -958,6 +1006,15 @@ GUIDE["de"] = [
         "Ein Held kann sie mehrmals finden.",
     ],
     [
+        "Kampagne in Bonuskarten",
+        "Spiele die Levels der Kampagne noch einmal.",
+        "Ein Ort öffnet sich, wenn der Held ihn schafft.",
+        "Nach der ganzen Kampagne sind alle Wege offen.",
+        "EP, Juwelen und Gegenstände behält der Held.",
+        "Die echte Kampagne bleibt, wo sie war,",
+        "auch ihr Schwierigkeitsgrad.",
+    ],
+    [
         "Sam und Bonuskarten",
         "Sam ist ohne Link-Kabel spielbar.",
         "Wähle in Bonuskarten einen leeren Platz und",
@@ -1145,6 +1202,15 @@ GUIDE["it"] = [
         "Lo stesso eroe può trovarli più volte.",
     ],
     [
+        "Campagna in Mappe bonus",
+        "Rigioca la campagna, con la difficoltà che vuoi.",
+        "Un luogo si apre quando l'eroe l'ha completato.",
+        "Finita la campagna, tutte le vie sono aperte.",
+        "L'eroe conserva Esp., gemme e oggetti.",
+        "La vera campagna resta dov'era,",
+        "con la sua difficoltà.",
+    ],
+    [
         "Sam e Mappe bonus",
         "Sam è giocabile senza cavo link.",
         "In Mappe bonus scegli un posto vuoto e",
@@ -1330,6 +1396,15 @@ GUIDE["es"] = [
         "Son los de nombre azul, como Dardo,",
         "o rojo, como Vial de Celeborn.",
         "El mismo héroe puede hallarlos varias veces.",
+    ],
+    [
+        "Campaña en Mapas bonus",
+        "Rejuega la campaña, con la dificultad que quieras.",
+        "Un lugar se abre cuando el héroe lo ha superado.",
+        "Acabada la campaña, todos los caminos se abren.",
+        "El héroe conserva la Exp., las gemas y objetos.",
+        "La campaña real sigue donde estaba,",
+        "con su dificultad.",
     ],
     [
         "Sam y Mapas bonus",

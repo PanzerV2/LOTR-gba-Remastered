@@ -33,6 +33,7 @@ the size of anything, moves everything that follows it.
     speed      Animation Speed
     warning    the question before a save of another version is used
     bugfixes   bugs of the original game: fights, items, skills, prices, texts
+    bonusmaps  the campaign paths on the Bonus Maps screen, and the difficulty there
     idle       letting the processor sleep
     sound      mixing the sound with less work
 
@@ -167,15 +168,6 @@ drawhint = add(f"""
     push {{r4, r5, r6, r7, lr}}
     sub sp, #8
     adds r4, r3, #0
-    movs r0, #8
-    str r0, [sp]
-    movs r0, #0
-    str r0, [sp, #4]
-    movs r0, #2
-    movs r1, #20
-    movs r2, #3
-    movs r3, #10
-    bl {game.clear_tiles}
     movs r0, #1
     str r0, [sp]
     movs r5, #24
@@ -205,6 +197,9 @@ for address in [0x134FE, 0x35112]:
     call(address, gethint)
 for address in [0x1351A, 0x3512E]:
     call(address, drawhint)
+# Going to another map wipes 7 rows of tiles. A hint needs one more.
+for address in [0x13316, 0x3500E]:
+    patch_one(address, "movs r0, #8")
 # --- Auto Pickup Gems. Objects of kind 13 and 14 lie on the ground, and those with 15 in
 # the low four bits are gems. In link play both games work out who picks up what, so each
 # has to know the setting of the other player. It travels with his buttons: a console sends
@@ -456,6 +451,7 @@ for part in (
     "speed",
     "warning",
     "bugfixes",
+    "bonusmaps",
     "idle",
     "sound",
 ):

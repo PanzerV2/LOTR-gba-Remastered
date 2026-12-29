@@ -13,6 +13,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Better loot:** rare items drop more often (you can turn this off), and loot stays on the ground 5 minutes (original is 1 minute)
 - **Bug fixes:** many bugs of the original game are fixed, most of them thanks to TheKidPunisher and Ïgni. See [Bug fixes](#9-bug-fixes)
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
+- **Play the campaign again:** Bonus Maps also has the campaign levels, with the difficulty you choose. See [Campaign in Bonus Maps](#campaign-in-bonus-maps)
 - **Multiplayer:** the map, item locks and auto pickup gems work there too. See [Multiplayer](#multiplayer)
 - **New options:** enemy HP bars, damage numbers, XP numbers, auto pickup gems, rare drops, faster menus and skip intro
 - **Faster sound mixing:** the same sound with less work for the processor, so big fights slow down less. See [Sound optimization](#10-sound-optimization)
@@ -315,6 +316,20 @@ Animation Speed has three choices:
 
 - CPU optimization: in the original game, the processor never rests, even when it has nothing to do. Now it sleeps in the tiny pauses before each new frame. For example, it can sleep while you read a menu or stand in a quiet area, and little or not at all in a big fight. The game runs at the same speed and should use less battery. This is very difficult to test, but nothing should be affected or broken by this.
 
+### Campaign in Bonus Maps
+
+In the original, only multiplayer lets you choose where in the campaign to play. Now you can do it alone too. Open Bonus Maps and choose a hero. The four Bonus Maps are above, and the four campaign paths below.
+
+| Choose a path, a place and a difficulty | A path that is still locked |
+|:---:|:---:|
+| ![Eight cards, with Minas Tirith selected and its five places on the right](screenshots/bonus-maps-campaign.png) | ![Mt Doom, locked: finish this hero's own campaign](screenshots/bonus-maps-locked-path.png) |
+
+- Each path has five places to start from. You play on from there, level after level.
+- A place opens for a hero once he has done the level where it starts, on his own path.
+- When a hero has finished the campaign, he can go to any place of any path. The game remembers this for each hero, not for each save slot. Finishing a Bonus Map counts too, as in the original.
+- Sam and Smeagol have no campaign. For them, all paths open once Frodo has finished his.
+- Your hero keeps the XP, gems and items he finds. His real campaign stays where it was, and so does its difficulty.
+
 ### Multiplayer
 
 Both players need this same version of the game, the same .gba file. With different versions, the two games would stop matching, so the game checks it while you choose your heroes. If the other player has another version or the original game, a message tells you, and B takes both players back to the title screen.
@@ -377,6 +392,7 @@ The ones marked with \* were other bugs found while checking that list and compa
 - Bonuses to spirit regeneration did almost nothing.
 - The stats screen shows the real limit of 75% for Dodge and Shield Block.
 - Unspent attribute points went back to 0 after 255. Now they stop at 255. \*
+- Choosing Hard or Grueling in Bonus Maps or multiplayer, and then saving, changed the difficulty of your campaign too. \*
 - In multiplayer, the two games could disagree about which skill a player had selected. A herb or skill then worked on only one of them. \*
 - In multiplayer, an item you gave to the other player could disappear when he took something from the stash at the same moment. \*
 
