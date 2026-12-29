@@ -29,6 +29,7 @@ def addresses(**names):
 
 # --- the game's memory
 addresses(
+    COLOURS=0x3001AC0,  # address of the game's copy of the background colours
     TEXT_LAYOUT=0x3001B6C,  # address of the layout of the layer that text goes to
     TEXT_COLOUR=0x3001B5C,
     SHOP_CURSOR=0x3001C90,  # the cursor's object in a shop, its square at +98

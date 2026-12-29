@@ -260,9 +260,11 @@ Deleting a save does not clear your artifacts unless all 72 slots are empty. Thi
 
 ## 7. Options
 
-These settings apply to all heroes.
+Options has two pages. Press L or R to switch between them. The first page has the original options, and the second has the mod options, which apply to all heroes.
 
-![Options, with the six new lines at the bottom](screenshots/options-with-rare-drops.png)
+| Page 1: Options | Page 2: Mod Options |
+|:---:|:---:|
+| ![The eight original options](screenshots/options-page-1.png) | ![The seven mod options](screenshots/options-page-2.png) |
 
 | Setting | What it does |
 |---|---|

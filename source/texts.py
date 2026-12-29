@@ -152,6 +152,14 @@ WORDS = {
     "L: zoom out": ("L : zoom -", "L: Zoom -", "L: zoom -", "L: zoom -"),
     "D-pad: move": ("Croix : bouger", "Kreuz: bewegen", "Croce: sposta", "Cruz: mover"),
     # options
+    "Mod Options": ("Options du mod", "Mod-Optionen", "Opzioni mod", "Opciones del mod"),
+    "L/R   Mod Options": (
+        "L/R   Options du mod",
+        "L/R   Mod-Optionen",
+        "L/R   Opzioni mod",
+        "L/R   Opciones del mod",
+    ),
+    "L/R   Options": ("L/R   Options", "L/R   Optionen", "L/R   Opzioni", "L/R   Opciones"),
     "Skip Intro Screens": (
         "Saut de l'intro",
         "Intro auslassen",
@@ -542,7 +550,7 @@ GUIDE["en"] = [
         "Enemy HP Bars: health bars above enemies.",
         "Damage Numbers: how hard you hit. Off by default.",
         "Rare Drops (blue items): see after Loot.",
-        "These settings apply to all heroes.",
+        "Press L/R in Options. They apply to all heroes.",
     ],
     [
         "Animation Speed",
@@ -729,7 +737,7 @@ GUIDE["fr"] = [
         "Barres de vie ennemies : au-dessus d'eux.",
         "Dégâts affichés : leur force. Au départ Sans.",
         "Butin rare (objets bleus) : voir après Butin.",
-        "Ces réglages valent pour tous les héros.",
+        "L/R dans Options. Valent pour tous les héros.",
     ],
     [
         "Vitesse anim.",
@@ -916,7 +924,7 @@ GUIDE["de"] = [
         "TP-Balken der Gegner: zeigt ihre TP über ihnen.",
         "Schadenszahlen: wie stark du triffst. Anfangs Aus.",
         "Seltene Beute (blau): siehe nach Beute.",
-        "Das alles gilt für alle Helden.",
+        "L/R in Optionen. Gilt für alle Helden.",
     ],
     [
         "Animationstempo",
@@ -1103,7 +1111,7 @@ GUIDE["it"] = [
         "Barre vita nemici: la vita sopra i nemici.",
         "Numeri dei danni: la loro forza. All'inizio No.",
         "Bottino raro (oggetti blu): vedi dopo Bottino.",
-        "Valgono per tutti gli eroi.",
+        "L/R in Opzioni. Valgono per tutti gli eroi.",
     ],
     [
         "Velocità animaz.",
@@ -1290,7 +1298,7 @@ GUIDE["es"] = [
         "Barras de vida enemigas: su vida sobre ellos.",
         "Números de daño: su fuerza. Al inicio en No.",
         "Botín raro (obj. azules): ver tras Botín.",
-        "Valen para todos los héroes.",
+        "L/R en Opciones. Valen para todos los héroes.",
     ],
     [
         "Vel. animación",
