@@ -668,7 +668,7 @@ GUIDE["en"] = [
     [
         "Bug fixes: fights",
         "With strong armor, a hit costs 1 health, not 5.",
-        "Armor below zero now counts as it should.",
+        "Enemies your companions defeat give full XP.",
         "Changing weapons no longer adds extra damage.",
         "When a weapon breaks, you lose nothing else.",
         "After level 50 comes 51, not 52.",
@@ -873,7 +873,7 @@ GUIDE["fr"] = [
     [
         "Bugs corrigés : combats",
         "Forte armure : un coup ôte 1 point de vie, pas 5.",
-        "Une armure sous zéro compte comme il faut.",
+        "Un ennemi vaincu par un compagnon : toute l'exp.",
         "Changer d'arme n'ajoute plus de dégâts.",
         "Une arme se brise ? Vous ne perdez rien d'autre.",
         "Après le niveau 50 vient le 51, pas le 52.",
@@ -1078,7 +1078,7 @@ GUIDE["de"] = [
     [
         "Behobene Fehler: Kampf",
         "Starke Rüstung: Ein Treffer kostet 1 TP, nicht 5.",
-        "Rüstung unter null zählt nun richtig.",
+        "Besiegt ein Begleiter Feinde, gibt es volle EP.",
         "Waffenwechsel gibt keinen Extraschaden mehr.",
         "Zerbricht eine Waffe, verlierst du sonst nichts.",
         "Nach Stufe 50 kommt 51, nicht 52.",
@@ -1283,7 +1283,7 @@ GUIDE["it"] = [
     [
         "Errori corretti: lotta",
         "Con molta armatura un colpo toglie 1 vita, non 5.",
-        "L'armatura sotto zero ora conta bene.",
+        "I nemici vinti dai compagni danno tutta l'Esp.",
         "Cambiare arma non aggiunge più danno.",
         "Se un'arma si rompe, non perdi altro.",
         "Dopo il livello 50 viene il 51, non il 52.",
@@ -1488,7 +1488,7 @@ GUIDE["es"] = [
     [
         "Errores corregidos: lucha",
         "Con mucha armadura, un golpe quita 1 vida, no 5.",
-        "La armadura bajo cero ya cuenta bien.",
+        "Si un compañero vence, ganas toda la Exp.",
         "Cambiar de arma ya no suma daño extra.",
         "Si un arma se rompe, no pierdes nada más.",
         "Tras el nivel 50 viene el 51, no el 52.",

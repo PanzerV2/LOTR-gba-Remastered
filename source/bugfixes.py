@@ -64,6 +64,13 @@ change(0x62998, [1, 0, 0, 0], struct.pack("<I", 131073))
 patch_one(0x10650, "cmp r0, #50")
 patch_one(0x27E12, "cmp r0, #50")
 
+# A companion who defeats an enemy gave half of the experience, and the arrows of Legolas
+# none: the arrow was asked whether it follows the hero, not the one who shot it. (ours)
+# Now all of them give as much as the hero himself, with the same bonuses. It is a choice,
+# only the arrows were a mistake.
+patch_one(0x16424, "adds r0, r1, #0")
+patch_one(0x11A42, "b 0x11a68")
+
 # --- Attribute points. The number still to spend is a single byte, and past 255 it started
 # again at 0. Stop there instead: after 500 enemies, a new level or a reward in a level.
 for address, more, then in (

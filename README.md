@@ -349,6 +349,7 @@ After the difficulty, you choose who comes with you. This works for the campaign
 - Your choice stays for the next levels too, until you go back to the main menu. The real campaign always has its usual companions.
 - The story and its texts do not change. Other characters who are part of the story still appear.
 - Companions fight as they do in the campaign. Smeagol is clearly weaker than the others.
+- Enemies they kill give you full XP, in the campaign too.
 
 ### Multiplayer
 
@@ -390,6 +391,8 @@ The ones marked with \* were other bugs found while checking that list and compa
 - Changing between a two-handed weapon and a shield could leave extra damage behind until you loaded your save again.
 - When your armor was higher than a hit, you always lost 5 health, so armor could make weak hits stronger. Now you lose 1. \*
 - Armor below zero counted as 65,535.
+- When Legolas was your companion, enemies killed by his arrows gave you no XP at all. \*
+- Enemies killed by any companion now give you full XP, with all your XP bonuses. The original gave half. That was not a bug, but companions often take the last hit after you did most of the work. \*
 - Skills that need a sword, axe, bow, staff or shield now also work with unique weapons.
 - "Damage to Animals" and the Woodsman skill did nothing. They now work on spiders, wargs, bats, crebain and mumakil.
 - "Fire Damage", "Poison Damage" and the "30% knockback chance" of Morgul Rune III did nothing. \*
