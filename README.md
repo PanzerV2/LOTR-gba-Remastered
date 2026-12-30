@@ -313,16 +313,17 @@ With this option, companions use the damage, accuracy and critical chance of the
 | Companion | Damage | Accuracy | Critical chance | Hits per second\* |
 |---|---|---|---|---|
 | Aragorn | 90% of yours | Same as yours | Same as yours | 1.7 |
-| Gimli | 110% | 10 less | Same | 0.8 |
-| Eowyn | 85% | Same | +15% | 0.9 |
+| Gimli | 110% | 5 less | Same | 1.5 |
+| Eowyn | 100% | Same | +15% | 1.0 |
 | Gandalf | 85% | 10 more | Same | 1.5 |
-| Legolas | 100% | 20 more | Same | 0.6, from a distance |
-| Frodo | 70% | Same | +20% | 1.4 |
-| Sam | 70% | Same | +20% | 1.4 |
-| Smeagol | 130% | Same | +30% | 0.2 |
+| Legolas | 115% | 10 more | +10% | 0.6, from a distance |
+| Frodo | 75% | Same | +20% | 1.4 |
+| Sam | 75% | Same | +20% | 1.4 |
+| Smeagol | 170% | Same | +30% | 0.4 |
 
 - A companion's critical hit does 50% more than his highest damage.
-- How fast they attack is the same as in the original.
+- They attack as fast as in the original.
+- Gimli and Smeagol get up faster after a hit: in half a second, like Aragorn. In the original they need a whole second.
 - Only your companions change. Enemies stay the same, also Smeagol when you fight against him.
 
 **Example:** your hero has 24-32 damage, 114 accuracy and 25% critical chance, like a level 25 Aragorn.
@@ -330,13 +331,13 @@ With this option, companions use the damage, accuracy and critical chance of the
 | Companion | Damage | Critical hit | Critical chance | Time to defeat the green orc\* |
 |---|---|---|---|---|
 | Aragorn | 22-29 | 43 | 25% | 4 seconds |
-| Gimli | 26-35 | 52 | 25% | 6 seconds |
-| Eowyn | 20-27 | 40 | 40% | 7 seconds |
+| Gimli | 26-35 | 52 | 25% | 4 seconds |
+| Eowyn | 24-32 | 48 | 40% | 5 seconds |
 | Gandalf | 20-27 | 40 | 25% | 5 seconds |
-| Legolas | 24-32 | 48 | 25% | 9 seconds |
-| Frodo | 17-22 | 33 | 45% | 6 seconds |
-| Sam | 17-22 | 33 | 45% | 6 seconds |
-| Smeagol | 31-42 | 63 | 55% | 12 seconds |
+| Legolas | 28-37 | 55 | 35% | 7 seconds |
+| Frodo | 18-24 | 36 | 45% | 5 seconds |
+| Sam | 18-24 | 36 | 45% | 5 seconds |
+| Smeagol | 41-54 | 81 | 55% | 5 seconds |
 
 With the option off, they all need more than 2 minutes for this orc.
 

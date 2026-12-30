@@ -648,11 +648,11 @@ GUIDE["en"] = [
     [
         "Companions Level Up",
         "Turn it on in Mod Options. For the campaign too.",
-        "Companions use your damage, accuracy and critical",
-        "chance at that moment, each in his own way.",
+        "They use your damage, accuracy and critical chance.",
         "Frodo, Sam, Eowyn, Smeagol: more critical hits.",
-        "Gandalf, Legolas: more accurate. Gimli: stronger.",
+        "Gandalf: accurate. Gimli: strong. Legolas: both.",
         "Smeagol attacks rarely, but hits the hardest.",
+        "Gimli and Smeagol get up faster after a hit.",
     ],
     [
         "Sam and Bonus Maps",
@@ -862,11 +862,11 @@ GUIDE["fr"] = [
     [
         "Compagnons évolutifs",
         "À activer : Options du mod. En campagne aussi.",
-        "Ils reprennent vos dégâts, votre précision et",
-        "vos critiques du moment, chacun à sa façon.",
+        "Ils reprennent vos dégâts, précision et critiques.",
         "Frodon, Sam, Eowyn, Sméagol : plus de critiques.",
-        "Gandalf, Legolas : plus précis. Gimli : plus fort.",
+        "Gandalf : précis. Gimli : fort. Legolas : les deux.",
         "Sméagol attaque peu, mais frappe le plus fort.",
+        "Gimli et Sméagol se relèvent plus vite.",
     ],
     [
         "Sam et Cartes bonus",
@@ -1076,11 +1076,11 @@ GUIDE["de"] = [
     [
         "Begleiter wachsen mit",
         "In Mod-Optionen einschalten. Auch für Kampagne.",
-        "Sie nutzen deinen Schaden, deine Genauigkeit und",
-        "deine Chance auf Kritische, jeder auf seine Art.",
+        "Schaden, Genauigkeit und Kritische wie bei dir.",
         "Frodo, Sam, Eowyn, Smeagol: öfter kritisch.",
-        "Gandalf, Legolas: genauer. Gimli: stärker.",
+        "Gandalf: genau. Gimli: stark. Legolas: beides.",
         "Smeagol greift selten an, trifft aber sehr hart.",
+        "Gimli und Smeagol stehen schneller wieder auf.",
     ],
     [
         "Sam und Bonuskarten",
@@ -1290,11 +1290,11 @@ GUIDE["it"] = [
     [
         "Compagni in crescita",
         "Si attiva in Opzioni mod. Vale anche in campagna.",
-        "Usano il tuo danno, la tua precisione e i tuoi",
-        "critici del momento, ognuno a modo suo.",
+        "Usano il tuo danno, la tua precisione e i critici.",
         "Frodo, Sam, Éowyn, Sméagol: più colpi critici.",
-        "Gandalf, Legolas: più precisi. Gimli: più forte.",
+        "Gandalf: mira. Gimli: forza. Legolas: entrambe.",
         "Sméagol attacca di rado, ma colpisce fortissimo.",
+        "Gimli e Sméagol si rialzano più in fretta.",
     ],
     [
         "Sam e Mappe bonus",
@@ -1504,11 +1504,11 @@ GUIDE["es"] = [
     [
         "Compañeros que mejoran",
         "Se activa en Opciones del mod. También en campaña.",
-        "Usan tu daño, tu precisión y tus críticos",
-        "de ese momento, cada uno a su manera.",
+        "Usan tu daño, tu precisión y tus críticos.",
         "Frodo, Sam, Éowyn, Smeagol: más golpes críticos.",
-        "Gandalf, Legolas: más precisos. Gimli: más fuerte.",
+        "Gandalf: precisión. Gimli: fuerza. Legolas: ambas.",
         "Smeagol ataca poco, pero golpea muy fuerte.",
+        "Gimli y Smeagol se levantan más rápido.",
     ],
     [
         "Sam y Mapas bonus",

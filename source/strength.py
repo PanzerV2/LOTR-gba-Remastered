@@ -5,20 +5,25 @@ level to the last. With this option he takes the hero's damage, accuracy and cri
 of that moment, changed a little by who he is. A critical hit does half more than his highest
 damage. Off by default, and never in link play, which has no companions.
 
+The numbers make up for how often each one hits: some swings touch an enemy several times,
+others once. Gimli and Smeagol also needed twice as long as the others to get up after a
+hit, so a strong enemy could hit them again before they did anything. Now they get up at
+double speed.
+
 Only for the heroes and Smeagol while they are on our side. Enemies hit through other
 routines, soldiers and enemies who fight for us keep the numbers of the original.
 """
 
 # part of the hero's damage in %, more accuracy, more critical chance in %
 STYLES = {
-    0: (70, 0, 20),  # Frodo
-    1: (100, 20, 0),  # Legolas
+    0: (75, 0, 20),  # Frodo
+    1: (115, 10, 10),  # Legolas
     2: (90, 0, 0),  # Aragorn
     3: (85, 10, 0),  # Gandalf
-    4: (85, 0, 15),  # Eowyn
-    5: (110, -10, 0),  # Gimli
-    6: (70, 0, 20),  # Sam
-    9: (130, 0, 30),  # Smeagol
+    4: (100, 0, 15),  # Eowyn
+    5: (110, -5, 0),  # Gimli
+    6: (75, 0, 20),  # Sam
+    9: (170, 0, 30),  # Smeagol
 }
 swap_area()
 styles = data(b"".join(struct.pack("Bbbx", *STYLES.get(who, (0, 0, 0))) for who in range(10)))
@@ -152,4 +157,59 @@ done:
 for a in (0x163DE, 0x1642C):
     assert called_from(a) == game.ally_hit
     call(a, companion_hit)
+
+# Getting up. What somebody does is a number at +0x62: 6 is thrown back by a hit. One hit in
+# ten makes him fall instead: 0x31 down, 0x30 on the ground, 0x22 up again.
+# The routine for those who follow the hero, once for each step. r0 = who
+follow_step = add(f"""
+    push {{r4, lr}}
+    adds r4, r0, #0
+    adds r0, #0x62
+    ldrb r1, [r0]
+    // a new animation is about to start
+    ldrb r2, [r0, #2]
+    lsls r2, r2, #30
+    bne usual
+    subs r0, #2
+    ldrb r2, [r0]
+    cmp r2, #9
+    beq smeagol
+    cmp r2, #5
+    bne usual
+    cmp r1, #6
+    beq faster
+    b usual
+smeagol:
+    cmp r1, #6
+    beq faster
+    cmp r1, #0x31
+    beq faster
+    cmp r1, #0x30
+    beq faster
+    cmp r1, #0x22
+    bne usual
+faster:
+    ldr r0, ={SAVE_COMPANIONS}
+    ldrb r0, [r0]
+    cmp r0, #117
+    bne usual
+    ldr r0, ={PLAYERS}
+    ldrb r0, [r0]
+    cmp r0, #1
+    bne usual
+    adds r0, r4, #0
+    adds r0, #0xf0
+    ldrh r0, [r0]
+    cmp r0, #{KIND}
+    bne usual
+    // The game does this once for each step, so now it happens twice.
+    adds r0, r4, #0
+    bl {game.animate}
+usual:
+    adds r0, r4, #0
+    bl {game.follow_step}
+    pop {{r4, pc}}
+""")
+assert called_from(0xA07E) == game.follow_step
+call(0xA07E, follow_step)
 swap_area()

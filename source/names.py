@@ -204,6 +204,8 @@ class game:
     draw_path_title = Address(0x134C4)  # Bonus Maps: the name of the card
     draw_path_place = Address(0x13528)  # r0 line, r1 the selected one
     draw_difficulty = Address(0x135C8)  # the same
+    animate = Address(0x22E4)  # r0 object: one step of its animation
+    follow_step = Address(0x5AF4)  # what a companion does, once for each step
     follow = Address(0x17530)  # command 30 of a level's story, r0 its address
     make_somebody = Address(0x356E0)  # r0 group, r1 number -> object
     place_object = Address(0x1C20)  # r0 object, r1 x, r2 y, both * 65536
