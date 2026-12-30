@@ -33,6 +33,7 @@ the size of anything, moves everything that follows it.
     speed      Animation Speed
     warning    the question before a save of another version is used
     bugfixes   bugs of the original game: fights, items, skills, prices, texts
+    levels     Bonus Maps: the lists of places and levels, and the small maps (maps_small.bin)
     bonusmaps  the campaign paths on the Bonus Maps screen, and the difficulty there
     companion  who comes with the hero in Bonus Maps
     idle       letting the processor sleep
@@ -452,6 +453,7 @@ for part in (
     "speed",
     "warning",
     "bugfixes",
+    "levels",
     "bonusmaps",
     "companion",
     "idle",

@@ -130,6 +130,7 @@ addresses(
     COMPANION_CHOICE=0x300794A,  # 0 the usual ones, 1 nobody, 2 + who
     OUR_COMPANION=0x300794C,  # his object, 0 when there is none in this level
     COMPANION_DATA=0x3007950,  # 12 bytes: what a level says of somebody
+    CHOSEN_LEVEL=0x300795C,  # Bonus Maps: which line of the list of levels
 )
 
 # --- sound.py frees this in the middle of the game's fast memory
@@ -185,6 +186,7 @@ addresses(
     SPRITE_COLOURS=0x5000200,
     VRAM=0x6000000,
     VRAM_TEXT=0x6008000,
+    TEXT_MAP=0x600E800,  # Bonus Maps: which tile shows where, for text
     VRAM_HUD=0x600C000,
     VRAM_SPRITES=0x6010000,
 )

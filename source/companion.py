@@ -223,46 +223,6 @@ ready:
 CHOSEN_ROW = SCREEN_STATE + 4  # free on this screen
 options = strings(COMPANION_OPTIONS, 20)
 companion_title = string(COMPANION_TITLE)
-# Clear rows of text on the right. r0 = first row, r1 = how many
-clear_rows = add(f"""
-    push {{lr}}
-    sub sp, #8
-    str r1, [sp]
-    movs r1, #0
-    str r1, [sp, #4]
-    adds r2, r0, #0
-    movs r0, #2
-    movs r1, #12
-    movs r3, #20
-    bl {game.clear_tiles}
-    add sp, #8
-    pop {{pc}}
-""")
-# r0 = tile, r1 = y, r2 = text, r3 = not 0 when it is the selected line
-draw_line = add(f"""
-    push {{r4, r5, r6, lr}}
-    sub sp, #4
-    adds r4, r0, #0
-    adds r5, r1, #0
-    adds r6, r2, #0
-    movs r1, #0
-    cmp r3, #0
-    bne selected
-    movs r1, #12
-selected:
-    movs r0, #1
-    movs r2, #0
-    bl {game.text_colour}
-    movs r0, #1
-    str r0, [sp]
-    adds r0, r4, #0
-    movs r1, #200
-    adds r2, r5, #0
-    adds r3, r6, #0
-    bl {game.draw_text}
-    add sp, #4
-    pop {{r4, r5, r6, pc}}
-""")
 # The three options, in the place of the difficulty
 draw_options = add(f"""
     push {{r4, r5, lr}}
@@ -378,9 +338,19 @@ hook(
     ldrh r1, [r2]
     cmp r0, #4
     bhs ours
+    cmp r0, #{PLACE_STATE}
+    beq ours
     bx lr
 ours:
     push {{r4, r6, lr}}
+    cmp r0, #{LEVEL_STATE}
+    beq lists
+    cmp r0, #{PLACE_STATE}
+    bne companions
+lists:
+    bl {list_keys}
+    b end
+companions:
     adds r4, r0, #0
     adds r6, r1, #0
     lsls r0, r6, #31
@@ -441,27 +411,12 @@ difficulty:
     blo difficulty
     b end
 options:
-    // the places again, the chosen one as it was, and the three options
-    movs r0, #1
-    str r0, [r5, #16]
+    // the levels again and the three options
     movs r0, #2
     str r0, [r5, #20]
-    movs r0, #3
-    movs r1, #8
-    bl {clear_rows}
-    bl {game.draw_path_title}
-    bl {opened_here}
-    adds r6, r0, #0
-    movs r4, #0
-place:
-    adds r0, r4, #0
-    ldr r1, [r5, #12]
-    bl {game.draw_path_place}
-    adds r4, #1
-    cmp r4, r6
-    blo place
     movs r0, #4
     str r0, [r5, #16]
+    bl {draw_list}
     bl {draw_options}
     b end
 choose:

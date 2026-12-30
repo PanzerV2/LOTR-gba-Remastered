@@ -13,7 +13,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Better loot:** rare items drop more often (you can turn this off), and loot stays on the ground 5 minutes (original is 1 minute)
 - **Bug fixes:** many bugs of the original game are fixed, most of them thanks to TheKidPunisher and Ïgni. See [Bug fixes](#9-bug-fixes)
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
-- **Play the campaign again:** Bonus Maps also has the campaign levels, with the difficulty and the companion you choose. See [Campaign in Bonus Maps](#campaign-in-bonus-maps)
+- **Play the campaign again:** Bonus Maps also has all campaign levels, with a map of each, and the difficulty and companion you choose. See [Campaign in Bonus Maps](#campaign-in-bonus-maps)
 - **Multiplayer:** the map, item locks and auto pickup gems work there too. See [Multiplayer](#multiplayer)
 - **New options:** enemy HP bars, damage numbers, XP numbers, auto pickup gems, rare drops, faster menus and skip intro
 - **Faster sound mixing:** the same sound with less work for the processor, so big fights slow down less. See [Sound optimization](#10-sound-optimization)
@@ -320,13 +320,19 @@ Animation Speed has three choices:
 
 In the original, only multiplayer lets you choose where in the campaign to play. Now you can do it alone too. Open Bonus Maps and choose a hero. The four Bonus Maps are above, and the four campaign paths below.
 
-| Choose a path, a place and a difficulty | A path that is still locked |
+| 1. Choose a path and a place | 2. Choose the level |
 |:---:|:---:|
-| ![Eight cards, with Minas Tirith selected and its five places on the right](screenshots/bonus-maps-campaign.png) | ![Mt Doom, locked: finish this hero's own campaign](screenshots/bonus-maps-locked-path.png) |
+| ![Eight cards, with Paths of the Dead selected and its places on the right](screenshots/bonus-maps-campaign.png) | ![The levels of White Mountains on the right, and the map of Foothills on the left](screenshots/bonus-maps-level.png) |
 
-- Each path has five places to start from. You play on from there, level after level.
-- A place opens for a hero once he has done the level where it starts, on his own path.
-- When a hero has finished the campaign, he can go to any place of any path. The game remembers this for each hero, not for each save slot. Finishing a Bonus Map counts too, as in the original.
+| The four Bonus Maps work like this too | A path that is still locked |
+|:---:|:---:|
+| ![Helm's Deep: Fortress and Valley, with the map of Valley](screenshots/bonus-maps-helms-deep.png) | ![Mt Doom, locked: finish this hero's own campaign](screenshots/bonus-maps-locked-path.png) |
+
+- All campaign levels are there. Each path has the levels that its hero visits in his story, in the same order.
+- While you choose a level, you see its map.
+- You play on from the level you chose, level after level.
+- A level opens for a hero once he has done it, on his own path. Side areas he skipped open as well.
+- When a hero has finished the campaign, he can go to any level of any path. The game remembers this for each hero, not for each save slot. Finishing a Bonus Map counts too, as in the original.
 - Sam and Smeagol have no campaign. For them, all paths open once Frodo has finished his.
 - Your hero keeps the XP, gems and items he finds. His real campaign stays where it was, and so does its difficulty.
 
@@ -445,4 +451,4 @@ The sound engine of the game is Krawall, by **Sebastian Kienzl**. This optimizat
 
 Everything is in the [`source`](source) folder. [`qos.py`](source/qos.py) builds the game, and the text at the top explains how and what each file does.
 
-`maps.bin` holds the small level pictures of the map.
+`maps.bin` holds the small level pictures of the map, and `maps_small.bin` the even smaller ones for Bonus Maps.
