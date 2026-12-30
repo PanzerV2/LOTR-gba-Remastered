@@ -16,6 +16,7 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Play the campaign again:** Bonus Maps also has all campaign levels, with a map of each, and the difficulty and companion you choose. See [Campaign in Bonus Maps](#campaign-in-bonus-maps)
 - **Multiplayer:** the map, item locks and auto pickup gems work there too. See [Multiplayer](#multiplayer)
 - **New options:** enemy HP bars, damage numbers, XP numbers, auto pickup gems, rare drops, faster menus and skip intro
+- **Stronger companions (you can turn this on):** they grow with your hero, and each one has his own style. See [Companions Level Up](#companions-level-up)
 - **Faster sound mixing:** the same sound with less work for the processor, so big fights slow down less. See [Sound optimization](#10-sound-optimization)
 - **Safer saves:** safety copies, and a warning when you use an older save
 - **All new texts in five languages:** English, French, German, Italian and Spanish (they are all machine translated)
@@ -265,7 +266,7 @@ Options has two pages. Press L or R to switch between them. The first page has t
 
 | Page 1: Options | Page 2: Mod Options |
 |:---:|:---:|
-| ![The eight original options](screenshots/options-page-1.png) | ![The eight mod options](screenshots/options-page-2.png) |
+| ![The eight original options](screenshots/options-page-1.png) | ![The nine mod options](screenshots/options-page-2.png) |
 
 | Setting | What it does |
 |---|---|
@@ -277,6 +278,7 @@ Options has two pages. Press L or R to switch between them. The first page has t
 | Damage Numbers | Shows how much damage you do, above the enemy. White is a normal hit, orange a critical one. Off by default. |
 | XP Numbers | Shows the XP you gain, inside the green vial, for 1.5 seconds. Quick kills are added together. Off by default. |
 | Rare Drops (blue items) | High (default): rare items drop more often. Normal: as rare as in the original game. It covers items with a blue name, like Sting, and backpack items with a red name, like Celeborn's Phial. Always High in multiplayer. |
+| Companions Level Up | Companions fight with your own damage, accuracy and critical chance, each in his own way. Off by default. See [Companions Level Up](#companions-level-up). |
 
 Animation Speed has three choices:
 
@@ -301,6 +303,46 @@ Animation Speed has three choices:
 | Inside the green vial | Quick kills are added together |
 |:---:|:---:|
 | ![Close up of the green vial with +34 in it](screenshots/xp-numbers.png) | ![Animation: Gimli defeats enemies, and the number in the vial goes from +17 to +34 and +69](screenshots/xp-numbers.gif) |
+
+### Companions Level Up
+
+In the original game, companions never get stronger. Each hit does 6 to 12 damage from the first level to the last, so later in the game they mostly miss or do very little.
+
+With this option, companions use the damage, accuracy and critical chance of the hero you are playing. They grow with your level and your gear, and each one has his own style. It works in the campaign and in Bonus Maps. It is off by default, and it does nothing in multiplayer.
+
+| Companion | Damage | Accuracy | Critical chance | Hits per second\* |
+|---|---|---|---|---|
+| Aragorn | 90% of yours | Same as yours | Same as yours | 1.7 |
+| Gimli | 110% | 10 less | Same | 0.8 |
+| Eowyn | 85% | Same | +15% | 0.9 |
+| Gandalf | 85% | 10 more | Same | 1.5 |
+| Legolas | 100% | 20 more | Same | 0.6, from a distance |
+| Frodo | 70% | Same | +20% | 1.4 |
+| Sam | 70% | Same | +20% | 1.4 |
+| Smeagol | 130% | Same | +30% | 0.2 |
+
+- A companion's critical hit does 50% more than his highest damage.
+- How fast they attack is the same as in the original.
+- Only your companions change. Enemies stay the same, also Smeagol when you fight against him.
+
+**Example:** your hero has 24-32 damage, 114 accuracy and 25% critical chance, like a level 25 Aragorn.
+
+| Companion | Damage | Critical hit | Critical chance | Time to defeat the green orc\* |
+|---|---|---|---|---|
+| Aragorn | 22-29 | 43 | 25% | 4 seconds |
+| Gimli | 26-35 | 52 | 25% | 6 seconds |
+| Eowyn | 20-27 | 40 | 40% | 7 seconds |
+| Gandalf | 20-27 | 40 | 25% | 5 seconds |
+| Legolas | 24-32 | 48 | 25% | 9 seconds |
+| Frodo | 17-22 | 33 | 45% | 6 seconds |
+| Sam | 17-22 | 33 | 45% | 6 seconds |
+| Smeagol | 31-42 | 63 | 55% | 12 seconds |
+
+With the option off, they all need more than 2 minutes for this orc.
+
+![Gimli fights the green orc with the axe, next to Aragorn](screenshots/companions-level-up.png)
+
+\* The green orc with the axe in Outpost, in Pelennor Fields (the game gives him no name). He has 135 health, 8 armor and 65 defense. Average of 45 fights for each companion, alone against him, on Normal. Measured in mGBA, not on a real console.
 
 ## 8. Loot, heroes and Bonus Maps
 
@@ -348,7 +390,7 @@ After the difficulty, you choose who comes with you. This works for the campaign
 
 - Your choice stays for the next levels too, until you go back to the main menu. The real campaign always has its usual companions.
 - The story and its texts do not change. Other characters who are part of the story still appear.
-- Companions fight as they do in the campaign. Smeagol is clearly weaker than the others.
+- Companions fight as they do in the campaign. Smeagol is clearly weaker than the others. To make them all stronger, turn on [Companions Level Up](#companions-level-up).
 - Enemies they kill give you full XP, in the campaign too.
 
 ### Multiplayer
