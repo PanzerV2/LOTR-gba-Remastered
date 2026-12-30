@@ -150,6 +150,7 @@ addresses(
     SAVE_SKIP_INTRO=0xE004001,  # 117 on
     SAVE_AUTOSAVE_ON=0xE004002,  # 117 on
     SAVE_ANIMATION=0xE004003,  # 121 Fast, 122 none
+    SAVE_COMPANIONS=0xE004004,  # Companions Level Up, 117 on
     SAVE_STASH_PAGES=0xE004100,
     SAVE_LOCKS=0xE004400,  # 256 locked items
     SAVE_LOCKS_LAST=0xE0047FC,
@@ -171,6 +172,7 @@ addresses(
     RUNES=0x80691A8,
     SQUARE_PLACES=0x8062AA4,  # x and y of each square in the backpack
     EMPTY_BAR=0x8781D92,  # the 24 cells of the bar for names, minus 5
+    ENEMY_SOUNDS=0x8057B94,  # 12 bytes for each kind of enemy
     ENEMY=0x80150B9,  # what objects run that are ordinary enemies
     LOAD_SAVE_PAGE=0x8FFDE49,  # part of the 72-slot edition
 )
@@ -207,6 +209,14 @@ class game:
     place_object = Address(0x1C20)  # r0 object, r1 x, r2 y, both * 65536
     set_picture = Address(0x1AC4)
     max_health = Address(0x10818)  # r0 level, r1 health now
+    enemy_defense = Address(0x1113C)  # r0 kind of enemy. The difficulty counts
+    does_it_hit = Address(0x11AC0)  # r0 accuracy, r1 defense -> 1 or 0
+    percent = Address(0x11B00)  # r0 a chance in % -> 1 or 0
+    is_protected = Address(0x11B20)  # r0 enemy
+    ally_hit = Address(0x11988)  # r0 who, r1 enemy, r2 accuracy, r3 damage
+    highest_damage = Address(0x287DC)  # r0 player: of his weapon, with all bonuses
+    lowest_damage = Address(0x28800)
+    divide = Address(0x4E0CC)  # r0 / r1
     setup_layer = Address(0x123E0)  # r0 layer, r1 settings
     set_display = Address(0x12478)
     add_to_display = Address(0x1250C)

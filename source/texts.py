@@ -213,6 +213,12 @@ WORDS = {
         "Bottino raro (oggetti blu)",
         "Botín raro (obj. azules)",
     ),
+    "Companions Level Up": (
+        "Compagnons évolutifs",
+        "Begleiter wachsen mit",
+        "Compagni in crescita",
+        "Compañeros que mejoran",
+    ),
     "High": ("Élevé", "Hoch", "Alto", "Alto"),
     "Normal": ("Normal", "Normal", "Normale", "Normal"),
     # shops and Ranger Hollow
@@ -640,6 +646,15 @@ GUIDE["en"] = [
         "The story and its texts do not change.",
     ],
     [
+        "Companions Level Up",
+        "Turn it on in Mod Options. For the campaign too.",
+        "Companions use your damage, accuracy and critical",
+        "chance at that moment, each in his own way.",
+        "Frodo, Sam, Eowyn, Smeagol: more critical hits.",
+        "Gandalf, Legolas: more accurate. Gimli: stronger.",
+        "Smeagol attacks rarely, but hits the hardest.",
+    ],
+    [
         "Sam and Bonus Maps",
         "Sam can be played without a link cable.",
         "In Bonus Maps, choose an empty slot and",
@@ -843,6 +858,15 @@ GUIDE["fr"] = [
         "Choisir : le héros de votre choix, partout.",
         "Cela reste jusqu'au retour au menu principal.",
         "L'histoire et ses textes ne changent pas.",
+    ],
+    [
+        "Compagnons évolutifs",
+        "À activer : Options du mod. En campagne aussi.",
+        "Ils reprennent vos dégâts, votre précision et",
+        "vos critiques du moment, chacun à sa façon.",
+        "Frodon, Sam, Eowyn, Sméagol : plus de critiques.",
+        "Gandalf, Legolas : plus précis. Gimli : plus fort.",
+        "Sméagol attaque peu, mais frappe le plus fort.",
     ],
     [
         "Sam et Cartes bonus",
@@ -1050,6 +1074,15 @@ GUIDE["de"] = [
         "Die Geschichte und ihre Texte bleiben gleich.",
     ],
     [
+        "Begleiter wachsen mit",
+        "In Mod-Optionen einschalten. Auch für Kampagne.",
+        "Sie nutzen deinen Schaden, deine Genauigkeit und",
+        "deine Chance auf Kritische, jeder auf seine Art.",
+        "Frodo, Sam, Eowyn, Smeagol: öfter kritisch.",
+        "Gandalf, Legolas: genauer. Gimli: stärker.",
+        "Smeagol greift selten an, trifft aber sehr hart.",
+    ],
+    [
         "Sam und Bonuskarten",
         "Sam ist ohne Link-Kabel spielbar.",
         "Wähle in Bonuskarten einen leeren Platz und",
@@ -1255,6 +1288,15 @@ GUIDE["it"] = [
         "La storia e i suoi testi non cambiano.",
     ],
     [
+        "Compagni in crescita",
+        "Si attiva in Opzioni mod. Vale anche in campagna.",
+        "Usano il tuo danno, la tua precisione e i tuoi",
+        "critici del momento, ognuno a modo suo.",
+        "Frodo, Sam, Éowyn, Sméagol: più colpi critici.",
+        "Gandalf, Legolas: più precisi. Gimli: più forte.",
+        "Sméagol attacca di rado, ma colpisce fortissimo.",
+    ],
+    [
         "Sam e Mappe bonus",
         "Sam è giocabile senza cavo link.",
         "In Mappe bonus scegli un posto vuoto e",
@@ -1458,6 +1500,15 @@ GUIDE["es"] = [
         "Elegir: un héroe a tu gusto, en cada nivel.",
         "Vale hasta que vuelvas al menú principal.",
         "La historia y sus textos no cambian.",
+    ],
+    [
+        "Compañeros que mejoran",
+        "Se activa en Opciones del mod. También en campaña.",
+        "Usan tu daño, tu precisión y tus críticos",
+        "de ese momento, cada uno a su manera.",
+        "Frodo, Sam, Éowyn, Smeagol: más golpes críticos.",
+        "Gandalf, Legolas: más precisos. Gimli: más fuerte.",
+        "Smeagol ataca poco, pero golpea muy fuerte.",
     ],
     [
         "Sam y Mapas bonus",

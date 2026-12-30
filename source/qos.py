@@ -36,6 +36,7 @@ the size of anything, moves everything that follows it.
     levels     Bonus Maps: the lists of places and levels, and the small maps (maps_small.bin)
     bonusmaps  the campaign paths on the Bonus Maps screen, and the difficulty there
     companion  who comes with the hero in Bonus Maps
+    strength   Companions Level Up: how hard they hit
     idle       letting the processor sleep
     sound      mixing the sound with less work
 
@@ -456,6 +457,7 @@ for part in (
     "levels",
     "bonusmaps",
     "companion",
+    "strength",
     "idle",
     "sound",
 ):
