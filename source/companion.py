@@ -197,7 +197,8 @@ wrap(
     str r2, [r1]
 """,
 )
-# The level is ready: nobody took a companion's place, so he comes next to the hero.
+# The level is ready: nobody took a companion's place, so he comes next to the hero. In two
+# scenes the hero is hidden, when Saruman and when Denethor falls: there he stays away too.
 wrap(
     0x31D3A,
     called_from(0x31D3A),
@@ -212,6 +213,11 @@ wrap(
     bne ready
     ldr r0, ={HERO}
     ldr r0, [r0]
+    adds r1, r0, #0
+    adds r1, #0xe8
+    ldr r1, [r1]
+    lsls r1, r1, #31
+    beq ready
     adds r0, #0xac
     bl {make_companion}
 ready:
