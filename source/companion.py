@@ -17,6 +17,7 @@ FIRST_NAME = 19  # the game's text with the name of hero 0
 LAST_COMPANION = 11  # above that: soldiers and others
 KIND = 20  # of an object: somebody who is not an enemy
 OURS = 0xFE  # a group that no level has: the one we made
+EDGE_OF_VOLCANO = 17  # the level where the story needs Sam to go on
 
 swap_area()
 # --- In the level. r0 = address of x and y, both * 65536: make the chosen one there.
@@ -151,12 +152,10 @@ end:
     pop {{r4, r6, r7, pc}}
 """,
 )
-# Command 31 lets somebody walk somewhere, and starts the next part of the story when he
+# Command 31 lets somebody walk to a place, and starts the next part of the story when he
 # gets there. Mostly he only leaves then. When a companion is not there to do it, the next
 # part starts at once. r0, r1 = who, r5 = the command
-hook(
-    0x17306,
-    f"""
+who_walks = add(f"""
     push {{r4, r6, lr}}
     adds r4, r0, #0
     adds r6, r1, #0
@@ -185,6 +184,26 @@ nobody:
     movs r0, #0
 end:
     pop {{r4, r6, pc}}
+""")
+call(0x17306, who_walks)
+# Command 33 is the same for a point on the map, with the next part 4 bytes further on. On
+# the Edge of Volcano the level only ends when Sam stands at the ledge. Nowhere else does
+# the story wait for a companion here: in the Pass he only leaves, and in the Hills the
+# soldiers who go with Aragorn start the next part.
+hook(
+    0x173F8,
+    f"""
+    push {{r5, lr}}
+    ldr r2, ={LEVEL}
+    ldr r2, [r2]
+    cmp r2, #{EDGE_OF_VOLCANO}
+    beq waits
+    bl {game.find_object}
+    pop {{r5, pc}}
+waits:
+    adds r5, #4
+    bl {who_walks}
+    pop {{r5, pc}}
 """,
 )
 # A new level, before anybody is there
