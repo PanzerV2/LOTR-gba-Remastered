@@ -328,7 +328,7 @@ In the original, only multiplayer lets you choose where in the campaign to play.
 |:---:|:---:|
 | ![Helm's Deep: Fortress and Valley, with the map of Valley](screenshots/bonus-maps-helms-deep.png) | ![Mt Doom, locked: finish this hero's own campaign](screenshots/bonus-maps-locked-path.png) |
 
-- All campaign levels are there. Each path has the levels that its hero visits in his story, in the same order.
+- All campaign levels are there, except the Secret Cave, where there is nothing to do. Each path has the levels that its hero visits in his story, in the same order.
 - While you choose a level, you see its map.
 - You play on from the level you chose, level after level.
 - A level opens for a hero once he has done it, on his own path. Side areas he skipped open as well.
