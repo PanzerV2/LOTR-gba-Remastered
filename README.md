@@ -251,7 +251,7 @@ Turn it on in Options. It is off by default.
 
 ### Safety copy
 
-Backpack 2 is saved twice. If one copy is damaged, the other one repairs it. This is only a precaution for the saves and prevent file corruption.
+Backpack 2 is saved twice. If one copy is damaged, the other one repairs it. This is only a precaution for the saves and to prevent file corruption.
 
 The stash, artifacts and language have a safety copy too, checked at every start. Before, one damaged byte there could erase all save slots.
 
@@ -304,7 +304,7 @@ Animation Speed has three choices:
 
 ## 8. Loot, heroes and Bonus Maps
 
-- Rare items drop more often, and the same hero can find them again. If you want them as rare as in the original, set Rare Drops to Normal in [Options](#7-options). The original games limits blue items to only drop once for a character, then it can never drop again.
+- Rare items drop more often, and the same hero can find them again. If you want them as rare as in the original, set Rare Drops to Normal in [Options](#7-options). The original game limits blue items to only drop once for a character, then it can never drop again.
 - Ten items that needed a link cable event can now drop in single player, including the Prestige Sword, Imperial Sword and Horn Bow.
 - Loot stays on the ground for about 5 minutes - original was 1 minute. The timer stops while your backpack is open. Leaving the area can still clear it.
 - Sam can be played without a link cable. In Bonus Maps, choose an empty slot and press Left or Right until you see him.
