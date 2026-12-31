@@ -73,7 +73,7 @@ STORY = [
     (
         6,
         [
-            (MORGUL, [79, 76, 78, 77, 89, 74, 80, 75]),
+            (MORGUL, [79, 76, 78, 77, 74, 80, 75]),
             (CIRITH, [12, 8, 10]),
             (SHELOB, [117, 115, 116]),
             (CIRITH, [13, 6, 9]),
@@ -115,7 +115,8 @@ BESIDE = [
     {53: 50, 111: 108, 35: 31, 33: 31, 129: 124, 48: 124},
     {},
     {54: 57, 52: 57, 56: 57, 111: 108, 68: 63},
-    {},
+    # The Secret Cave, a hidden way from the Gate to the Bridge with nothing to do in it
+    {89: 74},
 ]
 PLACE_STATE, LEVEL_STATE = 1, 7  # of the screen: 0 card, 2 difficulty, 3 go, then our own
 MULTI_CARDS = 0x6C9E4  # the cards of link play
