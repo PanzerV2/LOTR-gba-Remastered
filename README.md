@@ -13,8 +13,10 @@ This is my vision of the game "remastered". The story, levels and heroes are the
 - **Better loot:** rare items drop more often (you can turn this off), and loot stays on the ground 5 minutes (original is 1 minute)
 - **Bug fixes:** many bugs of the original game are fixed, most of them thanks to TheKidPunisher and Ïgni. See [Bug fixes](#9-bug-fixes)
 - **Link cable content in single player:** ten special items, and Sam in Bonus Maps
+- **Play the campaign again:** Bonus Maps also has all campaign levels, with a map of each, and the difficulty and companion you choose. See [Campaign in Bonus Maps](#campaign-in-bonus-maps)
 - **Multiplayer:** the map, item locks and auto pickup gems work there too. See [Multiplayer](#multiplayer)
 - **New options:** enemy HP bars, damage numbers, XP numbers, auto pickup gems, rare drops, faster menus and skip intro
+- **Stronger companions (you can turn this on):** they grow with your hero, and each one has his own style. See [Companions Level Up](#companions-level-up)
 - **Faster sound mixing:** the same sound with less work for the processor, so big fights slow down less. See [Sound optimization](#10-sound-optimization)
 - **Safer saves:** safety copies, and a warning when you use an older save
 - **All new texts in five languages:** English, French, German, Italian and Spanish (they are all machine translated)
@@ -250,7 +252,7 @@ Turn it on in Options. It is off by default.
 
 ### Safety copy
 
-Backpack 2 is saved twice. If one copy is damaged, the other one repairs it. This is only a precaution for the saves and prevent file corruption.
+Backpack 2 is saved twice. If one copy is damaged, the other one repairs it. This is only a precaution for the saves and to prevent file corruption.
 
 The stash, artifacts and language have a safety copy too, checked at every start. Before, one damaged byte there could erase all save slots.
 
@@ -264,7 +266,7 @@ Options has two pages. Press L or R to switch between them. The first page has t
 
 | Page 1: Options | Page 2: Mod Options |
 |:---:|:---:|
-| ![The eight original options](screenshots/options-page-1.png) | ![The eight mod options](screenshots/options-page-2.png) |
+| ![The eight original options](screenshots/options-page-1.png) | ![The nine mod options](screenshots/options-page-2.png) |
 
 | Setting | What it does |
 |---|---|
@@ -276,6 +278,7 @@ Options has two pages. Press L or R to switch between them. The first page has t
 | Damage Numbers | Shows how much damage you do, above the enemy. White is a normal hit, orange a critical one. Off by default. |
 | XP Numbers | Shows the XP you gain, inside the green vial, for 1.5 seconds. Quick kills are added together. Off by default. |
 | Rare Drops (blue items) | High (default): rare items drop more often. Normal: as rare as in the original game. It covers items with a blue name, like Sting, and backpack items with a red name, like Celeborn's Phial. Always High in multiplayer. |
+| Companions Level Up | Companions fight with your own damage, accuracy and critical chance, each in his own way. Off by default. See [Companions Level Up](#companions-level-up). |
 
 Animation Speed has three choices:
 
@@ -301,9 +304,50 @@ Animation Speed has three choices:
 |:---:|:---:|
 | ![Close up of the green vial with +34 in it](screenshots/xp-numbers.png) | ![Animation: Gimli defeats enemies, and the number in the vial goes from +17 to +34 and +69](screenshots/xp-numbers.gif) |
 
+### Companions Level Up
+
+In the original game, companions never get stronger. Each hit does 6 to 12 damage from the first level to the last, so later in the game they mostly miss or do very little.
+
+With this option, companions use the damage, accuracy and critical chance of the hero you are playing. They grow with your level and your gear, and each one has his own style. It works in the campaign and in Bonus Maps. It is off by default, and it does nothing in multiplayer.
+
+| Companion | Damage | Accuracy | Critical chance | Hits per second\* |
+|---|---|---|---|---|
+| Aragorn | 90% of yours | Same as yours | Same as yours | 1.7 |
+| Gimli | 110% | 5 less | Same | 1.5 |
+| Eowyn | 100% | Same | +15% | 1.0 |
+| Gandalf | 85% | 10 more | Same | 1.5 |
+| Legolas | 115% | 10 more | +10% | 0.6, from a distance |
+| Frodo | 75% | Same | +20% | 1.4 |
+| Sam | 75% | Same | +20% | 1.4 |
+| Smeagol | 170% | Same | +30% | 0.4 |
+
+- \*They attack as fast as in the original.
+- A companion's critical hit does 50% more than his highest damage.
+- Gimli and Smeagol get up faster after a hit: in half a second, like Aragorn. In the original they need a whole second.
+- Only your companions change. Enemies stay the same.
+
+**Example:** your hero has 24-32 damage, 114 accuracy and 25% critical chance, like a level 25 Aragorn.
+
+| Companion | Damage | Critical hit | Critical chance | Time to defeat the green orc\* |
+|---|---|---|---|---|
+| Aragorn | 22-29 | 43 | 25% | 4 seconds |
+| Gimli | 26-35 | 52 | 25% | 4 seconds |
+| Eowyn | 24-32 | 48 | 40% | 5 seconds |
+| Gandalf | 20-27 | 40 | 25% | 5 seconds |
+| Legolas | 28-37 | 55 | 35% | 7 seconds |
+| Frodo | 18-24 | 36 | 45% | 5 seconds |
+| Sam | 18-24 | 36 | 45% | 5 seconds |
+| Smeagol | 41-54 | 81 | 55% | 5 seconds |
+
+With the option off, they all need more than 2 minutes for this orc.
+
+![Gimli fights the green orc with the axe, next to Aragorn](screenshots/companions-level-up.png)
+
+\* The green orc with the axe in Outpost, in Pelennor Fields. He has 135 health, 8 armor and 65 defense. Average of 45 fights for each companion, alone against him, on Normal. Measured in mGBA, not on a real console.
+
 ## 8. Loot, heroes and Bonus Maps
 
-- Rare items drop more often, and the same hero can find them again. If you want them as rare as in the original, set Rare Drops to Normal in [Options](#7-options). The original games limits blue items to only drop once for a character, then it can never drop again.
+- Rare items drop more often, and the same hero can find them again. If you want them as rare as in the original, set Rare Drops to Normal in [Options](#7-options). The original game limits blue items to only drop once for a character, then it can never drop again.
 - Ten items that needed a link cable event can now drop in single player, including the Prestige Sword, Imperial Sword and Horn Bow.
 - Loot stays on the ground for about 5 minutes - original was 1 minute. The timer stops while your backpack is open. Leaving the area can still clear it.
 - Sam can be played without a link cable. In Bonus Maps, choose an empty slot and press Left or Right until you see him.
@@ -314,6 +358,41 @@ Animation Speed has three choices:
 | ![An empty slot with Sam selected](screenshots/play-as-sam.png) | ![Weathertop, locked: find all 8 artifacts](screenshots/bonus-map-hint.png) |
 
 - CPU optimization: in the original game, the processor never rests, even when it has nothing to do. Now it sleeps in the tiny pauses before each new frame. For example, it can sleep while you read a menu or stand in a quiet area, and little or not at all in a big fight. The game runs at the same speed and should use less battery. This is very difficult to test, but nothing should be affected or broken by this.
+
+### Campaign in Bonus Maps
+
+In the original, only multiplayer lets you choose where in the campaign to play. Now you can do it alone too. Open Bonus Maps and choose a hero. The four Bonus Maps are above, and the four campaign paths below.
+
+| 1. Choose a path and a place | 2. Choose the level |
+|:---:|:---:|
+| ![Eight cards, with Paths of the Dead selected and its places on the right](screenshots/bonus-maps-campaign.png) | ![The levels of White Mountains on the right, and the map of Foothills on the left](screenshots/bonus-maps-level.png) |
+
+| The four Bonus Maps work like this too | A path that is still locked |
+|:---:|:---:|
+| ![Helm's Deep: Fortress and Valley, with the map of Valley](screenshots/bonus-maps-helms-deep.png) | ![Mt Doom, locked: finish this hero's own campaign](screenshots/bonus-maps-locked-path.png) |
+
+- All campaign levels are there. Each path has the levels that its hero visits in his story, in the same order.
+- While you choose a level, you see its map.
+- You play on from the level you chose, level after level.
+- A level opens for a hero once he has done it, on his own path. Side areas he skipped open as well.
+- When a hero has finished the campaign, he can go to any level of any path. The game remembers this for each hero, not for each save slot. Finishing a Bonus Map counts too, as in the original.
+- Sam and Smeagol have no campaign. For them, all paths open once Frodo has finished his.
+- Your hero keeps the XP, gems and items he finds. His real campaign stays where it was, and so does its difficulty.
+
+After the difficulty, you choose who comes with you. This works for the campaign levels and for the four Bonus Maps:
+
+- **Default:** the usual companions of each level.
+- **No companion:** you play alone.
+- **Choose:** one hero of your choice. He replaces the usual companions, and also comes along in levels that have none. You cannot choose the hero you are playing.
+
+| Choose a companion | Gandalf with Smeagol |
+|:---:|:---:|
+| ![The list of names, with Smeagol selected](screenshots/bonus-maps-companion.png) | ![Gandalf and Smeagol fighting orcs side by side](screenshots/bonus-maps-smeagol.png) |
+
+- Your choice stays for the next levels too, until you go back to the main menu. The real campaign always has its usual companions.
+- The story and its texts do not change. Other characters who are part of the story still appear.
+- Companions fight as they do in the campaign. Smeagol is clearly weaker than the others. To make them all stronger, turn on [Companions Level Up](#companions-level-up).
+- Enemies they kill give you full XP, in the campaign too.
 
 ### Multiplayer
 
@@ -355,6 +434,8 @@ The ones marked with \* were other bugs found while checking that list and compa
 - Changing between a two-handed weapon and a shield could leave extra damage behind until you loaded your save again.
 - When your armor was higher than a hit, you always lost 5 health, so armor could make weak hits stronger. Now you lose 1. \*
 - Armor below zero counted as 65,535.
+- When Legolas was your companion, enemies killed by his arrows gave you no XP at all. \*
+- Enemies killed by any companion now give you full XP, with all your XP bonuses. The original gave half. That was not a bug, but companions often take the last hit after you did most of the work. \*
 - Skills that need a sword, axe, bow, staff or shield now also work with unique weapons.
 - "Damage to Animals" and the Woodsman skill did nothing. They now work on spiders, wargs, bats, crebain and mumakil.
 - "Fire Damage", "Poison Damage" and the "30% knockback chance" of Morgul Rune III did nothing. \*
@@ -377,6 +458,7 @@ The ones marked with \* were other bugs found while checking that list and compa
 - Bonuses to spirit regeneration did almost nothing.
 - The stats screen shows the real limit of 75% for Dodge and Shield Block.
 - Unspent attribute points went back to 0 after 255. Now they stop at 255. \*
+- Choosing Hard or Grueling in Bonus Maps or multiplayer, and then saving, changed the difficulty of your campaign too. \*
 - In multiplayer, the two games could disagree about which skill a player had selected. A herb or skill then worked on only one of them. \*
 - In multiplayer, an item you gave to the other player could disappear when he took something from the stash at the same moment. \*
 
@@ -415,4 +497,4 @@ The sound engine of the game is Krawall, by **Sebastian Kienzl**. This optimizat
 
 Everything is in the [`source`](source) folder. [`qos.py`](source/qos.py) builds the game, and the text at the top explains how and what each file does.
 
-`maps.bin` holds the small level pictures of the map.
+`maps.bin` holds the small level pictures of the map, and `maps_small.bin` the even smaller ones for Bonus Maps.

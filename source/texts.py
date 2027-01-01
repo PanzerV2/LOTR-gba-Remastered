@@ -213,6 +213,12 @@ WORDS = {
         "Bottino raro (oggetti blu)",
         "Botín raro (obj. azules)",
     ),
+    "Companions Level Up": (
+        "Compagnons évolutifs",
+        "Begleiter wachsen mit",
+        "Compagni in crescita",
+        "Compañeros que mejoran",
+    ),
     "High": ("Élevé", "Hoch", "Alto", "Alto"),
     "Normal": ("Normal", "Normal", "Normale", "Normal"),
     # shops and Ranger Hollow
@@ -368,6 +374,44 @@ BONUS_HINTS = {
         ["Fangorn", "Termina con", "los seis", "héroes."],
     ],
 }
+
+# Why a campaign path is locked, below its name: his own path before the first level is
+# done, the path of another hero, and for Sam and Smeagol.
+PATH_HINTS = {
+    "en": [
+        ["Play it in", "the campaign", "first."],
+        ["Finish this", "hero's own", "campaign."],
+        ["Finish the", "game with", "Frodo first."],
+    ],
+    "fr": [
+        ["Jouez-le", "d'abord dans", "sa campagne."],
+        ["Finissez", "d'abord sa", "campagne."],
+        ["Finissez", "d'abord avec", "Frodon."],
+    ],
+    "de": [
+        ["Spiele ihn", "zuerst in der", "Kampagne."],
+        ["Beende zuerst", "die eigene", "Kampagne."],
+        ["Beende das", "Spiel zuerst", "mit Frodo."],
+    ],
+    "it": [
+        ["Prima giocalo", "nella sua", "campagna."],
+        ["Prima finisci", "la sua", "campagna."],
+        ["Prima finisci", "il gioco", "con Frodo."],
+    ],
+    "es": [
+        ["Primero", "juégalo en", "su campaña."],
+        ["Primero", "termina su", "campaña."],
+        ["Primero", "termina con", "Frodo."],
+    ],
+}
+
+# Who comes with the hero in Bonus Maps: the three options, and the title of the names.
+COMPANION_OPTIONS = [
+    ("Default", "Par défaut", "Standard", "Predefinito", "Por defecto"),
+    ("No companion", "Sans compagnon", "Ohne Begleiter", "Nessun compagno", "Sin compañero"),
+    ("Choose", "Choisir", "Wählen", "Scegli", "Elegir"),
+]
+COMPANION_TITLE = ("Companion", "Compagnon", "Begleiter", "Compagno", "Compañero")
 
 # The first screen when the save comes from another version. A title, three pairs of
 # lines and the question. Then what shows after a no.
@@ -584,6 +628,33 @@ GUIDE["en"] = [
         "The same hero can find them more than once.",
     ],
     [
+        "Campaign in Bonus Maps",
+        "Play any campaign level again, any difficulty.",
+        "Choose a path, a place, then the level. You see",
+        "its map. The four Bonus Maps work like this too.",
+        "A level opens for a hero once he has done it.",
+        "After finishing the campaign, all paths are open.",
+        "XP and items stay, the real campaign waits.",
+    ],
+    [
+        "Companions in Bonus Maps",
+        "After the difficulty, choose who comes with you.",
+        "Default: the usual companions of each level.",
+        "No companion: you play alone.",
+        "Choose: one hero of your choice, in every level.",
+        "This stays until you return to the main menu.",
+        "The story and its texts do not change.",
+    ],
+    [
+        "Companions Level Up",
+        "Turn it on in Mod Options. For the campaign too.",
+        "They use your damage, accuracy and critical chance.",
+        "Frodo, Sam, Eowyn, Smeagol: more critical hits.",
+        "Gandalf: accurate. Gimli: strong. Legolas: both.",
+        "Smeagol attacks rarely, but hits the hardest.",
+        "Gimli and Smeagol get up faster after a hit.",
+    ],
+    [
         "Sam and Bonus Maps",
         "Sam can be played without a link cable.",
         "In Bonus Maps, choose an empty slot and",
@@ -612,7 +683,7 @@ GUIDE["en"] = [
     [
         "Bug fixes: fights",
         "With strong armor, a hit costs 1 health, not 5.",
-        "Armor below zero now counts as it should.",
+        "Enemies your companions defeat give full XP.",
         "Changing weapons no longer adds extra damage.",
         "When a weapon breaks, you lose nothing else.",
         "After level 50 comes 51, not 52.",
@@ -771,6 +842,33 @@ GUIDE["fr"] = [
         "Un même héros peut les trouver plusieurs fois.",
     ],
     [
+        "Campagne en Cartes bonus",
+        "Rejouez chaque niveau, difficulté au choix.",
+        "Choisissez chemin, lieu et niveau : sa carte",
+        "s'affiche. Les quatre Cartes bonus aussi.",
+        "Un niveau s'ouvre quand ce héros l'a terminé.",
+        "Campagne finie : tous les chemins sont ouverts.",
+        "Exp. et objets restent, la campagne attend.",
+    ],
+    [
+        "Compagnons en Cartes bonus",
+        "Après la difficulté, choisissez votre compagnon.",
+        "Par défaut : les compagnons habituels.",
+        "Sans compagnon : vous jouez seul.",
+        "Choisir : le héros de votre choix, partout.",
+        "Cela reste jusqu'au retour au menu principal.",
+        "L'histoire et ses textes ne changent pas.",
+    ],
+    [
+        "Compagnons évolutifs",
+        "À activer : Options du mod. En campagne aussi.",
+        "Ils reprennent vos dégâts, précision et critiques.",
+        "Frodon, Sam, Eowyn, Sméagol : plus de critiques.",
+        "Gandalf : précis. Gimli : fort. Legolas : les deux.",
+        "Sméagol attaque peu, mais frappe le plus fort.",
+        "Gimli et Sméagol se relèvent plus vite.",
+    ],
+    [
         "Sam et Cartes bonus",
         "Sam est jouable sans câble link.",
         "Dans Cartes bonus, prenez une place vide et",
@@ -799,7 +897,7 @@ GUIDE["fr"] = [
     [
         "Bugs corrigés : combats",
         "Forte armure : un coup ôte 1 point de vie, pas 5.",
-        "Une armure sous zéro compte comme il faut.",
+        "Un ennemi vaincu par un compagnon : toute l'exp.",
         "Changer d'arme n'ajoute plus de dégâts.",
         "Une arme se brise ? Vous ne perdez rien d'autre.",
         "Après le niveau 50 vient le 51, pas le 52.",
@@ -958,6 +1056,33 @@ GUIDE["de"] = [
         "Ein Held kann sie mehrmals finden.",
     ],
     [
+        "Kampagne in Bonuskarten",
+        "Spiele jedes Level der Kampagne noch einmal.",
+        "Wähle Weg, Ort und Level. Du siehst die Karte",
+        "des Levels. Das gilt auch für die Bonuskarten.",
+        "Offen ist, was dieser Held schon geschafft hat.",
+        "Nach der ganzen Kampagne sind alle Wege offen.",
+        "EP und Objekte bleiben, die Kampagne wartet.",
+    ],
+    [
+        "Begleiter in Bonuskarten",
+        "Wähle nach der Schwierigkeit, wer mitkommt.",
+        "Standard: die üblichen Begleiter jedes Levels.",
+        "Ohne Begleiter: Du spielst allein.",
+        "Wählen: ein Held deiner Wahl, in jedem Level.",
+        "Das gilt, bis du ins Hauptmenü zurückkehrst.",
+        "Die Geschichte und ihre Texte bleiben gleich.",
+    ],
+    [
+        "Begleiter wachsen mit",
+        "In Mod-Optionen einschalten. Auch für Kampagne.",
+        "Schaden, Genauigkeit und Kritische wie bei dir.",
+        "Frodo, Sam, Eowyn, Smeagol: öfter kritisch.",
+        "Gandalf: genau. Gimli: stark. Legolas: beides.",
+        "Smeagol greift selten an, trifft aber sehr hart.",
+        "Gimli und Smeagol stehen schneller wieder auf.",
+    ],
+    [
         "Sam und Bonuskarten",
         "Sam ist ohne Link-Kabel spielbar.",
         "Wähle in Bonuskarten einen leeren Platz und",
@@ -986,7 +1111,7 @@ GUIDE["de"] = [
     [
         "Behobene Fehler: Kampf",
         "Starke Rüstung: Ein Treffer kostet 1 TP, nicht 5.",
-        "Rüstung unter null zählt nun richtig.",
+        "Besiegt ein Begleiter Feinde, gibt es volle EP.",
         "Waffenwechsel gibt keinen Extraschaden mehr.",
         "Zerbricht eine Waffe, verlierst du sonst nichts.",
         "Nach Stufe 50 kommt 51, nicht 52.",
@@ -1145,6 +1270,33 @@ GUIDE["it"] = [
         "Lo stesso eroe può trovarli più volte.",
     ],
     [
+        "Campagna in Mappe bonus",
+        "Rigioca ogni livello, con la difficoltà che vuoi.",
+        "Scegli via, luogo e livello: ne vedi la mappa.",
+        "Vale anche per le quattro Mappe bonus.",
+        "Un livello si apre quando l'eroe l'ha completato.",
+        "Finita la campagna, tutte le vie sono aperte.",
+        "Esp. e oggetti restano, la campagna aspetta.",
+    ],
+    [
+        "Compagni in Mappe bonus",
+        "Dopo la difficoltà, scegli chi viene con te.",
+        "Predefinito: i soliti compagni di ogni livello.",
+        "Nessun compagno: giochi da solo.",
+        "Scegli: un eroe a tua scelta, in ogni livello.",
+        "Vale finché non torni al menu principale.",
+        "La storia e i suoi testi non cambiano.",
+    ],
+    [
+        "Compagni in crescita",
+        "Si attiva in Opzioni mod. Vale anche in campagna.",
+        "Usano il tuo danno, la tua precisione e i critici.",
+        "Frodo, Sam, Éowyn, Sméagol: più colpi critici.",
+        "Gandalf: mira. Gimli: forza. Legolas: entrambe.",
+        "Sméagol attacca di rado, ma colpisce fortissimo.",
+        "Gimli e Sméagol si rialzano più in fretta.",
+    ],
+    [
         "Sam e Mappe bonus",
         "Sam è giocabile senza cavo link.",
         "In Mappe bonus scegli un posto vuoto e",
@@ -1173,7 +1325,7 @@ GUIDE["it"] = [
     [
         "Errori corretti: lotta",
         "Con molta armatura un colpo toglie 1 vita, non 5.",
-        "L'armatura sotto zero ora conta bene.",
+        "I nemici vinti dai compagni danno tutta l'Esp.",
         "Cambiare arma non aggiunge più danno.",
         "Se un'arma si rompe, non perdi altro.",
         "Dopo il livello 50 viene il 51, non il 52.",
@@ -1332,6 +1484,33 @@ GUIDE["es"] = [
         "El mismo héroe puede hallarlos varias veces.",
     ],
     [
+        "Campaña en Mapas bonus",
+        "Rejuega cada nivel, con la dificultad que quieras.",
+        "Elige camino, lugar y nivel: verás su mapa.",
+        "También funciona en los cuatro Mapas bonus.",
+        "Un nivel se abre cuando el héroe lo ha superado.",
+        "Acabada la campaña, todos los caminos se abren.",
+        "Exp. y objetos se guardan, la campaña espera.",
+    ],
+    [
+        "Compañeros en Mapas bonus",
+        "Tras la dificultad, elige quién va contigo.",
+        "Por defecto: los compañeros de siempre.",
+        "Sin compañero: juegas solo.",
+        "Elegir: un héroe a tu gusto, en cada nivel.",
+        "Vale hasta que vuelvas al menú principal.",
+        "La historia y sus textos no cambian.",
+    ],
+    [
+        "Compañeros que mejoran",
+        "Se activa en Opciones del mod. También en campaña.",
+        "Usan tu daño, tu precisión y tus críticos.",
+        "Frodo, Sam, Éowyn, Smeagol: más golpes críticos.",
+        "Gandalf: precisión. Gimli: fuerza. Legolas: ambas.",
+        "Smeagol ataca poco, pero golpea muy fuerte.",
+        "Gimli y Smeagol se levantan más rápido.",
+    ],
+    [
         "Sam y Mapas bonus",
         "Sam se puede usar sin cable link.",
         "En Mapas bonus, elige un espacio vacío y",
@@ -1360,7 +1539,7 @@ GUIDE["es"] = [
     [
         "Errores corregidos: lucha",
         "Con mucha armadura, un golpe quita 1 vida, no 5.",
-        "La armadura bajo cero ya cuenta bien.",
+        "Si un compañero vence, ganas toda la Exp.",
         "Cambiar de arma ya no suma daño extra.",
         "Si un arma se rompe, no pierdes nada más.",
         "Tras el nivel 50 viene el 51, no el 52.",

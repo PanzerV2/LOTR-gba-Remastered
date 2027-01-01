@@ -54,7 +54,8 @@ addresses(
     BACKPACK=0x3003C5C,
     GEMS=0x3003D84,  # 2 bytes
     STASH_SHOWN=0x3003C7C,  # the stash page on the screen, 9 items
-    HERO_LEVEL=0x3003D9C,  # the hero's number at +3
+    HERO_LEVEL=0x3003D9C,
+    HERO_NUMBER=0x3003D9F,
     PLAYERS=0x3003F58,
     LOCAL_PLAYER=0x3003F59,  # in link play: 0 or 1, whose console this is
     LANGUAGE=0x300215C,  # 0 English, 1 French, 2 German, 3 Italian, 4 Spanish
@@ -77,10 +78,13 @@ addresses(
     NEXT_SCREEN=0x30041F0,
     SPRITE_COUNT=0x3004220,
     SPRITE_LIST=0x3004B40,  # address of the sprites for the next refresh
+    COMPANIONS=0x3004218,  # the objects of the first and the second one, or 0
     CAMPAIGN_LEVEL=0x30055B0,  # kept here in Bonus Maps and link play, 8 bytes per player
     SLOT_RECORDS=0x3005630,  # the four heroes on the save screen, 112 bytes each
     SAVE_HEAD=0x30057F0,  # the first 64 bytes of the save
     STASH_FIRST_PAGE=0x30057F8,
+    SAVE_UNLOCKED=0x300581C,  # what has been unlocked, 8 to 13 the finished campaigns
+    SAVE_DIFFICULTY=0x3005820,  # 0x20 Hard, 0x40 Grueling, and other settings
     LAST_SLOT=0x3005834,
 )
 
@@ -120,6 +124,13 @@ addresses(
     GEMS_CHANGED=0x3007947,  # 1 it has to be drawn again
     # Move Item to the other backpack, see movebag.py
     ITEM_IN_HAND=0x3007948,  # its square, 8 to 15, +16 when that is in backpack 2, or 0
+    # Bonus Maps and link play, see bonusmaps.py
+    CAMPAIGN_DIFFICULTY=0x3007949,  # 128 + that of the campaign, 0 to 2, or 0
+    # see companion.py
+    COMPANION_CHOICE=0x300794A,  # 0 the usual ones, 1 nobody, 2 + who
+    OUR_COMPANION=0x300794C,  # his object, 0 when there is none in this level
+    COMPANION_DATA=0x3007950,  # 12 bytes: what a level says of somebody
+    CHOSEN_LEVEL=0x300795C,  # Bonus Maps: which line of the list of levels
 )
 
 # --- sound.py frees this in the middle of the game's fast memory
@@ -139,6 +150,7 @@ addresses(
     SAVE_SKIP_INTRO=0xE004001,  # 117 on
     SAVE_AUTOSAVE_ON=0xE004002,  # 117 on
     SAVE_ANIMATION=0xE004003,  # 121 Fast, 122 none
+    SAVE_COMPANIONS=0xE004004,  # Companions Level Up, 117 on
     SAVE_STASH_PAGES=0xE004100,
     SAVE_LOCKS=0xE004400,  # 256 locked items
     SAVE_LOCKS_LAST=0xE0047FC,
@@ -152,12 +164,15 @@ addresses(
     SAFETY_COPY=0xE006200,
 )
 
+LEVELS = 130
+
 # --- in the game file
 addresses(
     ITEM_KINDS=0x8068F50,  # 40 bytes for each of the 15 kinds of items
     RUNES=0x80691A8,
     SQUARE_PLACES=0x8062AA4,  # x and y of each square in the backpack
     EMPTY_BAR=0x8781D92,  # the 24 cells of the bar for names, minus 5
+    ENEMY_SOUNDS=0x8057B94,  # 12 bytes for each kind of enemy
     ENEMY=0x80150B9,  # what objects run that are ordinary enemies
     LOAD_SAVE_PAGE=0x8FFDE49,  # part of the 72-slot edition
 )
@@ -173,6 +188,7 @@ addresses(
     SPRITE_COLOURS=0x5000200,
     VRAM=0x6000000,
     VRAM_TEXT=0x6008000,
+    TEXT_MAP=0x600E800,  # Bonus Maps: which tile shows where, for text
     VRAM_HUD=0x600C000,
     VRAM_SPRITES=0x6010000,
 )
@@ -182,9 +198,27 @@ class game:
     """Routines of the original game."""
 
     free_objects = Address(0xBBC)
+    next_part = Address(0xC4AC)  # r0 group to bring in, r1 script to start, 0 for none
+    level_data = Address(0xC5D0)  # r0 group, r1 number: what the level says of somebody
+    find_object = Address(0xC5F8)  # r0 group, r1 number -> his object, or 0
+    draw_path_title = Address(0x134C4)  # Bonus Maps: the name of the card
+    draw_path_place = Address(0x13528)  # r0 line, r1 the selected one
+    draw_difficulty = Address(0x135C8)  # the same
+    animate = Address(0x22E4)  # r0 object: one step of its animation
+    follow_step = Address(0x5AF4)  # what a companion does, once for each step
+    follow = Address(0x17530)  # command 30 of a level's story, r0 its address
+    make_somebody = Address(0x356E0)  # r0 group, r1 number -> object
     place_object = Address(0x1C20)  # r0 object, r1 x, r2 y, both * 65536
     set_picture = Address(0x1AC4)
     max_health = Address(0x10818)  # r0 level, r1 health now
+    enemy_defense = Address(0x1113C)  # r0 kind of enemy. The difficulty counts
+    does_it_hit = Address(0x11AC0)  # r0 accuracy, r1 defense -> 1 or 0
+    percent = Address(0x11B00)  # r0 a chance in % -> 1 or 0
+    is_protected = Address(0x11B20)  # r0 enemy
+    ally_hit = Address(0x11988)  # r0 who, r1 enemy, r2 accuracy, r3 damage
+    highest_damage = Address(0x287DC)  # r0 player: of his weapon, with all bonuses
+    lowest_damage = Address(0x28800)
+    divide = Address(0x4E0CC)  # r0 / r1
     setup_layer = Address(0x123E0)  # r0 layer, r1 settings
     set_display = Address(0x12478)
     add_to_display = Address(0x1250C)

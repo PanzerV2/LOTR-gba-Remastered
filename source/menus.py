@@ -210,29 +210,31 @@ original:
 # --- The Options screen has two pages, and L and R switch between them. The first has
 # the 8 lines of the game, 0 to 7. The second has ours: 8 Skip Intro Screens, 9 Auto
 # Save, 10 Animation Speed, 11 Auto Pickup Gems, 12 Enemy HP Bars, 13 Damage Numbers,
-# 14 XP Numbers and 15 Rare Drops. The selected line tells which page is open.
+# 14 XP Numbers, 15 Rare Drops and 16 Companions Level Up. The selected line tells which
+# page is open.
 #
 # Most lines do not start on a row of tiles, so neighbours can share tiles. Text is
 # therefore mixed into what is there, and only the pixels of the old value are
 # wiped. Every line has tiles of its own, so it can be drawn again at any time.
-OPTIONS = 16
+OPTIONS = 17
 OUR_OPTIONS = 8  # the first of ours
 GAME_X, OPTION_X, VALUE_X = 64, 24, 152
-TITLE_Y, FIRST_LINE_Y, LINE_HEIGHT, HINT_Y = 8, 28, 14, 146
+TITLE_Y, FIRST_LINE_Y, HINT_Y = 8, 28, 146
+LINE_HEIGHT, OUR_LINE_HEIGHT = 14, 13  # ours are one more
 TITLE_TILE, HINT_TILE = 226, 262
 # The white of the game blinks, for the selected line. So borrow a colour that this screen
 # does not use, a dark blue, and make it a steady white until the screen closes.
 HINT_COLOUR = 13
 HINT_WHITE = BG_COLOURS + 2 * (HINT_COLOUR + 1)
 # How many tiles the longest name and value of a line are wide, in any language.
-option_widths = [11, 12, 14, 12, 12, 16, 11, 8, 14, 18, 22, 16, 17, 21, 21, 21]
+option_widths = [11, 12, 14, 12, 12, 16, 11, 8, 14, 18, 22, 16, 17, 21, 21, 21, 21]
 option_ys, option_tiles = [], []
 for number, width in enumerate(option_widths):
     if number in (0, OUR_OPTIONS):
         y, tile = FIRST_LINE_Y, HINT_TILE + 2 * 20
     option_ys.append(y)
     option_tiles.append(tile)
-    y += LINE_HEIGHT
+    y += LINE_HEIGHT if number < OUR_OPTIONS else OUR_LINE_HEIGHT
     tile += (width + 1) * 2
     assert y <= HINT_Y and tile <= 768
 assert len(option_tiles) == OPTIONS
@@ -337,6 +339,7 @@ optnames = strings(
         "Damage Numbers",
         "XP Numbers",
         "Rare Drops (blue items)",
+        "Companions Level Up",
     ],
     32,
 )
@@ -344,10 +347,12 @@ optvalues = strings(["On", "Off", "Default", "Fast", "Remove Animations", "High"
 # Lines 13 to 15 have two bits each in the save, from here on.
 two_bits = data(bytes([4, 6, 2]))
 # r0 = line 8 to 15 -> number of its value in optvalues. In the save, 117 is on for
-# lines 8 and 9, and 120 to 122 are the three speeds. Lines 11 and 12 are bits, where
+# lines 8, 9 and 16, and 120 to 122 are the three speeds. Lines 11 and 12 are bits, where
 # set means off, so that both are off in an empty save. Lines 13 to 15 have two bits: only
 # the value 2 is On or Normal, so that an empty save, all set or all clear, means Off and High.
 value_of = add(f"""
+    cmp r0, #16
+    beq companions
     cmp r0, #13
     bhs two
     cmp r0, #11
@@ -356,12 +361,17 @@ value_of = add(f"""
     ldrb r1, [r1, r0]
     cmp r0, #10
     beq speed
+on_off:
     movs r0, #0
     cmp r1, #117
     beq done
     movs r0, #1
 done:
     bx lr
+companions:
+    ldr r1, ={SAVE_COMPANIONS}
+    ldrb r1, [r1]
+    b on_off
 speed:
     movs r0, #2
     subs r1, #120
@@ -603,6 +613,9 @@ for a, old in [(0x36A8E, 0x36F20), (0x36AB6, 0x36C1C)]:
     pop {{pc}}
 toggle:
     adds r3, r0, #0
+    ldr r1, ={SAVE_COMPANIONS}
+    cmp r3, #16
+    beq one_byte
     cmp r3, #11
     blo bytes
     cmp r3, #13
@@ -647,6 +660,7 @@ joined:
 bytes:
     ldr r1, ={SAVE_SKIP_INTRO-8}
     adds r1, r1, r0
+one_byte:
     ldrb r0, [r1]
     cmp r3, #10
     bne binary
