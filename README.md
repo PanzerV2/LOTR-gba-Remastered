@@ -321,10 +321,10 @@ With this option, companions use the damage, accuracy and critical chance of the
 | Sam | 75% | Same | +20% | 1.4 |
 | Smeagol | 170% | Same | +30% | 0.4 |
 
+- \*They attack as fast as in the original.
 - A companion's critical hit does 50% more than his highest damage.
-- They attack as fast as in the original.
 - Gimli and Smeagol get up faster after a hit: in half a second, like Aragorn. In the original they need a whole second.
-- Only your companions change. Enemies stay the same, also Smeagol when you fight against him.
+- Only your companions change. Enemies stay the same.
 
 **Example:** your hero has 24-32 damage, 114 accuracy and 25% critical chance, like a level 25 Aragorn.
 
@@ -343,7 +343,7 @@ With the option off, they all need more than 2 minutes for this orc.
 
 ![Gimli fights the green orc with the axe, next to Aragorn](screenshots/companions-level-up.png)
 
-\* The green orc with the axe in Outpost, in Pelennor Fields (the game gives him no name). He has 135 health, 8 armor and 65 defense. Average of 45 fights for each companion, alone against him, on Normal. Measured in mGBA, not on a real console.
+\* The green orc with the axe in Outpost, in Pelennor Fields. He has 135 health, 8 armor and 65 defense. Average of 45 fights for each companion, alone against him, on Normal. Measured in mGBA, not on a real console.
 
 ## 8. Loot, heroes and Bonus Maps
 
